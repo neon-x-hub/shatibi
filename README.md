@@ -86,7 +86,7 @@ npm install
 npm run dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000). On first launch, Shatibi initializes `apps/web/data/` (with `shatibi.data.json`) and automatically seeds the default Mushaf Ashathili archive.
+Open [http://localhost:3000](http://localhost:3000). On first launch, Shatibi initializes `apps/web/data/` (with `shatibi.data.json`) and automatically seeds the built-in Mushafs (Mushaf Ashathili and the King Fahd Complex editions for Hafs, Warsh, Qalun, and Shu'bah).
 
 ### Root Workspace Commands
 
