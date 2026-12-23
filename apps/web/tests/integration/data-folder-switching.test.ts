@@ -106,9 +106,17 @@ describe('Data Folder Declaration, Segmon Storage Verification & Hot-Swap', () =
     await writeBootstrapDataRootConfig(dirA, 'segmon');
     resetAppContainer();
 
-    // Boot container on dirA and create a tag + custom settings
+    // Boot container on dirA and verify all 5 built-in mushafs auto-seed, then create a tag + custom settings
     const containerA = await getAppContainer();
     expect(containerA.dataRoot).toBe(path.resolve(dirA));
+    const seededSlugs = (await containerA.mushafRepo.findAll()).map((m) => m.slug).sort();
+    expect(seededSlugs).toEqual([
+      'kfqc-hafs',
+      'kfqc-qalon',
+      'kfqc-shubah',
+      'kfqc-warsh',
+      'mushaf-ashathili-warsh',
+    ]);
     await containerA.tagRepo.create({ name: 'حفظ تجريبي', color: 'emerald' });
     await containerA.settingsRepo.save({
       mushafCache: { mode: 'capped', maxSizeMb: 128 },

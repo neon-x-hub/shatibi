@@ -127,19 +127,33 @@ async function buildContainer(explicitDataRoot?: string): Promise<AppContainer> 
     schedulingEngine
   );
 
-  // Auto-seed Mushaf Ashathili on first launch if no Mushafs exist yet
+  // Auto-seed built-in Mushafs on first launch if no Mushafs exist yet
   const existingMushafs = await mushafRepo.findAll();
   if (existingMushafs.length === 0) {
-    const seedZipPath = await resolveStaticAssetPath(
+    const ashathiliSeedPath = await resolveStaticAssetPath(
       dataRoot,
       'seeds',
       'mushaf-ashathili-warsh.zip'
     );
+    const seedsDir = path.dirname(ashathiliSeedPath);
     try {
-      const zipBytes = new Uint8Array(await fs.readFile(seedZipPath));
-      await mushafImporter.importZipBuffer(zipBytes);
+      const seedFiles = (await fs.readdir(seedsDir))
+        .filter((f) => f.toLowerCase().endsWith('.zip'))
+        .sort((a, b) => {
+          if (a === 'mushaf-ashathili-warsh.zip') return -1;
+          if (b === 'mushaf-ashathili-warsh.zip') return 1;
+          return a.localeCompare(b);
+        });
+      for (const file of seedFiles) {
+        try {
+          const zipBytes = new Uint8Array(await fs.readFile(path.join(seedsDir, file)));
+          await mushafImporter.importZipBuffer(zipBytes);
+        } catch (err) {
+          console.warn(`[shatibi] Seed Mushaf "${file}" import skipped or failed:`, err);
+        }
+      }
     } catch (err) {
-      console.warn('[shatibi] Seed Mushaf import skipped or failed:', err);
+      console.warn('[shatibi] Seed Mushafs directory scan failed:', err);
     }
   }
 
