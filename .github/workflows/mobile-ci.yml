@@ -1,0 +1,60 @@
+name: Mobile CI (Flutter)
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'apps/mobile/**'
+      - 'shared/**'
+      - '.github/workflows/mobile-ci.yml'
+  pull_request:
+    paths:
+      - 'apps/mobile/**'
+      - 'shared/**'
+      - '.github/workflows/mobile-ci.yml'
+
+concurrency:
+  group: mobile-ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  verify-mobile:
+    name: Analyze & Test (apps/mobile)
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Check if Flutter app is initialized
+        id: check
+        run: |
+          if [ -f "apps/mobile/pubspec.yaml" ] && [ -d "apps/mobile/lib" ]; then
+            echo "ready=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "ready=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Setup Flutter
+        if: steps.check.outputs.ready == 'true'
+        uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+
+      - name: Install dependencies
+        if: steps.check.outputs.ready == 'true'
+        working-directory: apps/mobile
+        run: flutter pub get
+
+      - name: Verify formatting & analyze
+        if: steps.check.outputs.ready == 'true'
+        working-directory: apps/mobile
+        run: |
+          dart format --output=none --set-exit-if-changed .
+          flutter analyze
+
+      - name: Run Flutter tests
+        if: steps.check.outputs.ready == 'true' && hashFiles('apps/mobile/test/**') != ''
+        working-directory: apps/mobile
+        run: flutter test

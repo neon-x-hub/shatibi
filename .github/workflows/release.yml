@@ -1,0 +1,79 @@
+name: Prepare Release PR
+
+on:
+  workflow_dispatch:
+    inputs:
+      target_app:
+        description: Which target app to process
+        required: true
+        default: all
+        type: choice
+        options:
+          - all
+          - web
+          - mobile
+      dry_run:
+        description: Preview release output without creating a PR
+        required: false
+        default: false
+        type: boolean
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  prepare-release:
+    name: Generate Changelogs, Notifications & Release PR
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Validate pending release files first
+        run: node scripts/release/validate.mjs
+
+      - name: Run release generator
+        id: release
+        run: |
+          ARGS="--app=${{ inputs.target_app }}"
+          if [ "${{ inputs.dry_run }}" = "true" ]; then
+            ARGS="$ARGS --dry-run"
+          fi
+          node scripts/release/release.mjs $ARGS
+
+      - name: Validate generated notifications feed
+        if: steps.release.outputs.has_changes == 'true' && inputs.dry_run == false
+        run: node scripts/release/validate.mjs
+
+      - name: Verify apps/web tests after version bump
+        if: steps.release.outputs.has_changes == 'true' && inputs.dry_run == false && (inputs.target_app == 'all' || inputs.target_app == 'web')
+        working-directory: apps/web
+        run: |
+          npm ci
+          npm run typecheck
+          npm test
+
+      - name: Open Release Pull Request
+        if: steps.release.outputs.has_changes == 'true' && inputs.dry_run == false
+        uses: peter-evans/create-pull-request@v7
+        with:
+          commit-message: 'chore(release): prepare release and notifications'
+          branch: release/pending-changes
+          delete-branch: true
+          title: 'chore(release): prepare release & notifications'
+          body: |
+            Automated release & notification bundle generated from `.releases/pending/*.md`.
+
+            - **Tags queued**: `${{ steps.release.outputs.created_tags }}`
+            - **Release notes**: `${{ steps.release.outputs.release_notes_files }}`
+            - **Unified feed updated**: `notifications/notifications.json`
+
+            Merging this PR into `main` will automatically tag and publish the corresponding GitHub Releases.
+          labels: release

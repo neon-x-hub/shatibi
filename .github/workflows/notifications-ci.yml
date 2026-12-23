@@ -1,0 +1,39 @@
+name: Notifications & Releases Validation
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'notifications/**'
+      - '.releases/**'
+      - 'scripts/release/**'
+      - 'shared/schemas/**'
+      - '.github/workflows/notifications-ci.yml'
+  pull_request:
+    paths:
+      - 'notifications/**'
+      - '.releases/**'
+      - 'scripts/release/**'
+      - 'shared/schemas/**'
+      - '.github/workflows/notifications-ci.yml'
+
+concurrency:
+  group: notifications-ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  validate-notifications:
+    name: Validate Notifications Feed & Pending Releases
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Validate notifications JSON & pending release markdown files
+        run: node scripts/release/validate.mjs

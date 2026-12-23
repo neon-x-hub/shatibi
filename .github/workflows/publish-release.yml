@@ -1,0 +1,39 @@
+name: Publish GitHub Release
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.releases/notes/*.md'
+
+permissions:
+  contents: write
+
+jobs:
+  publish-release:
+    name: Tag & Publish GitHub Releases from .releases/notes
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository with full history
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Create tags and publish missing GitHub Releases
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          shopt -s nullglob
+          for note_file in .releases/notes/*.md; do
+            tag="$(basename "$note_file" .md)"
+            if git rev-parse "$tag" >/dev/null 2>&1; then
+              echo "Tag $tag already exists; skipping."
+              continue
+            fi
+            echo "Publishing release $tag from $note_file..."
+            gh release create "$tag" \
+              --title "$tag" \
+              --notes-file "$note_file" \
+              --target "${{ github.sha }}"
+          done
