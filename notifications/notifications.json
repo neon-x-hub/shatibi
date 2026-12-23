@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "generatedAt": "2026-12-23T20:40:00.000Z",
+  "notifications": [
+    {
+      "id": "web-0.1.0",
+      "kind": "release",
+      "severity": "info",
+      "targets": ["web", "desktop"],
+      "app": "web",
+      "version": "0.1.0",
+      "versionRange": {
+        "lt": "0.1.0"
+      },
+      "title": {
+        "ar": "الإصدار 0.1.0 من منصة الإمام الشاطبي"
+      },
+      "body": {
+        "ar": "إطلاق منصة حفظ القرآن الكريم بالتكرار المتباعد مع مصحف الشاذلي والمصاحف القياسية، والتخزين المؤقت على القرص، وإعدادات مجلد البيانات."
+      },
+      "action": {
+        "label": {
+          "ar": "عرض المشروع على GitHub"
+        },
+        "url": "https://github.com/neon-x-hub/shatibi"
+      },
+      "publishedAt": "2026-12-23T20:40:00.000Z",
+      "expiresAt": null
+    }
+  ]
+}
