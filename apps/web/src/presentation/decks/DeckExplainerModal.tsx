@@ -121,14 +121,21 @@ export function DeckExplainerModal({
                 background: 'var(--bg)',
               }}
             >
-              <img
-                src="/brand/explainer.gif"
-                alt="عرض توضيحي لطريقة عمل أوراد الحفظ على صفحات المصحف"
+              <video
+                src="/brand/explainer.webm"
+                autoPlay
+                loop
+                muted
+                playsInline
+                controls={false}
+                disablePictureInPicture
+                aria-label="عرض توضيحي لطريقة عمل أوراد الحفظ على صفحات المصحف"
                 style={{
                   width: '100%',
                   height: '100%',
                   objectFit: 'contain',
                   display: 'block',
+                  pointerEvents: 'none',
                 }}
               />
             </div>
