@@ -1,0 +1,4084 @@
+{
+  "quarters": [
+    {
+      "quarter_number": 1,
+      "juz_number": 1,
+      "hizb_number": 1,
+      "quarter_in_hizb": 1,
+      "start": {
+        "surah_number": 1,
+        "surah_name_ar": "الفاتحة",
+        "ayah_number": 1
+      },
+      "end": {
+        "surah_number": 2,
+        "surah_name_ar": "البقرة",
+        "ayah_number": 25
+      },
+      "ayahs_count": 32
+    },
+    {
+      "quarter_number": 2,
+      "juz_number": 1,
+      "hizb_number": 1,
+      "quarter_in_hizb": 2,
+      "start": {
+        "surah_number": 2,
+        "surah_name_ar": "البقرة",
+        "ayah_number": 26
+      },
+      "end": {
+        "surah_number": 2,
+        "surah_name_ar": "البقرة",
+        "ayah_number": 43
+      },
+      "ayahs_count": 18
+    },
+    {
+      "quarter_number": 3,
+      "juz_number": 1,
+      "hizb_number": 1,
+      "quarter_in_hizb": 3,
+      "start": {
+        "surah_number": 2,
+        "surah_name_ar": "البقرة",
+        "ayah_number": 44
+      },
+      "end": {
+        "surah_number": 2,
+        "surah_name_ar": "البقرة",
+        "ayah_number": 59
+      },
+      "ayahs_count": 16
+    },
+    {
+      "quarter_number": 4,
+      "juz_number": 1,
+      "hizb_number": 1,
+      "quarter_in_hizb": 4,
+      "start": {
+        "surah_number": 2,
+        "surah_name_ar": "البقرة",
+        "ayah_number": 60
+      },
+      "end": {
+        "surah_number": 2,
+        "surah_name_ar": "البقرة",
+        "ayah_number": 74
+      },
+      "ayahs_count": 15
+    },
+    {
+      "quarter_number": 5,
+      "juz_number": 1,
+      "hizb_number": 2,
+      "quarter_in_hizb": 1,
+      "start": {
+        "surah_number": 2,
+        "surah_name_ar": "البقرة",
+        "ayah_number": 75
+      },
+      "end": {
+        "surah_number": 2,
+        "surah_name_ar": "البقرة",
+        "ayah_number": 91
+      },
+      "ayahs_count": 17
+    },
+    {
+      "quarter_number": 6,
+      "juz_number": 1,
+      "hizb_number": 2,
+      "quarter_in_hizb": 2,
+      "start": {
+        "surah_number": 2,
+        "surah_name_ar": "البقرة",
+        "ayah_number": 92
+      },
+      "end": {
+        "surah_number": 2,
+        "surah_name_ar": "البقرة",
+        "ayah_number": 105
+      },
+      "ayahs_count": 14
+    },
+    {
+      "quarter_number": 7,
+      "juz_number": 1,
+      "hizb_number": 2,
+      "quarter_in_hizb": 3,
+      "start": {
+        "surah_number": 2,
+        "surah_name_ar": "البقرة",
+        "ayah_number": 106
+      },
+      "end": {
+        "surah_number": 2,
+        "surah_name_ar": "البقرة",
+        "ayah_number": 123
+      },
+      "ayahs_count": 18
+    },
+    {
+      "quarter_number": 8,
+      "juz_number": 1,
+      "hizb_number": 2,
+      "quarter_in_hizb": 4,
+      "start": {
+        "surah_number": 2,
+        "surah_name_ar": "البقرة",
+        "ayah_number": 124
+      },
+      "end": {
+        "surah_number": 2,
+        "surah_name_ar": "البقرة",
+        "ayah_number": 141
+      },
+      "ayahs_count": 18
+    },
+    {
+      "quarter_number": 9,
+      "juz_number": 2,
+      "hizb_number": 3,
+      "quarter_in_hizb": 1,
+      "start": {
+        "surah_number": 2,
+        "surah_name_ar": "البقرة",
+        "ayah_number": 142
+      },
+      "end": {
+        "surah_number": 2,
+        "surah_name_ar": "البقرة",
+        "ayah_number": 157
+      },
+      "ayahs_count": 16
+    },
+    {
+      "quarter_number": 10,
+      "juz_number": 2,
+      "hizb_number": 3,
+      "quarter_in_hizb": 2,
+      "start": {
+        "surah_number": 2,
+        "surah_name_ar": "البقرة",
+        "ayah_number": 158
+      },
+      "end": {
+        "surah_number": 2,
+        "surah_name_ar": "البقرة",
+        "ayah_number": 176
+      },
+      "ayahs_count": 19
+    },
+    {
+      "quarter_number": 11,
+      "juz_number": 2,
+      "hizb_number": 3,
+      "quarter_in_hizb": 3,
+      "start": {
+        "surah_number": 2,
+        "surah_name_ar": "البقرة",
+        "ayah_number": 177
+      },
+      "end": {
+        "surah_number": 2,
+        "surah_name_ar": "البقرة",
+        "ayah_number": 188
+      },
+      "ayahs_count": 12
+    },
+    {
+      "quarter_number": 12,
+      "juz_number": 2,
+      "hizb_number": 3,
+      "quarter_in_hizb": 4,
+      "start": {
+        "surah_number": 2,
+        "surah_name_ar": "البقرة",
+        "ayah_number": 189
+      },
+      "end": {
+        "surah_number": 2,
+        "surah_name_ar": "البقرة",
+        "ayah_number": 202
+      },
+      "ayahs_count": 14
+    },
+    {
+      "quarter_number": 13,
+      "juz_number": 2,
+      "hizb_number": 4,
+      "quarter_in_hizb": 1,
+      "start": {
+        "surah_number": 2,
+        "surah_name_ar": "البقرة",
+        "ayah_number": 203
+      },
+      "end": {
+        "surah_number": 2,
+        "surah_name_ar": "البقرة",
+        "ayah_number": 218
+      },
+      "ayahs_count": 16
+    },
+    {
+      "quarter_number": 14,
+      "juz_number": 2,
+      "hizb_number": 4,
+      "quarter_in_hizb": 2,
+      "start": {
+        "surah_number": 2,
+        "surah_name_ar": "البقرة",
+        "ayah_number": 219
+      },
+      "end": {
+        "surah_number": 2,
+        "surah_name_ar": "البقرة",
+        "ayah_number": 232
+      },
+      "ayahs_count": 14
+    },
+    {
+      "quarter_number": 15,
+      "juz_number": 2,
+      "hizb_number": 4,
+      "quarter_in_hizb": 3,
+      "start": {
+        "surah_number": 2,
+        "surah_name_ar": "البقرة",
+        "ayah_number": 233
+      },
+      "end": {
+        "surah_number": 2,
+        "surah_name_ar": "البقرة",
+        "ayah_number": 242
+      },
+      "ayahs_count": 10
+    },
+    {
+      "quarter_number": 16,
+      "juz_number": 2,
+      "hizb_number": 4,
+      "quarter_in_hizb": 4,
+      "start": {
+        "surah_number": 2,
+        "surah_name_ar": "البقرة",
+        "ayah_number": 243
+      },
+      "end": {
+        "surah_number": 2,
+        "surah_name_ar": "البقرة",
+        "ayah_number": 252
+      },
+      "ayahs_count": 10
+    },
+    {
+      "quarter_number": 17,
+      "juz_number": 3,
+      "hizb_number": 5,
+      "quarter_in_hizb": 1,
+      "start": {
+        "surah_number": 2,
+        "surah_name_ar": "البقرة",
+        "ayah_number": 253
+      },
+      "end": {
+        "surah_number": 2,
+        "surah_name_ar": "البقرة",
+        "ayah_number": 262
+      },
+      "ayahs_count": 10
+    },
+    {
+      "quarter_number": 18,
+      "juz_number": 3,
+      "hizb_number": 5,
+      "quarter_in_hizb": 2,
+      "start": {
+        "surah_number": 2,
+        "surah_name_ar": "البقرة",
+        "ayah_number": 263
+      },
+      "end": {
+        "surah_number": 2,
+        "surah_name_ar": "البقرة",
+        "ayah_number": 271
+      },
+      "ayahs_count": 9
+    },
+    {
+      "quarter_number": 19,
+      "juz_number": 3,
+      "hizb_number": 5,
+      "quarter_in_hizb": 3,
+      "start": {
+        "surah_number": 2,
+        "surah_name_ar": "البقرة",
+        "ayah_number": 272
+      },
+      "end": {
+        "surah_number": 2,
+        "surah_name_ar": "البقرة",
+        "ayah_number": 282
+      },
+      "ayahs_count": 11
+    },
+    {
+      "quarter_number": 20,
+      "juz_number": 3,
+      "hizb_number": 5,
+      "quarter_in_hizb": 4,
+      "start": {
+        "surah_number": 2,
+        "surah_name_ar": "البقرة",
+        "ayah_number": 283
+      },
+      "end": {
+        "surah_number": 3,
+        "surah_name_ar": "آل عمران",
+        "ayah_number": 14
+      },
+      "ayahs_count": 18
+    },
+    {
+      "quarter_number": 21,
+      "juz_number": 3,
+      "hizb_number": 6,
+      "quarter_in_hizb": 1,
+      "start": {
+        "surah_number": 3,
+        "surah_name_ar": "آل عمران",
+        "ayah_number": 15
+      },
+      "end": {
+        "surah_number": 3,
+        "surah_name_ar": "آل عمران",
+        "ayah_number": 32
+      },
+      "ayahs_count": 18
+    },
+    {
+      "quarter_number": 22,
+      "juz_number": 3,
+      "hizb_number": 6,
+      "quarter_in_hizb": 2,
+      "start": {
+        "surah_number": 3,
+        "surah_name_ar": "آل عمران",
+        "ayah_number": 33
+      },
+      "end": {
+        "surah_number": 3,
+        "surah_name_ar": "آل عمران",
+        "ayah_number": 51
+      },
+      "ayahs_count": 19
+    },
+    {
+      "quarter_number": 23,
+      "juz_number": 3,
+      "hizb_number": 6,
+      "quarter_in_hizb": 3,
+      "start": {
+        "surah_number": 3,
+        "surah_name_ar": "آل عمران",
+        "ayah_number": 52
+      },
+      "end": {
+        "surah_number": 3,
+        "surah_name_ar": "آل عمران",
+        "ayah_number": 74
+      },
+      "ayahs_count": 23
+    },
+    {
+      "quarter_number": 24,
+      "juz_number": 3,
+      "hizb_number": 6,
+      "quarter_in_hizb": 4,
+      "start": {
+        "surah_number": 3,
+        "surah_name_ar": "آل عمران",
+        "ayah_number": 75
+      },
+      "end": {
+        "surah_number": 3,
+        "surah_name_ar": "آل عمران",
+        "ayah_number": 92
+      },
+      "ayahs_count": 18
+    },
+    {
+      "quarter_number": 25,
+      "juz_number": 4,
+      "hizb_number": 7,
+      "quarter_in_hizb": 1,
+      "start": {
+        "surah_number": 3,
+        "surah_name_ar": "آل عمران",
+        "ayah_number": 93
+      },
+      "end": {
+        "surah_number": 3,
+        "surah_name_ar": "آل عمران",
+        "ayah_number": 112
+      },
+      "ayahs_count": 20
+    },
+    {
+      "quarter_number": 26,
+      "juz_number": 4,
+      "hizb_number": 7,
+      "quarter_in_hizb": 2,
+      "start": {
+        "surah_number": 3,
+        "surah_name_ar": "آل عمران",
+        "ayah_number": 113
+      },
+      "end": {
+        "surah_number": 3,
+        "surah_name_ar": "آل عمران",
+        "ayah_number": 132
+      },
+      "ayahs_count": 20
+    },
+    {
+      "quarter_number": 27,
+      "juz_number": 4,
+      "hizb_number": 7,
+      "quarter_in_hizb": 3,
+      "start": {
+        "surah_number": 3,
+        "surah_name_ar": "آل عمران",
+        "ayah_number": 133
+      },
+      "end": {
+        "surah_number": 3,
+        "surah_name_ar": "آل عمران",
+        "ayah_number": 152
+      },
+      "ayahs_count": 20
+    },
+    {
+      "quarter_number": 28,
+      "juz_number": 4,
+      "hizb_number": 7,
+      "quarter_in_hizb": 4,
+      "start": {
+        "surah_number": 3,
+        "surah_name_ar": "آل عمران",
+        "ayah_number": 153
+      },
+      "end": {
+        "surah_number": 3,
+        "surah_name_ar": "آل عمران",
+        "ayah_number": 170
+      },
+      "ayahs_count": 18
+    },
+    {
+      "quarter_number": 29,
+      "juz_number": 4,
+      "hizb_number": 8,
+      "quarter_in_hizb": 1,
+      "start": {
+        "surah_number": 3,
+        "surah_name_ar": "آل عمران",
+        "ayah_number": 171
+      },
+      "end": {
+        "surah_number": 3,
+        "surah_name_ar": "آل عمران",
+        "ayah_number": 185
+      },
+      "ayahs_count": 15
+    },
+    {
+      "quarter_number": 30,
+      "juz_number": 4,
+      "hizb_number": 8,
+      "quarter_in_hizb": 2,
+      "start": {
+        "surah_number": 3,
+        "surah_name_ar": "آل عمران",
+        "ayah_number": 186
+      },
+      "end": {
+        "surah_number": 3,
+        "surah_name_ar": "آل عمران",
+        "ayah_number": 200
+      },
+      "ayahs_count": 15
+    },
+    {
+      "quarter_number": 31,
+      "juz_number": 4,
+      "hizb_number": 8,
+      "quarter_in_hizb": 3,
+      "start": {
+        "surah_number": 4,
+        "surah_name_ar": "النساء",
+        "ayah_number": 1
+      },
+      "end": {
+        "surah_number": 4,
+        "surah_name_ar": "النساء",
+        "ayah_number": 11
+      },
+      "ayahs_count": 11
+    },
+    {
+      "quarter_number": 32,
+      "juz_number": 4,
+      "hizb_number": 8,
+      "quarter_in_hizb": 4,
+      "start": {
+        "surah_number": 4,
+        "surah_name_ar": "النساء",
+        "ayah_number": 12
+      },
+      "end": {
+        "surah_number": 4,
+        "surah_name_ar": "النساء",
+        "ayah_number": 23
+      },
+      "ayahs_count": 12
+    },
+    {
+      "quarter_number": 33,
+      "juz_number": 5,
+      "hizb_number": 9,
+      "quarter_in_hizb": 1,
+      "start": {
+        "surah_number": 4,
+        "surah_name_ar": "النساء",
+        "ayah_number": 24
+      },
+      "end": {
+        "surah_number": 4,
+        "surah_name_ar": "النساء",
+        "ayah_number": 35
+      },
+      "ayahs_count": 12
+    },
+    {
+      "quarter_number": 34,
+      "juz_number": 5,
+      "hizb_number": 9,
+      "quarter_in_hizb": 2,
+      "start": {
+        "surah_number": 4,
+        "surah_name_ar": "النساء",
+        "ayah_number": 36
+      },
+      "end": {
+        "surah_number": 4,
+        "surah_name_ar": "النساء",
+        "ayah_number": 57
+      },
+      "ayahs_count": 22
+    },
+    {
+      "quarter_number": 35,
+      "juz_number": 5,
+      "hizb_number": 9,
+      "quarter_in_hizb": 3,
+      "start": {
+        "surah_number": 4,
+        "surah_name_ar": "النساء",
+        "ayah_number": 58
+      },
+      "end": {
+        "surah_number": 4,
+        "surah_name_ar": "النساء",
+        "ayah_number": 73
+      },
+      "ayahs_count": 16
+    },
+    {
+      "quarter_number": 36,
+      "juz_number": 5,
+      "hizb_number": 9,
+      "quarter_in_hizb": 4,
+      "start": {
+        "surah_number": 4,
+        "surah_name_ar": "النساء",
+        "ayah_number": 74
+      },
+      "end": {
+        "surah_number": 4,
+        "surah_name_ar": "النساء",
+        "ayah_number": 87
+      },
+      "ayahs_count": 14
+    },
+    {
+      "quarter_number": 37,
+      "juz_number": 5,
+      "hizb_number": 10,
+      "quarter_in_hizb": 1,
+      "start": {
+        "surah_number": 4,
+        "surah_name_ar": "النساء",
+        "ayah_number": 88
+      },
+      "end": {
+        "surah_number": 4,
+        "surah_name_ar": "النساء",
+        "ayah_number": 99
+      },
+      "ayahs_count": 12
+    },
+    {
+      "quarter_number": 38,
+      "juz_number": 5,
+      "hizb_number": 10,
+      "quarter_in_hizb": 2,
+      "start": {
+        "surah_number": 4,
+        "surah_name_ar": "النساء",
+        "ayah_number": 100
+      },
+      "end": {
+        "surah_number": 4,
+        "surah_name_ar": "النساء",
+        "ayah_number": 113
+      },
+      "ayahs_count": 14
+    },
+    {
+      "quarter_number": 39,
+      "juz_number": 5,
+      "hizb_number": 10,
+      "quarter_in_hizb": 3,
+      "start": {
+        "surah_number": 4,
+        "surah_name_ar": "النساء",
+        "ayah_number": 114
+      },
+      "end": {
+        "surah_number": 4,
+        "surah_name_ar": "النساء",
+        "ayah_number": 134
+      },
+      "ayahs_count": 21
+    },
+    {
+      "quarter_number": 40,
+      "juz_number": 5,
+      "hizb_number": 10,
+      "quarter_in_hizb": 4,
+      "start": {
+        "surah_number": 4,
+        "surah_name_ar": "النساء",
+        "ayah_number": 135
+      },
+      "end": {
+        "surah_number": 4,
+        "surah_name_ar": "النساء",
+        "ayah_number": 147
+      },
+      "ayahs_count": 13
+    },
+    {
+      "quarter_number": 41,
+      "juz_number": 6,
+      "hizb_number": 11,
+      "quarter_in_hizb": 1,
+      "start": {
+        "surah_number": 4,
+        "surah_name_ar": "النساء",
+        "ayah_number": 148
+      },
+      "end": {
+        "surah_number": 4,
+        "surah_name_ar": "النساء",
+        "ayah_number": 162
+      },
+      "ayahs_count": 15
+    },
+    {
+      "quarter_number": 42,
+      "juz_number": 6,
+      "hizb_number": 11,
+      "quarter_in_hizb": 2,
+      "start": {
+        "surah_number": 4,
+        "surah_name_ar": "النساء",
+        "ayah_number": 163
+      },
+      "end": {
+        "surah_number": 4,
+        "surah_name_ar": "النساء",
+        "ayah_number": 176
+      },
+      "ayahs_count": 14
+    },
+    {
+      "quarter_number": 43,
+      "juz_number": 6,
+      "hizb_number": 11,
+      "quarter_in_hizb": 3,
+      "start": {
+        "surah_number": 5,
+        "surah_name_ar": "المائدة",
+        "ayah_number": 1
+      },
+      "end": {
+        "surah_number": 5,
+        "surah_name_ar": "المائدة",
+        "ayah_number": 11
+      },
+      "ayahs_count": 11
+    },
+    {
+      "quarter_number": 44,
+      "juz_number": 6,
+      "hizb_number": 11,
+      "quarter_in_hizb": 4,
+      "start": {
+        "surah_number": 5,
+        "surah_name_ar": "المائدة",
+        "ayah_number": 12
+      },
+      "end": {
+        "surah_number": 5,
+        "surah_name_ar": "المائدة",
+        "ayah_number": 26
+      },
+      "ayahs_count": 15
+    },
+    {
+      "quarter_number": 45,
+      "juz_number": 6,
+      "hizb_number": 12,
+      "quarter_in_hizb": 1,
+      "start": {
+        "surah_number": 5,
+        "surah_name_ar": "المائدة",
+        "ayah_number": 27
+      },
+      "end": {
+        "surah_number": 5,
+        "surah_name_ar": "المائدة",
+        "ayah_number": 40
+      },
+      "ayahs_count": 14
+    },
+    {
+      "quarter_number": 46,
+      "juz_number": 6,
+      "hizb_number": 12,
+      "quarter_in_hizb": 2,
+      "start": {
+        "surah_number": 5,
+        "surah_name_ar": "المائدة",
+        "ayah_number": 41
+      },
+      "end": {
+        "surah_number": 5,
+        "surah_name_ar": "المائدة",
+        "ayah_number": 50
+      },
+      "ayahs_count": 10
+    },
+    {
+      "quarter_number": 47,
+      "juz_number": 6,
+      "hizb_number": 12,
+      "quarter_in_hizb": 3,
+      "start": {
+        "surah_number": 5,
+        "surah_name_ar": "المائدة",
+        "ayah_number": 51
+      },
+      "end": {
+        "surah_number": 5,
+        "surah_name_ar": "المائدة",
+        "ayah_number": 66
+      },
+      "ayahs_count": 16
+    },
+    {
+      "quarter_number": 48,
+      "juz_number": 6,
+      "hizb_number": 12,
+      "quarter_in_hizb": 4,
+      "start": {
+        "surah_number": 5,
+        "surah_name_ar": "المائدة",
+        "ayah_number": 67
+      },
+      "end": {
+        "surah_number": 5,
+        "surah_name_ar": "المائدة",
+        "ayah_number": 81
+      },
+      "ayahs_count": 15
+    },
+    {
+      "quarter_number": 49,
+      "juz_number": 7,
+      "hizb_number": 13,
+      "quarter_in_hizb": 1,
+      "start": {
+        "surah_number": 5,
+        "surah_name_ar": "المائدة",
+        "ayah_number": 82
+      },
+      "end": {
+        "surah_number": 5,
+        "surah_name_ar": "المائدة",
+        "ayah_number": 96
+      },
+      "ayahs_count": 15
+    },
+    {
+      "quarter_number": 50,
+      "juz_number": 7,
+      "hizb_number": 13,
+      "quarter_in_hizb": 2,
+      "start": {
+        "surah_number": 5,
+        "surah_name_ar": "المائدة",
+        "ayah_number": 97
+      },
+      "end": {
+        "surah_number": 5,
+        "surah_name_ar": "المائدة",
+        "ayah_number": 108
+      },
+      "ayahs_count": 12
+    },
+    {
+      "quarter_number": 51,
+      "juz_number": 7,
+      "hizb_number": 13,
+      "quarter_in_hizb": 3,
+      "start": {
+        "surah_number": 5,
+        "surah_name_ar": "المائدة",
+        "ayah_number": 109
+      },
+      "end": {
+        "surah_number": 6,
+        "surah_name_ar": "الأنعام",
+        "ayah_number": 12
+      },
+      "ayahs_count": 24
+    },
+    {
+      "quarter_number": 52,
+      "juz_number": 7,
+      "hizb_number": 13,
+      "quarter_in_hizb": 4,
+      "start": {
+        "surah_number": 6,
+        "surah_name_ar": "الأنعام",
+        "ayah_number": 13
+      },
+      "end": {
+        "surah_number": 6,
+        "surah_name_ar": "الأنعام",
+        "ayah_number": 35
+      },
+      "ayahs_count": 23
+    },
+    {
+      "quarter_number": 53,
+      "juz_number": 7,
+      "hizb_number": 14,
+      "quarter_in_hizb": 1,
+      "start": {
+        "surah_number": 6,
+        "surah_name_ar": "الأنعام",
+        "ayah_number": 36
+      },
+      "end": {
+        "surah_number": 6,
+        "surah_name_ar": "الأنعام",
+        "ayah_number": 58
+      },
+      "ayahs_count": 23
+    },
+    {
+      "quarter_number": 54,
+      "juz_number": 7,
+      "hizb_number": 14,
+      "quarter_in_hizb": 2,
+      "start": {
+        "surah_number": 6,
+        "surah_name_ar": "الأنعام",
+        "ayah_number": 59
+      },
+      "end": {
+        "surah_number": 6,
+        "surah_name_ar": "الأنعام",
+        "ayah_number": 73
+      },
+      "ayahs_count": 15
+    },
+    {
+      "quarter_number": 55,
+      "juz_number": 7,
+      "hizb_number": 14,
+      "quarter_in_hizb": 3,
+      "start": {
+        "surah_number": 6,
+        "surah_name_ar": "الأنعام",
+        "ayah_number": 74
+      },
+      "end": {
+        "surah_number": 6,
+        "surah_name_ar": "الأنعام",
+        "ayah_number": 94
+      },
+      "ayahs_count": 21
+    },
+    {
+      "quarter_number": 56,
+      "juz_number": 7,
+      "hizb_number": 14,
+      "quarter_in_hizb": 4,
+      "start": {
+        "surah_number": 6,
+        "surah_name_ar": "الأنعام",
+        "ayah_number": 95
+      },
+      "end": {
+        "surah_number": 6,
+        "surah_name_ar": "الأنعام",
+        "ayah_number": 110
+      },
+      "ayahs_count": 16
+    },
+    {
+      "quarter_number": 57,
+      "juz_number": 8,
+      "hizb_number": 15,
+      "quarter_in_hizb": 1,
+      "start": {
+        "surah_number": 6,
+        "surah_name_ar": "الأنعام",
+        "ayah_number": 111
+      },
+      "end": {
+        "surah_number": 6,
+        "surah_name_ar": "الأنعام",
+        "ayah_number": 126
+      },
+      "ayahs_count": 16
+    },
+    {
+      "quarter_number": 58,
+      "juz_number": 8,
+      "hizb_number": 15,
+      "quarter_in_hizb": 2,
+      "start": {
+        "surah_number": 6,
+        "surah_name_ar": "الأنعام",
+        "ayah_number": 127
+      },
+      "end": {
+        "surah_number": 6,
+        "surah_name_ar": "الأنعام",
+        "ayah_number": 140
+      },
+      "ayahs_count": 14
+    },
+    {
+      "quarter_number": 59,
+      "juz_number": 8,
+      "hizb_number": 15,
+      "quarter_in_hizb": 3,
+      "start": {
+        "surah_number": 6,
+        "surah_name_ar": "الأنعام",
+        "ayah_number": 141
+      },
+      "end": {
+        "surah_number": 6,
+        "surah_name_ar": "الأنعام",
+        "ayah_number": 150
+      },
+      "ayahs_count": 10
+    },
+    {
+      "quarter_number": 60,
+      "juz_number": 8,
+      "hizb_number": 15,
+      "quarter_in_hizb": 4,
+      "start": {
+        "surah_number": 6,
+        "surah_name_ar": "الأنعام",
+        "ayah_number": 151
+      },
+      "end": {
+        "surah_number": 6,
+        "surah_name_ar": "الأنعام",
+        "ayah_number": 165
+      },
+      "ayahs_count": 15
+    },
+    {
+      "quarter_number": 61,
+      "juz_number": 8,
+      "hizb_number": 16,
+      "quarter_in_hizb": 1,
+      "start": {
+        "surah_number": 7,
+        "surah_name_ar": "الأعراف",
+        "ayah_number": 1
+      },
+      "end": {
+        "surah_number": 7,
+        "surah_name_ar": "الأعراف",
+        "ayah_number": 30
+      },
+      "ayahs_count": 30
+    },
+    {
+      "quarter_number": 62,
+      "juz_number": 8,
+      "hizb_number": 16,
+      "quarter_in_hizb": 2,
+      "start": {
+        "surah_number": 7,
+        "surah_name_ar": "الأعراف",
+        "ayah_number": 31
+      },
+      "end": {
+        "surah_number": 7,
+        "surah_name_ar": "الأعراف",
+        "ayah_number": 46
+      },
+      "ayahs_count": 16
+    },
+    {
+      "quarter_number": 63,
+      "juz_number": 8,
+      "hizb_number": 16,
+      "quarter_in_hizb": 3,
+      "start": {
+        "surah_number": 7,
+        "surah_name_ar": "الأعراف",
+        "ayah_number": 47
+      },
+      "end": {
+        "surah_number": 7,
+        "surah_name_ar": "الأعراف",
+        "ayah_number": 64
+      },
+      "ayahs_count": 18
+    },
+    {
+      "quarter_number": 64,
+      "juz_number": 8,
+      "hizb_number": 16,
+      "quarter_in_hizb": 4,
+      "start": {
+        "surah_number": 7,
+        "surah_name_ar": "الأعراف",
+        "ayah_number": 65
+      },
+      "end": {
+        "surah_number": 7,
+        "surah_name_ar": "الأعراف",
+        "ayah_number": 87
+      },
+      "ayahs_count": 23
+    },
+    {
+      "quarter_number": 65,
+      "juz_number": 9,
+      "hizb_number": 17,
+      "quarter_in_hizb": 1,
+      "start": {
+        "surah_number": 7,
+        "surah_name_ar": "الأعراف",
+        "ayah_number": 88
+      },
+      "end": {
+        "surah_number": 7,
+        "surah_name_ar": "الأعراف",
+        "ayah_number": 116
+      },
+      "ayahs_count": 29
+    },
+    {
+      "quarter_number": 66,
+      "juz_number": 9,
+      "hizb_number": 17,
+      "quarter_in_hizb": 2,
+      "start": {
+        "surah_number": 7,
+        "surah_name_ar": "الأعراف",
+        "ayah_number": 117
+      },
+      "end": {
+        "surah_number": 7,
+        "surah_name_ar": "الأعراف",
+        "ayah_number": 141
+      },
+      "ayahs_count": 25
+    },
+    {
+      "quarter_number": 67,
+      "juz_number": 9,
+      "hizb_number": 17,
+      "quarter_in_hizb": 3,
+      "start": {
+        "surah_number": 7,
+        "surah_name_ar": "الأعراف",
+        "ayah_number": 142
+      },
+      "end": {
+        "surah_number": 7,
+        "surah_name_ar": "الأعراف",
+        "ayah_number": 155
+      },
+      "ayahs_count": 14
+    },
+    {
+      "quarter_number": 68,
+      "juz_number": 9,
+      "hizb_number": 17,
+      "quarter_in_hizb": 4,
+      "start": {
+        "surah_number": 7,
+        "surah_name_ar": "الأعراف",
+        "ayah_number": 156
+      },
+      "end": {
+        "surah_number": 7,
+        "surah_name_ar": "الأعراف",
+        "ayah_number": 170
+      },
+      "ayahs_count": 15
+    },
+    {
+      "quarter_number": 69,
+      "juz_number": 9,
+      "hizb_number": 18,
+      "quarter_in_hizb": 1,
+      "start": {
+        "surah_number": 7,
+        "surah_name_ar": "الأعراف",
+        "ayah_number": 171
+      },
+      "end": {
+        "surah_number": 7,
+        "surah_name_ar": "الأعراف",
+        "ayah_number": 188
+      },
+      "ayahs_count": 18
+    },
+    {
+      "quarter_number": 70,
+      "juz_number": 9,
+      "hizb_number": 18,
+      "quarter_in_hizb": 2,
+      "start": {
+        "surah_number": 7,
+        "surah_name_ar": "الأعراف",
+        "ayah_number": 189
+      },
+      "end": {
+        "surah_number": 7,
+        "surah_name_ar": "الأعراف",
+        "ayah_number": 206
+      },
+      "ayahs_count": 18
+    },
+    {
+      "quarter_number": 71,
+      "juz_number": 9,
+      "hizb_number": 18,
+      "quarter_in_hizb": 3,
+      "start": {
+        "surah_number": 8,
+        "surah_name_ar": "الأنفال",
+        "ayah_number": 1
+      },
+      "end": {
+        "surah_number": 8,
+        "surah_name_ar": "الأنفال",
+        "ayah_number": 21
+      },
+      "ayahs_count": 21
+    },
+    {
+      "quarter_number": 72,
+      "juz_number": 9,
+      "hizb_number": 18,
+      "quarter_in_hizb": 4,
+      "start": {
+        "surah_number": 8,
+        "surah_name_ar": "الأنفال",
+        "ayah_number": 22
+      },
+      "end": {
+        "surah_number": 8,
+        "surah_name_ar": "الأنفال",
+        "ayah_number": 40
+      },
+      "ayahs_count": 19
+    },
+    {
+      "quarter_number": 73,
+      "juz_number": 10,
+      "hizb_number": 19,
+      "quarter_in_hizb": 1,
+      "start": {
+        "surah_number": 8,
+        "surah_name_ar": "الأنفال",
+        "ayah_number": 41
+      },
+      "end": {
+        "surah_number": 8,
+        "surah_name_ar": "الأنفال",
+        "ayah_number": 60
+      },
+      "ayahs_count": 20
+    },
+    {
+      "quarter_number": 74,
+      "juz_number": 10,
+      "hizb_number": 19,
+      "quarter_in_hizb": 2,
+      "start": {
+        "surah_number": 8,
+        "surah_name_ar": "الأنفال",
+        "ayah_number": 61
+      },
+      "end": {
+        "surah_number": 8,
+        "surah_name_ar": "الأنفال",
+        "ayah_number": 75
+      },
+      "ayahs_count": 15
+    },
+    {
+      "quarter_number": 75,
+      "juz_number": 10,
+      "hizb_number": 19,
+      "quarter_in_hizb": 3,
+      "start": {
+        "surah_number": 9,
+        "surah_name_ar": "التوبة",
+        "ayah_number": 1
+      },
+      "end": {
+        "surah_number": 9,
+        "surah_name_ar": "التوبة",
+        "ayah_number": 18
+      },
+      "ayahs_count": 18
+    },
+    {
+      "quarter_number": 76,
+      "juz_number": 10,
+      "hizb_number": 19,
+      "quarter_in_hizb": 4,
+      "start": {
+        "surah_number": 9,
+        "surah_name_ar": "التوبة",
+        "ayah_number": 19
+      },
+      "end": {
+        "surah_number": 9,
+        "surah_name_ar": "التوبة",
+        "ayah_number": 33
+      },
+      "ayahs_count": 15
+    },
+    {
+      "quarter_number": 77,
+      "juz_number": 10,
+      "hizb_number": 20,
+      "quarter_in_hizb": 1,
+      "start": {
+        "surah_number": 9,
+        "surah_name_ar": "التوبة",
+        "ayah_number": 34
+      },
+      "end": {
+        "surah_number": 9,
+        "surah_name_ar": "التوبة",
+        "ayah_number": 45
+      },
+      "ayahs_count": 12
+    },
+    {
+      "quarter_number": 78,
+      "juz_number": 10,
+      "hizb_number": 20,
+      "quarter_in_hizb": 2,
+      "start": {
+        "surah_number": 9,
+        "surah_name_ar": "التوبة",
+        "ayah_number": 46
+      },
+      "end": {
+        "surah_number": 9,
+        "surah_name_ar": "التوبة",
+        "ayah_number": 59
+      },
+      "ayahs_count": 14
+    },
+    {
+      "quarter_number": 79,
+      "juz_number": 10,
+      "hizb_number": 20,
+      "quarter_in_hizb": 3,
+      "start": {
+        "surah_number": 9,
+        "surah_name_ar": "التوبة",
+        "ayah_number": 60
+      },
+      "end": {
+        "surah_number": 9,
+        "surah_name_ar": "التوبة",
+        "ayah_number": 74
+      },
+      "ayahs_count": 15
+    },
+    {
+      "quarter_number": 80,
+      "juz_number": 10,
+      "hizb_number": 20,
+      "quarter_in_hizb": 4,
+      "start": {
+        "surah_number": 9,
+        "surah_name_ar": "التوبة",
+        "ayah_number": 75
+      },
+      "end": {
+        "surah_number": 9,
+        "surah_name_ar": "التوبة",
+        "ayah_number": 92
+      },
+      "ayahs_count": 18
+    },
+    {
+      "quarter_number": 81,
+      "juz_number": 11,
+      "hizb_number": 21,
+      "quarter_in_hizb": 1,
+      "start": {
+        "surah_number": 9,
+        "surah_name_ar": "التوبة",
+        "ayah_number": 93
+      },
+      "end": {
+        "surah_number": 9,
+        "surah_name_ar": "التوبة",
+        "ayah_number": 110
+      },
+      "ayahs_count": 18
+    },
+    {
+      "quarter_number": 82,
+      "juz_number": 11,
+      "hizb_number": 21,
+      "quarter_in_hizb": 2,
+      "start": {
+        "surah_number": 9,
+        "surah_name_ar": "التوبة",
+        "ayah_number": 111
+      },
+      "end": {
+        "surah_number": 9,
+        "surah_name_ar": "التوبة",
+        "ayah_number": 121
+      },
+      "ayahs_count": 11
+    },
+    {
+      "quarter_number": 83,
+      "juz_number": 11,
+      "hizb_number": 21,
+      "quarter_in_hizb": 3,
+      "start": {
+        "surah_number": 9,
+        "surah_name_ar": "التوبة",
+        "ayah_number": 122
+      },
+      "end": {
+        "surah_number": 10,
+        "surah_name_ar": "يونس",
+        "ayah_number": 10
+      },
+      "ayahs_count": 18
+    },
+    {
+      "quarter_number": 84,
+      "juz_number": 11,
+      "hizb_number": 21,
+      "quarter_in_hizb": 4,
+      "start": {
+        "surah_number": 10,
+        "surah_name_ar": "يونس",
+        "ayah_number": 11
+      },
+      "end": {
+        "surah_number": 10,
+        "surah_name_ar": "يونس",
+        "ayah_number": 25
+      },
+      "ayahs_count": 15
+    },
+    {
+      "quarter_number": 85,
+      "juz_number": 11,
+      "hizb_number": 22,
+      "quarter_in_hizb": 1,
+      "start": {
+        "surah_number": 10,
+        "surah_name_ar": "يونس",
+        "ayah_number": 26
+      },
+      "end": {
+        "surah_number": 10,
+        "surah_name_ar": "يونس",
+        "ayah_number": 52
+      },
+      "ayahs_count": 27
+    },
+    {
+      "quarter_number": 86,
+      "juz_number": 11,
+      "hizb_number": 22,
+      "quarter_in_hizb": 2,
+      "start": {
+        "surah_number": 10,
+        "surah_name_ar": "يونس",
+        "ayah_number": 53
+      },
+      "end": {
+        "surah_number": 10,
+        "surah_name_ar": "يونس",
+        "ayah_number": 70
+      },
+      "ayahs_count": 18
+    },
+    {
+      "quarter_number": 87,
+      "juz_number": 11,
+      "hizb_number": 22,
+      "quarter_in_hizb": 3,
+      "start": {
+        "surah_number": 10,
+        "surah_name_ar": "يونس",
+        "ayah_number": 71
+      },
+      "end": {
+        "surah_number": 10,
+        "surah_name_ar": "يونس",
+        "ayah_number": 89
+      },
+      "ayahs_count": 19
+    },
+    {
+      "quarter_number": 88,
+      "juz_number": 11,
+      "hizb_number": 22,
+      "quarter_in_hizb": 4,
+      "start": {
+        "surah_number": 10,
+        "surah_name_ar": "يونس",
+        "ayah_number": 90
+      },
+      "end": {
+        "surah_number": 11,
+        "surah_name_ar": "هود",
+        "ayah_number": 5
+      },
+      "ayahs_count": 25
+    },
+    {
+      "quarter_number": 89,
+      "juz_number": 12,
+      "hizb_number": 23,
+      "quarter_in_hizb": 1,
+      "start": {
+        "surah_number": 11,
+        "surah_name_ar": "هود",
+        "ayah_number": 6
+      },
+      "end": {
+        "surah_number": 11,
+        "surah_name_ar": "هود",
+        "ayah_number": 23
+      },
+      "ayahs_count": 18
+    },
+    {
+      "quarter_number": 90,
+      "juz_number": 12,
+      "hizb_number": 23,
+      "quarter_in_hizb": 2,
+      "start": {
+        "surah_number": 11,
+        "surah_name_ar": "هود",
+        "ayah_number": 24
+      },
+      "end": {
+        "surah_number": 11,
+        "surah_name_ar": "هود",
+        "ayah_number": 40
+      },
+      "ayahs_count": 17
+    },
+    {
+      "quarter_number": 91,
+      "juz_number": 12,
+      "hizb_number": 23,
+      "quarter_in_hizb": 3,
+      "start": {
+        "surah_number": 11,
+        "surah_name_ar": "هود",
+        "ayah_number": 41
+      },
+      "end": {
+        "surah_number": 11,
+        "surah_name_ar": "هود",
+        "ayah_number": 60
+      },
+      "ayahs_count": 20
+    },
+    {
+      "quarter_number": 92,
+      "juz_number": 12,
+      "hizb_number": 23,
+      "quarter_in_hizb": 4,
+      "start": {
+        "surah_number": 11,
+        "surah_name_ar": "هود",
+        "ayah_number": 61
+      },
+      "end": {
+        "surah_number": 11,
+        "surah_name_ar": "هود",
+        "ayah_number": 83
+      },
+      "ayahs_count": 23
+    },
+    {
+      "quarter_number": 93,
+      "juz_number": 12,
+      "hizb_number": 24,
+      "quarter_in_hizb": 1,
+      "start": {
+        "surah_number": 11,
+        "surah_name_ar": "هود",
+        "ayah_number": 84
+      },
+      "end": {
+        "surah_number": 11,
+        "surah_name_ar": "هود",
+        "ayah_number": 107
+      },
+      "ayahs_count": 24
+    },
+    {
+      "quarter_number": 94,
+      "juz_number": 12,
+      "hizb_number": 24,
+      "quarter_in_hizb": 2,
+      "start": {
+        "surah_number": 11,
+        "surah_name_ar": "هود",
+        "ayah_number": 108
+      },
+      "end": {
+        "surah_number": 12,
+        "surah_name_ar": "يوسف",
+        "ayah_number": 6
+      },
+      "ayahs_count": 22
+    },
+    {
+      "quarter_number": 95,
+      "juz_number": 12,
+      "hizb_number": 24,
+      "quarter_in_hizb": 3,
+      "start": {
+        "surah_number": 12,
+        "surah_name_ar": "يوسف",
+        "ayah_number": 7
+      },
+      "end": {
+        "surah_number": 12,
+        "surah_name_ar": "يوسف",
+        "ayah_number": 29
+      },
+      "ayahs_count": 23
+    },
+    {
+      "quarter_number": 96,
+      "juz_number": 12,
+      "hizb_number": 24,
+      "quarter_in_hizb": 4,
+      "start": {
+        "surah_number": 12,
+        "surah_name_ar": "يوسف",
+        "ayah_number": 30
+      },
+      "end": {
+        "surah_number": 12,
+        "surah_name_ar": "يوسف",
+        "ayah_number": 52
+      },
+      "ayahs_count": 23
+    },
+    {
+      "quarter_number": 97,
+      "juz_number": 13,
+      "hizb_number": 25,
+      "quarter_in_hizb": 1,
+      "start": {
+        "surah_number": 12,
+        "surah_name_ar": "يوسف",
+        "ayah_number": 53
+      },
+      "end": {
+        "surah_number": 12,
+        "surah_name_ar": "يوسف",
+        "ayah_number": 76
+      },
+      "ayahs_count": 24
+    },
+    {
+      "quarter_number": 98,
+      "juz_number": 13,
+      "hizb_number": 25,
+      "quarter_in_hizb": 2,
+      "start": {
+        "surah_number": 12,
+        "surah_name_ar": "يوسف",
+        "ayah_number": 77
+      },
+      "end": {
+        "surah_number": 12,
+        "surah_name_ar": "يوسف",
+        "ayah_number": 100
+      },
+      "ayahs_count": 24
+    },
+    {
+      "quarter_number": 99,
+      "juz_number": 13,
+      "hizb_number": 25,
+      "quarter_in_hizb": 3,
+      "start": {
+        "surah_number": 12,
+        "surah_name_ar": "يوسف",
+        "ayah_number": 101
+      },
+      "end": {
+        "surah_number": 13,
+        "surah_name_ar": "الرعد",
+        "ayah_number": 4
+      },
+      "ayahs_count": 15
+    },
+    {
+      "quarter_number": 100,
+      "juz_number": 13,
+      "hizb_number": 25,
+      "quarter_in_hizb": 4,
+      "start": {
+        "surah_number": 13,
+        "surah_name_ar": "الرعد",
+        "ayah_number": 5
+      },
+      "end": {
+        "surah_number": 13,
+        "surah_name_ar": "الرعد",
+        "ayah_number": 18
+      },
+      "ayahs_count": 14
+    },
+    {
+      "quarter_number": 101,
+      "juz_number": 13,
+      "hizb_number": 26,
+      "quarter_in_hizb": 1,
+      "start": {
+        "surah_number": 13,
+        "surah_name_ar": "الرعد",
+        "ayah_number": 19
+      },
+      "end": {
+        "surah_number": 13,
+        "surah_name_ar": "الرعد",
+        "ayah_number": 34
+      },
+      "ayahs_count": 16
+    },
+    {
+      "quarter_number": 102,
+      "juz_number": 13,
+      "hizb_number": 26,
+      "quarter_in_hizb": 2,
+      "start": {
+        "surah_number": 13,
+        "surah_name_ar": "الرعد",
+        "ayah_number": 35
+      },
+      "end": {
+        "surah_number": 14,
+        "surah_name_ar": "ابراهيم",
+        "ayah_number": 9
+      },
+      "ayahs_count": 18
+    },
+    {
+      "quarter_number": 103,
+      "juz_number": 13,
+      "hizb_number": 26,
+      "quarter_in_hizb": 3,
+      "start": {
+        "surah_number": 14,
+        "surah_name_ar": "ابراهيم",
+        "ayah_number": 10
+      },
+      "end": {
+        "surah_number": 14,
+        "surah_name_ar": "ابراهيم",
+        "ayah_number": 27
+      },
+      "ayahs_count": 18
+    },
+    {
+      "quarter_number": 104,
+      "juz_number": 13,
+      "hizb_number": 26,
+      "quarter_in_hizb": 4,
+      "start": {
+        "surah_number": 14,
+        "surah_name_ar": "ابراهيم",
+        "ayah_number": 28
+      },
+      "end": {
+        "surah_number": 14,
+        "surah_name_ar": "ابراهيم",
+        "ayah_number": 52
+      },
+      "ayahs_count": 25
+    },
+    {
+      "quarter_number": 105,
+      "juz_number": 14,
+      "hizb_number": 27,
+      "quarter_in_hizb": 1,
+      "start": {
+        "surah_number": 15,
+        "surah_name_ar": "الحجر",
+        "ayah_number": 1
+      },
+      "end": {
+        "surah_number": 15,
+        "surah_name_ar": "الحجر",
+        "ayah_number": 49
+      },
+      "ayahs_count": 49
+    },
+    {
+      "quarter_number": 106,
+      "juz_number": 14,
+      "hizb_number": 27,
+      "quarter_in_hizb": 2,
+      "start": {
+        "surah_number": 15,
+        "surah_name_ar": "الحجر",
+        "ayah_number": 50
+      },
+      "end": {
+        "surah_number": 15,
+        "surah_name_ar": "الحجر",
+        "ayah_number": 99
+      },
+      "ayahs_count": 50
+    },
+    {
+      "quarter_number": 107,
+      "juz_number": 14,
+      "hizb_number": 27,
+      "quarter_in_hizb": 3,
+      "start": {
+        "surah_number": 16,
+        "surah_name_ar": "النحل",
+        "ayah_number": 1
+      },
+      "end": {
+        "surah_number": 16,
+        "surah_name_ar": "النحل",
+        "ayah_number": 29
+      },
+      "ayahs_count": 29
+    },
+    {
+      "quarter_number": 108,
+      "juz_number": 14,
+      "hizb_number": 27,
+      "quarter_in_hizb": 4,
+      "start": {
+        "surah_number": 16,
+        "surah_name_ar": "النحل",
+        "ayah_number": 30
+      },
+      "end": {
+        "surah_number": 16,
+        "surah_name_ar": "النحل",
+        "ayah_number": 50
+      },
+      "ayahs_count": 21
+    },
+    {
+      "quarter_number": 109,
+      "juz_number": 14,
+      "hizb_number": 28,
+      "quarter_in_hizb": 1,
+      "start": {
+        "surah_number": 16,
+        "surah_name_ar": "النحل",
+        "ayah_number": 51
+      },
+      "end": {
+        "surah_number": 16,
+        "surah_name_ar": "النحل",
+        "ayah_number": 74
+      },
+      "ayahs_count": 24
+    },
+    {
+      "quarter_number": 110,
+      "juz_number": 14,
+      "hizb_number": 28,
+      "quarter_in_hizb": 2,
+      "start": {
+        "surah_number": 16,
+        "surah_name_ar": "النحل",
+        "ayah_number": 75
+      },
+      "end": {
+        "surah_number": 16,
+        "surah_name_ar": "النحل",
+        "ayah_number": 89
+      },
+      "ayahs_count": 15
+    },
+    {
+      "quarter_number": 111,
+      "juz_number": 14,
+      "hizb_number": 28,
+      "quarter_in_hizb": 3,
+      "start": {
+        "surah_number": 16,
+        "surah_name_ar": "النحل",
+        "ayah_number": 90
+      },
+      "end": {
+        "surah_number": 16,
+        "surah_name_ar": "النحل",
+        "ayah_number": 110
+      },
+      "ayahs_count": 21
+    },
+    {
+      "quarter_number": 112,
+      "juz_number": 14,
+      "hizb_number": 28,
+      "quarter_in_hizb": 4,
+      "start": {
+        "surah_number": 16,
+        "surah_name_ar": "النحل",
+        "ayah_number": 111
+      },
+      "end": {
+        "surah_number": 16,
+        "surah_name_ar": "النحل",
+        "ayah_number": 128
+      },
+      "ayahs_count": 18
+    },
+    {
+      "quarter_number": 113,
+      "juz_number": 15,
+      "hizb_number": 29,
+      "quarter_in_hizb": 1,
+      "start": {
+        "surah_number": 17,
+        "surah_name_ar": "الإسراء",
+        "ayah_number": 1
+      },
+      "end": {
+        "surah_number": 17,
+        "surah_name_ar": "الإسراء",
+        "ayah_number": 22
+      },
+      "ayahs_count": 22
+    },
+    {
+      "quarter_number": 114,
+      "juz_number": 15,
+      "hizb_number": 29,
+      "quarter_in_hizb": 2,
+      "start": {
+        "surah_number": 17,
+        "surah_name_ar": "الإسراء",
+        "ayah_number": 23
+      },
+      "end": {
+        "surah_number": 17,
+        "surah_name_ar": "الإسراء",
+        "ayah_number": 49
+      },
+      "ayahs_count": 27
+    },
+    {
+      "quarter_number": 115,
+      "juz_number": 15,
+      "hizb_number": 29,
+      "quarter_in_hizb": 3,
+      "start": {
+        "surah_number": 17,
+        "surah_name_ar": "الإسراء",
+        "ayah_number": 50
+      },
+      "end": {
+        "surah_number": 17,
+        "surah_name_ar": "الإسراء",
+        "ayah_number": 69
+      },
+      "ayahs_count": 20
+    },
+    {
+      "quarter_number": 116,
+      "juz_number": 15,
+      "hizb_number": 29,
+      "quarter_in_hizb": 4,
+      "start": {
+        "surah_number": 17,
+        "surah_name_ar": "الإسراء",
+        "ayah_number": 70
+      },
+      "end": {
+        "surah_number": 17,
+        "surah_name_ar": "الإسراء",
+        "ayah_number": 98
+      },
+      "ayahs_count": 29
+    },
+    {
+      "quarter_number": 117,
+      "juz_number": 15,
+      "hizb_number": 30,
+      "quarter_in_hizb": 1,
+      "start": {
+        "surah_number": 17,
+        "surah_name_ar": "الإسراء",
+        "ayah_number": 99
+      },
+      "end": {
+        "surah_number": 18,
+        "surah_name_ar": "الكهف",
+        "ayah_number": 16
+      },
+      "ayahs_count": 29
+    },
+    {
+      "quarter_number": 118,
+      "juz_number": 15,
+      "hizb_number": 30,
+      "quarter_in_hizb": 2,
+      "start": {
+        "surah_number": 18,
+        "surah_name_ar": "الكهف",
+        "ayah_number": 17
+      },
+      "end": {
+        "surah_number": 18,
+        "surah_name_ar": "الكهف",
+        "ayah_number": 31
+      },
+      "ayahs_count": 15
+    },
+    {
+      "quarter_number": 119,
+      "juz_number": 15,
+      "hizb_number": 30,
+      "quarter_in_hizb": 3,
+      "start": {
+        "surah_number": 18,
+        "surah_name_ar": "الكهف",
+        "ayah_number": 32
+      },
+      "end": {
+        "surah_number": 18,
+        "surah_name_ar": "الكهف",
+        "ayah_number": 50
+      },
+      "ayahs_count": 19
+    },
+    {
+      "quarter_number": 120,
+      "juz_number": 15,
+      "hizb_number": 30,
+      "quarter_in_hizb": 4,
+      "start": {
+        "surah_number": 18,
+        "surah_name_ar": "الكهف",
+        "ayah_number": 51
+      },
+      "end": {
+        "surah_number": 18,
+        "surah_name_ar": "الكهف",
+        "ayah_number": 74
+      },
+      "ayahs_count": 24
+    },
+    {
+      "quarter_number": 121,
+      "juz_number": 16,
+      "hizb_number": 31,
+      "quarter_in_hizb": 1,
+      "start": {
+        "surah_number": 18,
+        "surah_name_ar": "الكهف",
+        "ayah_number": 75
+      },
+      "end": {
+        "surah_number": 18,
+        "surah_name_ar": "الكهف",
+        "ayah_number": 98
+      },
+      "ayahs_count": 24
+    },
+    {
+      "quarter_number": 122,
+      "juz_number": 16,
+      "hizb_number": 31,
+      "quarter_in_hizb": 2,
+      "start": {
+        "surah_number": 18,
+        "surah_name_ar": "الكهف",
+        "ayah_number": 99
+      },
+      "end": {
+        "surah_number": 19,
+        "surah_name_ar": "مريم",
+        "ayah_number": 21
+      },
+      "ayahs_count": 33
+    },
+    {
+      "quarter_number": 123,
+      "juz_number": 16,
+      "hizb_number": 31,
+      "quarter_in_hizb": 3,
+      "start": {
+        "surah_number": 19,
+        "surah_name_ar": "مريم",
+        "ayah_number": 22
+      },
+      "end": {
+        "surah_number": 19,
+        "surah_name_ar": "مريم",
+        "ayah_number": 58
+      },
+      "ayahs_count": 37
+    },
+    {
+      "quarter_number": 124,
+      "juz_number": 16,
+      "hizb_number": 31,
+      "quarter_in_hizb": 4,
+      "start": {
+        "surah_number": 19,
+        "surah_name_ar": "مريم",
+        "ayah_number": 59
+      },
+      "end": {
+        "surah_number": 19,
+        "surah_name_ar": "مريم",
+        "ayah_number": 98
+      },
+      "ayahs_count": 40
+    },
+    {
+      "quarter_number": 125,
+      "juz_number": 16,
+      "hizb_number": 32,
+      "quarter_in_hizb": 1,
+      "start": {
+        "surah_number": 20,
+        "surah_name_ar": "طه",
+        "ayah_number": 1
+      },
+      "end": {
+        "surah_number": 20,
+        "surah_name_ar": "طه",
+        "ayah_number": 54
+      },
+      "ayahs_count": 54
+    },
+    {
+      "quarter_number": 126,
+      "juz_number": 16,
+      "hizb_number": 32,
+      "quarter_in_hizb": 2,
+      "start": {
+        "surah_number": 20,
+        "surah_name_ar": "طه",
+        "ayah_number": 55
+      },
+      "end": {
+        "surah_number": 20,
+        "surah_name_ar": "طه",
+        "ayah_number": 82
+      },
+      "ayahs_count": 28
+    },
+    {
+      "quarter_number": 127,
+      "juz_number": 16,
+      "hizb_number": 32,
+      "quarter_in_hizb": 3,
+      "start": {
+        "surah_number": 20,
+        "surah_name_ar": "طه",
+        "ayah_number": 83
+      },
+      "end": {
+        "surah_number": 20,
+        "surah_name_ar": "طه",
+        "ayah_number": 110
+      },
+      "ayahs_count": 28
+    },
+    {
+      "quarter_number": 128,
+      "juz_number": 16,
+      "hizb_number": 32,
+      "quarter_in_hizb": 4,
+      "start": {
+        "surah_number": 20,
+        "surah_name_ar": "طه",
+        "ayah_number": 111
+      },
+      "end": {
+        "surah_number": 20,
+        "surah_name_ar": "طه",
+        "ayah_number": 135
+      },
+      "ayahs_count": 25
+    },
+    {
+      "quarter_number": 129,
+      "juz_number": 17,
+      "hizb_number": 33,
+      "quarter_in_hizb": 1,
+      "start": {
+        "surah_number": 21,
+        "surah_name_ar": "الأنبياء",
+        "ayah_number": 1
+      },
+      "end": {
+        "surah_number": 21,
+        "surah_name_ar": "الأنبياء",
+        "ayah_number": 28
+      },
+      "ayahs_count": 28
+    },
+    {
+      "quarter_number": 130,
+      "juz_number": 17,
+      "hizb_number": 33,
+      "quarter_in_hizb": 2,
+      "start": {
+        "surah_number": 21,
+        "surah_name_ar": "الأنبياء",
+        "ayah_number": 29
+      },
+      "end": {
+        "surah_number": 21,
+        "surah_name_ar": "الأنبياء",
+        "ayah_number": 50
+      },
+      "ayahs_count": 22
+    },
+    {
+      "quarter_number": 131,
+      "juz_number": 17,
+      "hizb_number": 33,
+      "quarter_in_hizb": 3,
+      "start": {
+        "surah_number": 21,
+        "surah_name_ar": "الأنبياء",
+        "ayah_number": 51
+      },
+      "end": {
+        "surah_number": 21,
+        "surah_name_ar": "الأنبياء",
+        "ayah_number": 82
+      },
+      "ayahs_count": 32
+    },
+    {
+      "quarter_number": 132,
+      "juz_number": 17,
+      "hizb_number": 33,
+      "quarter_in_hizb": 4,
+      "start": {
+        "surah_number": 21,
+        "surah_name_ar": "الأنبياء",
+        "ayah_number": 83
+      },
+      "end": {
+        "surah_number": 21,
+        "surah_name_ar": "الأنبياء",
+        "ayah_number": 112
+      },
+      "ayahs_count": 30
+    },
+    {
+      "quarter_number": 133,
+      "juz_number": 17,
+      "hizb_number": 34,
+      "quarter_in_hizb": 1,
+      "start": {
+        "surah_number": 22,
+        "surah_name_ar": "الحج",
+        "ayah_number": 1
+      },
+      "end": {
+        "surah_number": 22,
+        "surah_name_ar": "الحج",
+        "ayah_number": 18
+      },
+      "ayahs_count": 18
+    },
+    {
+      "quarter_number": 134,
+      "juz_number": 17,
+      "hizb_number": 34,
+      "quarter_in_hizb": 2,
+      "start": {
+        "surah_number": 22,
+        "surah_name_ar": "الحج",
+        "ayah_number": 19
+      },
+      "end": {
+        "surah_number": 22,
+        "surah_name_ar": "الحج",
+        "ayah_number": 37
+      },
+      "ayahs_count": 19
+    },
+    {
+      "quarter_number": 135,
+      "juz_number": 17,
+      "hizb_number": 34,
+      "quarter_in_hizb": 3,
+      "start": {
+        "surah_number": 22,
+        "surah_name_ar": "الحج",
+        "ayah_number": 38
+      },
+      "end": {
+        "surah_number": 22,
+        "surah_name_ar": "الحج",
+        "ayah_number": 59
+      },
+      "ayahs_count": 22
+    },
+    {
+      "quarter_number": 136,
+      "juz_number": 17,
+      "hizb_number": 34,
+      "quarter_in_hizb": 4,
+      "start": {
+        "surah_number": 22,
+        "surah_name_ar": "الحج",
+        "ayah_number": 60
+      },
+      "end": {
+        "surah_number": 22,
+        "surah_name_ar": "الحج",
+        "ayah_number": 78
+      },
+      "ayahs_count": 19
+    },
+    {
+      "quarter_number": 137,
+      "juz_number": 18,
+      "hizb_number": 35,
+      "quarter_in_hizb": 1,
+      "start": {
+        "surah_number": 23,
+        "surah_name_ar": "المؤمنون",
+        "ayah_number": 1
+      },
+      "end": {
+        "surah_number": 23,
+        "surah_name_ar": "المؤمنون",
+        "ayah_number": 35
+      },
+      "ayahs_count": 35
+    },
+    {
+      "quarter_number": 138,
+      "juz_number": 18,
+      "hizb_number": 35,
+      "quarter_in_hizb": 2,
+      "start": {
+        "surah_number": 23,
+        "surah_name_ar": "المؤمنون",
+        "ayah_number": 36
+      },
+      "end": {
+        "surah_number": 23,
+        "surah_name_ar": "المؤمنون",
+        "ayah_number": 74
+      },
+      "ayahs_count": 39
+    },
+    {
+      "quarter_number": 139,
+      "juz_number": 18,
+      "hizb_number": 35,
+      "quarter_in_hizb": 3,
+      "start": {
+        "surah_number": 23,
+        "surah_name_ar": "المؤمنون",
+        "ayah_number": 75
+      },
+      "end": {
+        "surah_number": 23,
+        "surah_name_ar": "المؤمنون",
+        "ayah_number": 118
+      },
+      "ayahs_count": 44
+    },
+    {
+      "quarter_number": 140,
+      "juz_number": 18,
+      "hizb_number": 35,
+      "quarter_in_hizb": 4,
+      "start": {
+        "surah_number": 24,
+        "surah_name_ar": "النور",
+        "ayah_number": 1
+      },
+      "end": {
+        "surah_number": 24,
+        "surah_name_ar": "النور",
+        "ayah_number": 20
+      },
+      "ayahs_count": 20
+    },
+    {
+      "quarter_number": 141,
+      "juz_number": 18,
+      "hizb_number": 36,
+      "quarter_in_hizb": 1,
+      "start": {
+        "surah_number": 24,
+        "surah_name_ar": "النور",
+        "ayah_number": 21
+      },
+      "end": {
+        "surah_number": 24,
+        "surah_name_ar": "النور",
+        "ayah_number": 34
+      },
+      "ayahs_count": 14
+    },
+    {
+      "quarter_number": 142,
+      "juz_number": 18,
+      "hizb_number": 36,
+      "quarter_in_hizb": 2,
+      "start": {
+        "surah_number": 24,
+        "surah_name_ar": "النور",
+        "ayah_number": 35
+      },
+      "end": {
+        "surah_number": 24,
+        "surah_name_ar": "النور",
+        "ayah_number": 52
+      },
+      "ayahs_count": 18
+    },
+    {
+      "quarter_number": 143,
+      "juz_number": 18,
+      "hizb_number": 36,
+      "quarter_in_hizb": 3,
+      "start": {
+        "surah_number": 24,
+        "surah_name_ar": "النور",
+        "ayah_number": 53
+      },
+      "end": {
+        "surah_number": 24,
+        "surah_name_ar": "النور",
+        "ayah_number": 64
+      },
+      "ayahs_count": 12
+    },
+    {
+      "quarter_number": 144,
+      "juz_number": 18,
+      "hizb_number": 36,
+      "quarter_in_hizb": 4,
+      "start": {
+        "surah_number": 25,
+        "surah_name_ar": "الفرقان",
+        "ayah_number": 1
+      },
+      "end": {
+        "surah_number": 25,
+        "surah_name_ar": "الفرقان",
+        "ayah_number": 20
+      },
+      "ayahs_count": 20
+    },
+    {
+      "quarter_number": 145,
+      "juz_number": 19,
+      "hizb_number": 37,
+      "quarter_in_hizb": 1,
+      "start": {
+        "surah_number": 25,
+        "surah_name_ar": "الفرقان",
+        "ayah_number": 21
+      },
+      "end": {
+        "surah_number": 25,
+        "surah_name_ar": "الفرقان",
+        "ayah_number": 52
+      },
+      "ayahs_count": 32
+    },
+    {
+      "quarter_number": 146,
+      "juz_number": 19,
+      "hizb_number": 37,
+      "quarter_in_hizb": 2,
+      "start": {
+        "surah_number": 25,
+        "surah_name_ar": "الفرقان",
+        "ayah_number": 53
+      },
+      "end": {
+        "surah_number": 25,
+        "surah_name_ar": "الفرقان",
+        "ayah_number": 77
+      },
+      "ayahs_count": 25
+    },
+    {
+      "quarter_number": 147,
+      "juz_number": 19,
+      "hizb_number": 37,
+      "quarter_in_hizb": 3,
+      "start": {
+        "surah_number": 26,
+        "surah_name_ar": "الشعراء",
+        "ayah_number": 1
+      },
+      "end": {
+        "surah_number": 26,
+        "surah_name_ar": "الشعراء",
+        "ayah_number": 51
+      },
+      "ayahs_count": 51
+    },
+    {
+      "quarter_number": 148,
+      "juz_number": 19,
+      "hizb_number": 37,
+      "quarter_in_hizb": 4,
+      "start": {
+        "surah_number": 26,
+        "surah_name_ar": "الشعراء",
+        "ayah_number": 52
+      },
+      "end": {
+        "surah_number": 26,
+        "surah_name_ar": "الشعراء",
+        "ayah_number": 110
+      },
+      "ayahs_count": 59
+    },
+    {
+      "quarter_number": 149,
+      "juz_number": 19,
+      "hizb_number": 38,
+      "quarter_in_hizb": 1,
+      "start": {
+        "surah_number": 26,
+        "surah_name_ar": "الشعراء",
+        "ayah_number": 111
+      },
+      "end": {
+        "surah_number": 26,
+        "surah_name_ar": "الشعراء",
+        "ayah_number": 180
+      },
+      "ayahs_count": 70
+    },
+    {
+      "quarter_number": 150,
+      "juz_number": 19,
+      "hizb_number": 38,
+      "quarter_in_hizb": 2,
+      "start": {
+        "surah_number": 26,
+        "surah_name_ar": "الشعراء",
+        "ayah_number": 181
+      },
+      "end": {
+        "surah_number": 26,
+        "surah_name_ar": "الشعراء",
+        "ayah_number": 227
+      },
+      "ayahs_count": 47
+    },
+    {
+      "quarter_number": 151,
+      "juz_number": 19,
+      "hizb_number": 38,
+      "quarter_in_hizb": 3,
+      "start": {
+        "surah_number": 27,
+        "surah_name_ar": "النمل",
+        "ayah_number": 1
+      },
+      "end": {
+        "surah_number": 27,
+        "surah_name_ar": "النمل",
+        "ayah_number": 26
+      },
+      "ayahs_count": 26
+    },
+    {
+      "quarter_number": 152,
+      "juz_number": 19,
+      "hizb_number": 38,
+      "quarter_in_hizb": 4,
+      "start": {
+        "surah_number": 27,
+        "surah_name_ar": "النمل",
+        "ayah_number": 27
+      },
+      "end": {
+        "surah_number": 27,
+        "surah_name_ar": "النمل",
+        "ayah_number": 55
+      },
+      "ayahs_count": 29
+    },
+    {
+      "quarter_number": 153,
+      "juz_number": 20,
+      "hizb_number": 39,
+      "quarter_in_hizb": 1,
+      "start": {
+        "surah_number": 27,
+        "surah_name_ar": "النمل",
+        "ayah_number": 56
+      },
+      "end": {
+        "surah_number": 27,
+        "surah_name_ar": "النمل",
+        "ayah_number": 81
+      },
+      "ayahs_count": 26
+    },
+    {
+      "quarter_number": 154,
+      "juz_number": 20,
+      "hizb_number": 39,
+      "quarter_in_hizb": 2,
+      "start": {
+        "surah_number": 27,
+        "surah_name_ar": "النمل",
+        "ayah_number": 82
+      },
+      "end": {
+        "surah_number": 28,
+        "surah_name_ar": "القصص",
+        "ayah_number": 11
+      },
+      "ayahs_count": 23
+    },
+    {
+      "quarter_number": 155,
+      "juz_number": 20,
+      "hizb_number": 39,
+      "quarter_in_hizb": 3,
+      "start": {
+        "surah_number": 28,
+        "surah_name_ar": "القصص",
+        "ayah_number": 12
+      },
+      "end": {
+        "surah_number": 28,
+        "surah_name_ar": "القصص",
+        "ayah_number": 28
+      },
+      "ayahs_count": 17
+    },
+    {
+      "quarter_number": 156,
+      "juz_number": 20,
+      "hizb_number": 39,
+      "quarter_in_hizb": 4,
+      "start": {
+        "surah_number": 28,
+        "surah_name_ar": "القصص",
+        "ayah_number": 29
+      },
+      "end": {
+        "surah_number": 28,
+        "surah_name_ar": "القصص",
+        "ayah_number": 50
+      },
+      "ayahs_count": 22
+    },
+    {
+      "quarter_number": 157,
+      "juz_number": 20,
+      "hizb_number": 40,
+      "quarter_in_hizb": 1,
+      "start": {
+        "surah_number": 28,
+        "surah_name_ar": "القصص",
+        "ayah_number": 51
+      },
+      "end": {
+        "surah_number": 28,
+        "surah_name_ar": "القصص",
+        "ayah_number": 75
+      },
+      "ayahs_count": 25
+    },
+    {
+      "quarter_number": 158,
+      "juz_number": 20,
+      "hizb_number": 40,
+      "quarter_in_hizb": 2,
+      "start": {
+        "surah_number": 28,
+        "surah_name_ar": "القصص",
+        "ayah_number": 76
+      },
+      "end": {
+        "surah_number": 28,
+        "surah_name_ar": "القصص",
+        "ayah_number": 88
+      },
+      "ayahs_count": 13
+    },
+    {
+      "quarter_number": 159,
+      "juz_number": 20,
+      "hizb_number": 40,
+      "quarter_in_hizb": 3,
+      "start": {
+        "surah_number": 29,
+        "surah_name_ar": "العنكبوت",
+        "ayah_number": 1
+      },
+      "end": {
+        "surah_number": 29,
+        "surah_name_ar": "العنكبوت",
+        "ayah_number": 25
+      },
+      "ayahs_count": 25
+    },
+    {
+      "quarter_number": 160,
+      "juz_number": 20,
+      "hizb_number": 40,
+      "quarter_in_hizb": 4,
+      "start": {
+        "surah_number": 29,
+        "surah_name_ar": "العنكبوت",
+        "ayah_number": 26
+      },
+      "end": {
+        "surah_number": 29,
+        "surah_name_ar": "العنكبوت",
+        "ayah_number": 45
+      },
+      "ayahs_count": 20
+    },
+    {
+      "quarter_number": 161,
+      "juz_number": 21,
+      "hizb_number": 41,
+      "quarter_in_hizb": 1,
+      "start": {
+        "surah_number": 29,
+        "surah_name_ar": "العنكبوت",
+        "ayah_number": 46
+      },
+      "end": {
+        "surah_number": 29,
+        "surah_name_ar": "العنكبوت",
+        "ayah_number": 69
+      },
+      "ayahs_count": 24
+    },
+    {
+      "quarter_number": 162,
+      "juz_number": 21,
+      "hizb_number": 41,
+      "quarter_in_hizb": 2,
+      "start": {
+        "surah_number": 30,
+        "surah_name_ar": "الروم",
+        "ayah_number": 1
+      },
+      "end": {
+        "surah_number": 30,
+        "surah_name_ar": "الروم",
+        "ayah_number": 30
+      },
+      "ayahs_count": 30
+    },
+    {
+      "quarter_number": 163,
+      "juz_number": 21,
+      "hizb_number": 41,
+      "quarter_in_hizb": 3,
+      "start": {
+        "surah_number": 30,
+        "surah_name_ar": "الروم",
+        "ayah_number": 31
+      },
+      "end": {
+        "surah_number": 30,
+        "surah_name_ar": "الروم",
+        "ayah_number": 53
+      },
+      "ayahs_count": 23
+    },
+    {
+      "quarter_number": 164,
+      "juz_number": 21,
+      "hizb_number": 41,
+      "quarter_in_hizb": 4,
+      "start": {
+        "surah_number": 30,
+        "surah_name_ar": "الروم",
+        "ayah_number": 54
+      },
+      "end": {
+        "surah_number": 31,
+        "surah_name_ar": "لقمان",
+        "ayah_number": 21
+      },
+      "ayahs_count": 28
+    },
+    {
+      "quarter_number": 165,
+      "juz_number": 21,
+      "hizb_number": 42,
+      "quarter_in_hizb": 1,
+      "start": {
+        "surah_number": 31,
+        "surah_name_ar": "لقمان",
+        "ayah_number": 22
+      },
+      "end": {
+        "surah_number": 32,
+        "surah_name_ar": "السجدة",
+        "ayah_number": 10
+      },
+      "ayahs_count": 23
+    },
+    {
+      "quarter_number": 166,
+      "juz_number": 21,
+      "hizb_number": 42,
+      "quarter_in_hizb": 2,
+      "start": {
+        "surah_number": 32,
+        "surah_name_ar": "السجدة",
+        "ayah_number": 11
+      },
+      "end": {
+        "surah_number": 32,
+        "surah_name_ar": "السجدة",
+        "ayah_number": 30
+      },
+      "ayahs_count": 20
+    },
+    {
+      "quarter_number": 167,
+      "juz_number": 21,
+      "hizb_number": 42,
+      "quarter_in_hizb": 3,
+      "start": {
+        "surah_number": 33,
+        "surah_name_ar": "الأحزاب",
+        "ayah_number": 1
+      },
+      "end": {
+        "surah_number": 33,
+        "surah_name_ar": "الأحزاب",
+        "ayah_number": 17
+      },
+      "ayahs_count": 17
+    },
+    {
+      "quarter_number": 168,
+      "juz_number": 21,
+      "hizb_number": 42,
+      "quarter_in_hizb": 4,
+      "start": {
+        "surah_number": 33,
+        "surah_name_ar": "الأحزاب",
+        "ayah_number": 18
+      },
+      "end": {
+        "surah_number": 33,
+        "surah_name_ar": "الأحزاب",
+        "ayah_number": 30
+      },
+      "ayahs_count": 13
+    },
+    {
+      "quarter_number": 169,
+      "juz_number": 22,
+      "hizb_number": 43,
+      "quarter_in_hizb": 1,
+      "start": {
+        "surah_number": 33,
+        "surah_name_ar": "الأحزاب",
+        "ayah_number": 31
+      },
+      "end": {
+        "surah_number": 33,
+        "surah_name_ar": "الأحزاب",
+        "ayah_number": 50
+      },
+      "ayahs_count": 20
+    },
+    {
+      "quarter_number": 170,
+      "juz_number": 22,
+      "hizb_number": 43,
+      "quarter_in_hizb": 2,
+      "start": {
+        "surah_number": 33,
+        "surah_name_ar": "الأحزاب",
+        "ayah_number": 51
+      },
+      "end": {
+        "surah_number": 33,
+        "surah_name_ar": "الأحزاب",
+        "ayah_number": 59
+      },
+      "ayahs_count": 9
+    },
+    {
+      "quarter_number": 171,
+      "juz_number": 22,
+      "hizb_number": 43,
+      "quarter_in_hizb": 3,
+      "start": {
+        "surah_number": 33,
+        "surah_name_ar": "الأحزاب",
+        "ayah_number": 60
+      },
+      "end": {
+        "surah_number": 34,
+        "surah_name_ar": "سبإ",
+        "ayah_number": 9
+      },
+      "ayahs_count": 23
+    },
+    {
+      "quarter_number": 172,
+      "juz_number": 22,
+      "hizb_number": 43,
+      "quarter_in_hizb": 4,
+      "start": {
+        "surah_number": 34,
+        "surah_name_ar": "سبإ",
+        "ayah_number": 10
+      },
+      "end": {
+        "surah_number": 34,
+        "surah_name_ar": "سبإ",
+        "ayah_number": 23
+      },
+      "ayahs_count": 14
+    },
+    {
+      "quarter_number": 173,
+      "juz_number": 22,
+      "hizb_number": 44,
+      "quarter_in_hizb": 1,
+      "start": {
+        "surah_number": 34,
+        "surah_name_ar": "سبإ",
+        "ayah_number": 24
+      },
+      "end": {
+        "surah_number": 34,
+        "surah_name_ar": "سبإ",
+        "ayah_number": 45
+      },
+      "ayahs_count": 22
+    },
+    {
+      "quarter_number": 174,
+      "juz_number": 22,
+      "hizb_number": 44,
+      "quarter_in_hizb": 2,
+      "start": {
+        "surah_number": 34,
+        "surah_name_ar": "سبإ",
+        "ayah_number": 46
+      },
+      "end": {
+        "surah_number": 35,
+        "surah_name_ar": "فاطر",
+        "ayah_number": 14
+      },
+      "ayahs_count": 23
+    },
+    {
+      "quarter_number": 175,
+      "juz_number": 22,
+      "hizb_number": 44,
+      "quarter_in_hizb": 3,
+      "start": {
+        "surah_number": 35,
+        "surah_name_ar": "فاطر",
+        "ayah_number": 15
+      },
+      "end": {
+        "surah_number": 35,
+        "surah_name_ar": "فاطر",
+        "ayah_number": 40
+      },
+      "ayahs_count": 26
+    },
+    {
+      "quarter_number": 176,
+      "juz_number": 22,
+      "hizb_number": 44,
+      "quarter_in_hizb": 4,
+      "start": {
+        "surah_number": 35,
+        "surah_name_ar": "فاطر",
+        "ayah_number": 41
+      },
+      "end": {
+        "surah_number": 36,
+        "surah_name_ar": "يس",
+        "ayah_number": 27
+      },
+      "ayahs_count": 32
+    },
+    {
+      "quarter_number": 177,
+      "juz_number": 23,
+      "hizb_number": 45,
+      "quarter_in_hizb": 1,
+      "start": {
+        "surah_number": 36,
+        "surah_name_ar": "يس",
+        "ayah_number": 28
+      },
+      "end": {
+        "surah_number": 36,
+        "surah_name_ar": "يس",
+        "ayah_number": 59
+      },
+      "ayahs_count": 32
+    },
+    {
+      "quarter_number": 178,
+      "juz_number": 23,
+      "hizb_number": 45,
+      "quarter_in_hizb": 2,
+      "start": {
+        "surah_number": 36,
+        "surah_name_ar": "يس",
+        "ayah_number": 60
+      },
+      "end": {
+        "surah_number": 37,
+        "surah_name_ar": "الصافات",
+        "ayah_number": 21
+      },
+      "ayahs_count": 45
+    },
+    {
+      "quarter_number": 179,
+      "juz_number": 23,
+      "hizb_number": 45,
+      "quarter_in_hizb": 3,
+      "start": {
+        "surah_number": 37,
+        "surah_name_ar": "الصافات",
+        "ayah_number": 22
+      },
+      "end": {
+        "surah_number": 37,
+        "surah_name_ar": "الصافات",
+        "ayah_number": 82
+      },
+      "ayahs_count": 61
+    },
+    {
+      "quarter_number": 180,
+      "juz_number": 23,
+      "hizb_number": 45,
+      "quarter_in_hizb": 4,
+      "start": {
+        "surah_number": 37,
+        "surah_name_ar": "الصافات",
+        "ayah_number": 83
+      },
+      "end": {
+        "surah_number": 37,
+        "surah_name_ar": "الصافات",
+        "ayah_number": 144
+      },
+      "ayahs_count": 62
+    },
+    {
+      "quarter_number": 181,
+      "juz_number": 23,
+      "hizb_number": 46,
+      "quarter_in_hizb": 1,
+      "start": {
+        "surah_number": 37,
+        "surah_name_ar": "الصافات",
+        "ayah_number": 145
+      },
+      "end": {
+        "surah_number": 38,
+        "surah_name_ar": "ص",
+        "ayah_number": 20
+      },
+      "ayahs_count": 58
+    },
+    {
+      "quarter_number": 182,
+      "juz_number": 23,
+      "hizb_number": 46,
+      "quarter_in_hizb": 2,
+      "start": {
+        "surah_number": 38,
+        "surah_name_ar": "ص",
+        "ayah_number": 21
+      },
+      "end": {
+        "surah_number": 38,
+        "surah_name_ar": "ص",
+        "ayah_number": 51
+      },
+      "ayahs_count": 31
+    },
+    {
+      "quarter_number": 183,
+      "juz_number": 23,
+      "hizb_number": 46,
+      "quarter_in_hizb": 3,
+      "start": {
+        "surah_number": 38,
+        "surah_name_ar": "ص",
+        "ayah_number": 52
+      },
+      "end": {
+        "surah_number": 39,
+        "surah_name_ar": "الزمر",
+        "ayah_number": 7
+      },
+      "ayahs_count": 44
+    },
+    {
+      "quarter_number": 184,
+      "juz_number": 23,
+      "hizb_number": 46,
+      "quarter_in_hizb": 4,
+      "start": {
+        "surah_number": 39,
+        "surah_name_ar": "الزمر",
+        "ayah_number": 8
+      },
+      "end": {
+        "surah_number": 39,
+        "surah_name_ar": "الزمر",
+        "ayah_number": 31
+      },
+      "ayahs_count": 24
+    },
+    {
+      "quarter_number": 185,
+      "juz_number": 24,
+      "hizb_number": 47,
+      "quarter_in_hizb": 1,
+      "start": {
+        "surah_number": 39,
+        "surah_name_ar": "الزمر",
+        "ayah_number": 32
+      },
+      "end": {
+        "surah_number": 39,
+        "surah_name_ar": "الزمر",
+        "ayah_number": 52
+      },
+      "ayahs_count": 21
+    },
+    {
+      "quarter_number": 186,
+      "juz_number": 24,
+      "hizb_number": 47,
+      "quarter_in_hizb": 2,
+      "start": {
+        "surah_number": 39,
+        "surah_name_ar": "الزمر",
+        "ayah_number": 53
+      },
+      "end": {
+        "surah_number": 39,
+        "surah_name_ar": "الزمر",
+        "ayah_number": 75
+      },
+      "ayahs_count": 23
+    },
+    {
+      "quarter_number": 187,
+      "juz_number": 24,
+      "hizb_number": 47,
+      "quarter_in_hizb": 3,
+      "start": {
+        "surah_number": 40,
+        "surah_name_ar": "غافر",
+        "ayah_number": 1
+      },
+      "end": {
+        "surah_number": 40,
+        "surah_name_ar": "غافر",
+        "ayah_number": 20
+      },
+      "ayahs_count": 20
+    },
+    {
+      "quarter_number": 188,
+      "juz_number": 24,
+      "hizb_number": 47,
+      "quarter_in_hizb": 4,
+      "start": {
+        "surah_number": 40,
+        "surah_name_ar": "غافر",
+        "ayah_number": 21
+      },
+      "end": {
+        "surah_number": 40,
+        "surah_name_ar": "غافر",
+        "ayah_number": 40
+      },
+      "ayahs_count": 20
+    },
+    {
+      "quarter_number": 189,
+      "juz_number": 24,
+      "hizb_number": 48,
+      "quarter_in_hizb": 1,
+      "start": {
+        "surah_number": 40,
+        "surah_name_ar": "غافر",
+        "ayah_number": 41
+      },
+      "end": {
+        "surah_number": 40,
+        "surah_name_ar": "غافر",
+        "ayah_number": 65
+      },
+      "ayahs_count": 25
+    },
+    {
+      "quarter_number": 190,
+      "juz_number": 24,
+      "hizb_number": 48,
+      "quarter_in_hizb": 2,
+      "start": {
+        "surah_number": 40,
+        "surah_name_ar": "غافر",
+        "ayah_number": 66
+      },
+      "end": {
+        "surah_number": 41,
+        "surah_name_ar": "فصلت",
+        "ayah_number": 8
+      },
+      "ayahs_count": 28
+    },
+    {
+      "quarter_number": 191,
+      "juz_number": 24,
+      "hizb_number": 48,
+      "quarter_in_hizb": 3,
+      "start": {
+        "surah_number": 41,
+        "surah_name_ar": "فصلت",
+        "ayah_number": 9
+      },
+      "end": {
+        "surah_number": 41,
+        "surah_name_ar": "فصلت",
+        "ayah_number": 24
+      },
+      "ayahs_count": 16
+    },
+    {
+      "quarter_number": 192,
+      "juz_number": 24,
+      "hizb_number": 48,
+      "quarter_in_hizb": 4,
+      "start": {
+        "surah_number": 41,
+        "surah_name_ar": "فصلت",
+        "ayah_number": 25
+      },
+      "end": {
+        "surah_number": 41,
+        "surah_name_ar": "فصلت",
+        "ayah_number": 46
+      },
+      "ayahs_count": 22
+    },
+    {
+      "quarter_number": 193,
+      "juz_number": 25,
+      "hizb_number": 49,
+      "quarter_in_hizb": 1,
+      "start": {
+        "surah_number": 41,
+        "surah_name_ar": "فصلت",
+        "ayah_number": 47
+      },
+      "end": {
+        "surah_number": 42,
+        "surah_name_ar": "الشورى",
+        "ayah_number": 12
+      },
+      "ayahs_count": 20
+    },
+    {
+      "quarter_number": 194,
+      "juz_number": 25,
+      "hizb_number": 49,
+      "quarter_in_hizb": 2,
+      "start": {
+        "surah_number": 42,
+        "surah_name_ar": "الشورى",
+        "ayah_number": 13
+      },
+      "end": {
+        "surah_number": 42,
+        "surah_name_ar": "الشورى",
+        "ayah_number": 26
+      },
+      "ayahs_count": 14
+    },
+    {
+      "quarter_number": 195,
+      "juz_number": 25,
+      "hizb_number": 49,
+      "quarter_in_hizb": 3,
+      "start": {
+        "surah_number": 42,
+        "surah_name_ar": "الشورى",
+        "ayah_number": 27
+      },
+      "end": {
+        "surah_number": 42,
+        "surah_name_ar": "الشورى",
+        "ayah_number": 50
+      },
+      "ayahs_count": 24
+    },
+    {
+      "quarter_number": 196,
+      "juz_number": 25,
+      "hizb_number": 49,
+      "quarter_in_hizb": 4,
+      "start": {
+        "surah_number": 42,
+        "surah_name_ar": "الشورى",
+        "ayah_number": 51
+      },
+      "end": {
+        "surah_number": 43,
+        "surah_name_ar": "الزخرف",
+        "ayah_number": 23
+      },
+      "ayahs_count": 26
+    },
+    {
+      "quarter_number": 197,
+      "juz_number": 25,
+      "hizb_number": 50,
+      "quarter_in_hizb": 1,
+      "start": {
+        "surah_number": 43,
+        "surah_name_ar": "الزخرف",
+        "ayah_number": 24
+      },
+      "end": {
+        "surah_number": 43,
+        "surah_name_ar": "الزخرف",
+        "ayah_number": 56
+      },
+      "ayahs_count": 33
+    },
+    {
+      "quarter_number": 198,
+      "juz_number": 25,
+      "hizb_number": 50,
+      "quarter_in_hizb": 2,
+      "start": {
+        "surah_number": 43,
+        "surah_name_ar": "الزخرف",
+        "ayah_number": 57
+      },
+      "end": {
+        "surah_number": 44,
+        "surah_name_ar": "الدخان",
+        "ayah_number": 16
+      },
+      "ayahs_count": 49
+    },
+    {
+      "quarter_number": 199,
+      "juz_number": 25,
+      "hizb_number": 50,
+      "quarter_in_hizb": 3,
+      "start": {
+        "surah_number": 44,
+        "surah_name_ar": "الدخان",
+        "ayah_number": 17
+      },
+      "end": {
+        "surah_number": 45,
+        "surah_name_ar": "الجاثية",
+        "ayah_number": 11
+      },
+      "ayahs_count": 54
+    },
+    {
+      "quarter_number": 200,
+      "juz_number": 25,
+      "hizb_number": 50,
+      "quarter_in_hizb": 4,
+      "start": {
+        "surah_number": 45,
+        "surah_name_ar": "الجاثية",
+        "ayah_number": 12
+      },
+      "end": {
+        "surah_number": 45,
+        "surah_name_ar": "الجاثية",
+        "ayah_number": 37
+      },
+      "ayahs_count": 26
+    },
+    {
+      "quarter_number": 201,
+      "juz_number": 26,
+      "hizb_number": 51,
+      "quarter_in_hizb": 1,
+      "start": {
+        "surah_number": 46,
+        "surah_name_ar": "الأحقاف",
+        "ayah_number": 1
+      },
+      "end": {
+        "surah_number": 46,
+        "surah_name_ar": "الأحقاف",
+        "ayah_number": 20
+      },
+      "ayahs_count": 20
+    },
+    {
+      "quarter_number": 202,
+      "juz_number": 26,
+      "hizb_number": 51,
+      "quarter_in_hizb": 2,
+      "start": {
+        "surah_number": 46,
+        "surah_name_ar": "الأحقاف",
+        "ayah_number": 21
+      },
+      "end": {
+        "surah_number": 47,
+        "surah_name_ar": "محمد",
+        "ayah_number": 9
+      },
+      "ayahs_count": 24
+    },
+    {
+      "quarter_number": 203,
+      "juz_number": 26,
+      "hizb_number": 51,
+      "quarter_in_hizb": 3,
+      "start": {
+        "surah_number": 47,
+        "surah_name_ar": "محمد",
+        "ayah_number": 10
+      },
+      "end": {
+        "surah_number": 47,
+        "surah_name_ar": "محمد",
+        "ayah_number": 32
+      },
+      "ayahs_count": 23
+    },
+    {
+      "quarter_number": 204,
+      "juz_number": 26,
+      "hizb_number": 51,
+      "quarter_in_hizb": 4,
+      "start": {
+        "surah_number": 47,
+        "surah_name_ar": "محمد",
+        "ayah_number": 33
+      },
+      "end": {
+        "surah_number": 48,
+        "surah_name_ar": "الفتح",
+        "ayah_number": 17
+      },
+      "ayahs_count": 23
+    },
+    {
+      "quarter_number": 205,
+      "juz_number": 26,
+      "hizb_number": 52,
+      "quarter_in_hizb": 1,
+      "start": {
+        "surah_number": 48,
+        "surah_name_ar": "الفتح",
+        "ayah_number": 18
+      },
+      "end": {
+        "surah_number": 48,
+        "surah_name_ar": "الفتح",
+        "ayah_number": 29
+      },
+      "ayahs_count": 12
+    },
+    {
+      "quarter_number": 206,
+      "juz_number": 26,
+      "hizb_number": 52,
+      "quarter_in_hizb": 2,
+      "start": {
+        "surah_number": 49,
+        "surah_name_ar": "الحجرات",
+        "ayah_number": 1
+      },
+      "end": {
+        "surah_number": 49,
+        "surah_name_ar": "الحجرات",
+        "ayah_number": 13
+      },
+      "ayahs_count": 13
+    },
+    {
+      "quarter_number": 207,
+      "juz_number": 26,
+      "hizb_number": 52,
+      "quarter_in_hizb": 3,
+      "start": {
+        "surah_number": 49,
+        "surah_name_ar": "الحجرات",
+        "ayah_number": 14
+      },
+      "end": {
+        "surah_number": 50,
+        "surah_name_ar": "ق",
+        "ayah_number": 26
+      },
+      "ayahs_count": 31
+    },
+    {
+      "quarter_number": 208,
+      "juz_number": 26,
+      "hizb_number": 52,
+      "quarter_in_hizb": 4,
+      "start": {
+        "surah_number": 50,
+        "surah_name_ar": "ق",
+        "ayah_number": 27
+      },
+      "end": {
+        "surah_number": 51,
+        "surah_name_ar": "الذاريات",
+        "ayah_number": 30
+      },
+      "ayahs_count": 49
+    },
+    {
+      "quarter_number": 209,
+      "juz_number": 27,
+      "hizb_number": 53,
+      "quarter_in_hizb": 1,
+      "start": {
+        "surah_number": 51,
+        "surah_name_ar": "الذاريات",
+        "ayah_number": 31
+      },
+      "end": {
+        "surah_number": 52,
+        "surah_name_ar": "الطور",
+        "ayah_number": 23
+      },
+      "ayahs_count": 53
+    },
+    {
+      "quarter_number": 210,
+      "juz_number": 27,
+      "hizb_number": 53,
+      "quarter_in_hizb": 2,
+      "start": {
+        "surah_number": 52,
+        "surah_name_ar": "الطور",
+        "ayah_number": 24
+      },
+      "end": {
+        "surah_number": 53,
+        "surah_name_ar": "النجم",
+        "ayah_number": 25
+      },
+      "ayahs_count": 51
+    },
+    {
+      "quarter_number": 211,
+      "juz_number": 27,
+      "hizb_number": 53,
+      "quarter_in_hizb": 3,
+      "start": {
+        "surah_number": 53,
+        "surah_name_ar": "النجم",
+        "ayah_number": 26
+      },
+      "end": {
+        "surah_number": 54,
+        "surah_name_ar": "القمر",
+        "ayah_number": 8
+      },
+      "ayahs_count": 45
+    },
+    {
+      "quarter_number": 212,
+      "juz_number": 27,
+      "hizb_number": 53,
+      "quarter_in_hizb": 4,
+      "start": {
+        "surah_number": 54,
+        "surah_name_ar": "القمر",
+        "ayah_number": 9
+      },
+      "end": {
+        "surah_number": 54,
+        "surah_name_ar": "القمر",
+        "ayah_number": 55
+      },
+      "ayahs_count": 47
+    },
+    {
+      "quarter_number": 213,
+      "juz_number": 27,
+      "hizb_number": 54,
+      "quarter_in_hizb": 1,
+      "start": {
+        "surah_number": 55,
+        "surah_name_ar": "الرحمن",
+        "ayah_number": 1
+      },
+      "end": {
+        "surah_number": 55,
+        "surah_name_ar": "الرحمن",
+        "ayah_number": 78
+      },
+      "ayahs_count": 78
+    },
+    {
+      "quarter_number": 214,
+      "juz_number": 27,
+      "hizb_number": 54,
+      "quarter_in_hizb": 2,
+      "start": {
+        "surah_number": 56,
+        "surah_name_ar": "الواقعة",
+        "ayah_number": 1
+      },
+      "end": {
+        "surah_number": 56,
+        "surah_name_ar": "الواقعة",
+        "ayah_number": 74
+      },
+      "ayahs_count": 74
+    },
+    {
+      "quarter_number": 215,
+      "juz_number": 27,
+      "hizb_number": 54,
+      "quarter_in_hizb": 3,
+      "start": {
+        "surah_number": 56,
+        "surah_name_ar": "الواقعة",
+        "ayah_number": 75
+      },
+      "end": {
+        "surah_number": 57,
+        "surah_name_ar": "الحديد",
+        "ayah_number": 15
+      },
+      "ayahs_count": 37
+    },
+    {
+      "quarter_number": 216,
+      "juz_number": 27,
+      "hizb_number": 54,
+      "quarter_in_hizb": 4,
+      "start": {
+        "surah_number": 57,
+        "surah_name_ar": "الحديد",
+        "ayah_number": 16
+      },
+      "end": {
+        "surah_number": 57,
+        "surah_name_ar": "الحديد",
+        "ayah_number": 29
+      },
+      "ayahs_count": 14
+    },
+    {
+      "quarter_number": 217,
+      "juz_number": 28,
+      "hizb_number": 55,
+      "quarter_in_hizb": 1,
+      "start": {
+        "surah_number": 58,
+        "surah_name_ar": "المجادلة",
+        "ayah_number": 1
+      },
+      "end": {
+        "surah_number": 58,
+        "surah_name_ar": "المجادلة",
+        "ayah_number": 13
+      },
+      "ayahs_count": 13
+    },
+    {
+      "quarter_number": 218,
+      "juz_number": 28,
+      "hizb_number": 55,
+      "quarter_in_hizb": 2,
+      "start": {
+        "surah_number": 58,
+        "surah_name_ar": "المجادلة",
+        "ayah_number": 14
+      },
+      "end": {
+        "surah_number": 59,
+        "surah_name_ar": "الحشر",
+        "ayah_number": 10
+      },
+      "ayahs_count": 19
+    },
+    {
+      "quarter_number": 219,
+      "juz_number": 28,
+      "hizb_number": 55,
+      "quarter_in_hizb": 3,
+      "start": {
+        "surah_number": 59,
+        "surah_name_ar": "الحشر",
+        "ayah_number": 11
+      },
+      "end": {
+        "surah_number": 60,
+        "surah_name_ar": "الممتحنة",
+        "ayah_number": 6
+      },
+      "ayahs_count": 20
+    },
+    {
+      "quarter_number": 220,
+      "juz_number": 28,
+      "hizb_number": 55,
+      "quarter_in_hizb": 4,
+      "start": {
+        "surah_number": 60,
+        "surah_name_ar": "الممتحنة",
+        "ayah_number": 7
+      },
+      "end": {
+        "surah_number": 61,
+        "surah_name_ar": "الصف",
+        "ayah_number": 14
+      },
+      "ayahs_count": 21
+    },
+    {
+      "quarter_number": 221,
+      "juz_number": 28,
+      "hizb_number": 56,
+      "quarter_in_hizb": 1,
+      "start": {
+        "surah_number": 62,
+        "surah_name_ar": "الجمعة",
+        "ayah_number": 1
+      },
+      "end": {
+        "surah_number": 63,
+        "surah_name_ar": "المنافقون",
+        "ayah_number": 3
+      },
+      "ayahs_count": 14
+    },
+    {
+      "quarter_number": 222,
+      "juz_number": 28,
+      "hizb_number": 56,
+      "quarter_in_hizb": 2,
+      "start": {
+        "surah_number": 63,
+        "surah_name_ar": "المنافقون",
+        "ayah_number": 4
+      },
+      "end": {
+        "surah_number": 64,
+        "surah_name_ar": "التغابن",
+        "ayah_number": 18
+      },
+      "ayahs_count": 26
+    },
+    {
+      "quarter_number": 223,
+      "juz_number": 28,
+      "hizb_number": 56,
+      "quarter_in_hizb": 3,
+      "start": {
+        "surah_number": 65,
+        "surah_name_ar": "الطلاق",
+        "ayah_number": 1
+      },
+      "end": {
+        "surah_number": 65,
+        "surah_name_ar": "الطلاق",
+        "ayah_number": 12
+      },
+      "ayahs_count": 12
+    },
+    {
+      "quarter_number": 224,
+      "juz_number": 28,
+      "hizb_number": 56,
+      "quarter_in_hizb": 4,
+      "start": {
+        "surah_number": 66,
+        "surah_name_ar": "التحريم",
+        "ayah_number": 1
+      },
+      "end": {
+        "surah_number": 66,
+        "surah_name_ar": "التحريم",
+        "ayah_number": 12
+      },
+      "ayahs_count": 12
+    },
+    {
+      "quarter_number": 225,
+      "juz_number": 29,
+      "hizb_number": 57,
+      "quarter_in_hizb": 1,
+      "start": {
+        "surah_number": 67,
+        "surah_name_ar": "الملك",
+        "ayah_number": 1
+      },
+      "end": {
+        "surah_number": 67,
+        "surah_name_ar": "الملك",
+        "ayah_number": 30
+      },
+      "ayahs_count": 30
+    },
+    {
+      "quarter_number": 226,
+      "juz_number": 29,
+      "hizb_number": 57,
+      "quarter_in_hizb": 2,
+      "start": {
+        "surah_number": 68,
+        "surah_name_ar": "القلم",
+        "ayah_number": 1
+      },
+      "end": {
+        "surah_number": 68,
+        "surah_name_ar": "القلم",
+        "ayah_number": 52
+      },
+      "ayahs_count": 52
+    },
+    {
+      "quarter_number": 227,
+      "juz_number": 29,
+      "hizb_number": 57,
+      "quarter_in_hizb": 3,
+      "start": {
+        "surah_number": 69,
+        "surah_name_ar": "الحاقة",
+        "ayah_number": 1
+      },
+      "end": {
+        "surah_number": 70,
+        "surah_name_ar": "المعارج",
+        "ayah_number": 18
+      },
+      "ayahs_count": 70
+    },
+    {
+      "quarter_number": 228,
+      "juz_number": 29,
+      "hizb_number": 57,
+      "quarter_in_hizb": 4,
+      "start": {
+        "surah_number": 70,
+        "surah_name_ar": "المعارج",
+        "ayah_number": 19
+      },
+      "end": {
+        "surah_number": 71,
+        "surah_name_ar": "نوح",
+        "ayah_number": 28
+      },
+      "ayahs_count": 54
+    },
+    {
+      "quarter_number": 229,
+      "juz_number": 29,
+      "hizb_number": 58,
+      "quarter_in_hizb": 1,
+      "start": {
+        "surah_number": 72,
+        "surah_name_ar": "الجن",
+        "ayah_number": 1
+      },
+      "end": {
+        "surah_number": 73,
+        "surah_name_ar": "المزمل",
+        "ayah_number": 19
+      },
+      "ayahs_count": 47
+    },
+    {
+      "quarter_number": 230,
+      "juz_number": 29,
+      "hizb_number": 58,
+      "quarter_in_hizb": 2,
+      "start": {
+        "surah_number": 73,
+        "surah_name_ar": "المزمل",
+        "ayah_number": 20
+      },
+      "end": {
+        "surah_number": 74,
+        "surah_name_ar": "المدثر",
+        "ayah_number": 56
+      },
+      "ayahs_count": 57
+    },
+    {
+      "quarter_number": 231,
+      "juz_number": 29,
+      "hizb_number": 58,
+      "quarter_in_hizb": 3,
+      "start": {
+        "surah_number": 75,
+        "surah_name_ar": "القيامة",
+        "ayah_number": 1
+      },
+      "end": {
+        "surah_number": 76,
+        "surah_name_ar": "الانسان",
+        "ayah_number": 18
+      },
+      "ayahs_count": 58
+    },
+    {
+      "quarter_number": 232,
+      "juz_number": 29,
+      "hizb_number": 58,
+      "quarter_in_hizb": 4,
+      "start": {
+        "surah_number": 76,
+        "surah_name_ar": "الانسان",
+        "ayah_number": 19
+      },
+      "end": {
+        "surah_number": 77,
+        "surah_name_ar": "المرسلات",
+        "ayah_number": 50
+      },
+      "ayahs_count": 63
+    },
+    {
+      "quarter_number": 233,
+      "juz_number": 30,
+      "hizb_number": 59,
+      "quarter_in_hizb": 1,
+      "start": {
+        "surah_number": 78,
+        "surah_name_ar": "النبإ",
+        "ayah_number": 1
+      },
+      "end": {
+        "surah_number": 79,
+        "surah_name_ar": "النازعات",
+        "ayah_number": 46
+      },
+      "ayahs_count": 86
+    },
+    {
+      "quarter_number": 234,
+      "juz_number": 30,
+      "hizb_number": 59,
+      "quarter_in_hizb": 2,
+      "start": {
+        "surah_number": 80,
+        "surah_name_ar": "عبس",
+        "ayah_number": 1
+      },
+      "end": {
+        "surah_number": 81,
+        "surah_name_ar": "التكوير",
+        "ayah_number": 29
+      },
+      "ayahs_count": 71
+    },
+    {
+      "quarter_number": 235,
+      "juz_number": 30,
+      "hizb_number": 59,
+      "quarter_in_hizb": 3,
+      "start": {
+        "surah_number": 82,
+        "surah_name_ar": "الإنفطار",
+        "ayah_number": 1
+      },
+      "end": {
+        "surah_number": 83,
+        "surah_name_ar": "المطففين",
+        "ayah_number": 36
+      },
+      "ayahs_count": 55
+    },
+    {
+      "quarter_number": 236,
+      "juz_number": 30,
+      "hizb_number": 59,
+      "quarter_in_hizb": 4,
+      "start": {
+        "surah_number": 84,
+        "surah_name_ar": "الإنشقاق",
+        "ayah_number": 1
+      },
+      "end": {
+        "surah_number": 86,
+        "surah_name_ar": "الطارق",
+        "ayah_number": 17
+      },
+      "ayahs_count": 64
+    },
+    {
+      "quarter_number": 237,
+      "juz_number": 30,
+      "hizb_number": 60,
+      "quarter_in_hizb": 1,
+      "start": {
+        "surah_number": 87,
+        "surah_name_ar": "الأعلى",
+        "ayah_number": 1
+      },
+      "end": {
+        "surah_number": 89,
+        "surah_name_ar": "الفجر",
+        "ayah_number": 30
+      },
+      "ayahs_count": 75
+    },
+    {
+      "quarter_number": 238,
+      "juz_number": 30,
+      "hizb_number": 60,
+      "quarter_in_hizb": 2,
+      "start": {
+        "surah_number": 90,
+        "surah_name_ar": "البلد",
+        "ayah_number": 1
+      },
+      "end": {
+        "surah_number": 93,
+        "surah_name_ar": "الضحى",
+        "ayah_number": 11
+      },
+      "ayahs_count": 67
+    },
+    {
+      "quarter_number": 239,
+      "juz_number": 30,
+      "hizb_number": 60,
+      "quarter_in_hizb": 3,
+      "start": {
+        "surah_number": 94,
+        "surah_name_ar": "الشرح",
+        "ayah_number": 1
+      },
+      "end": {
+        "surah_number": 100,
+        "surah_name_ar": "العاديات",
+        "ayah_number": 8
+      },
+      "ayahs_count": 64
+    },
+    {
+      "quarter_number": 240,
+      "juz_number": 30,
+      "hizb_number": 60,
+      "quarter_in_hizb": 4,
+      "start": {
+        "surah_number": 100,
+        "surah_name_ar": "العاديات",
+        "ayah_number": 9
+      },
+      "end": {
+        "surah_number": 114,
+        "surah_name_ar": "الناس",
+        "ayah_number": 6
+      },
+      "ayahs_count": 82
+    }
+  ]
+}
