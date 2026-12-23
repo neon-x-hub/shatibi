@@ -1,0 +1,48 @@
+# Dependencies
+node_modules/
+apps/web/node_modules/
+
+# Next.js build outputs
+.next/
+apps/web/.next/
+apps/web/out/
+*.tsbuildinfo
+apps/web/tsconfig.tsbuildinfo
+apps/web/next-env.d.ts
+
+# Runtime databases, extracted mushafs, disk cache & local path config
+apps/web/data/db/
+apps/web/data/mushafs/
+apps/web/data/cache/
+apps/web/data/shatibi.data.json
+apps/web/public/ort/
+.shatibi-paths.json
+apps/web/.shatibi-paths.json
+
+# Local raw asset archives & scratch drafts
+assets/
+.draft/
+.darft/
+
+# Flutter / Mobile build & IDE artifacts
+apps/mobile/.dart_tool/
+apps/mobile/.flutter-plugins
+apps/mobile/.flutter-plugins-dependencies
+apps/mobile/.packages
+apps/mobile/build/
+apps/mobile/ios/Pods/
+apps/mobile/ios/.symlinks/
+apps/mobile/android/.gradle/
+apps/mobile/android/local.properties
+
+# OS & logs
+.DS_Store
+Thumbs.db
+*.pem
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.env*.local
+
+# Local agent runtime
+.github/modernize/
