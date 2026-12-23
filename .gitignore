@@ -20,9 +20,9 @@ apps/web/public/ort/
 apps/web/.shatibi-paths.json
 
 # Local raw asset archives & scratch drafts
-assets/
-.draft/
-.darft/
+/assets/
+/.draft/
+/.darft/
 
 # Flutter / Mobile build & IDE artifacts
 apps/mobile/.dart_tool/
