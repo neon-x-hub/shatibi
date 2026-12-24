@@ -1,0 +1,66 @@
+name: shatibi_mobile
+description: "منصة الإمام الشاطبي لحفظ القرآن الكريم بالتكرار المتباعد"
+publish_to: 'none'
+version: 0.1.0+1
+
+environment:
+  sdk: ^3.5.4
+
+dependencies:
+  flutter:
+    sdk: flutter
+  flutter_localizations:
+    sdk: flutter
+  cupertino_icons: ^1.0.8
+  sqflite: ^2.3.3+1
+  path: ^1.9.0
+  path_provider: ^2.1.4
+  archive: ^3.6.1
+  flutter_svg: ^2.0.10+1
+  path_drawing: ^1.0.1
+  http: ^1.2.2
+  just_audio: ^0.9.40
+  file_picker: ^8.1.2
+  share_plus: ^10.0.2
+  shared_preferences: ^2.3.2
+  url_launcher: ^6.3.1
+  uuid: ^4.5.1
+  onnxruntime: 1.4.1
+  record: ^6.1.2
+  lucide_icons_flutter: 4.0.5
+  video_player: 2.9.5
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^4.0.0
+  sqflite_common_ffi: ^2.3.3
+
+flutter:
+  uses-material-design: true
+
+  assets:
+    - assets/brand/
+    - assets/data/quran-catalog/
+    - assets/data/qiraat-map/surah-counts/
+    - assets/data/qiraat-map/mappings/by-counting-system/
+    - assets/data/mutashabihat/
+    - assets/data/seeds/
+
+  fonts:
+    - family: TheYearofTheCamel
+      fonts:
+        - asset: assets/fonts/TheYearofTheCamel-Thin.otf
+          weight: 100
+        - asset: assets/fonts/TheYearofTheCamel-ExtraLight.otf
+          weight: 200
+        - asset: assets/fonts/TheYearofTheCamel-Light.otf
+          weight: 300
+        - asset: assets/fonts/TheYearofTheCamel-Regular.otf
+          weight: 400
+        - asset: assets/fonts/TheYearofTheCamel-Medium.otf
+          weight: 500
+        - asset: assets/fonts/TheYearofTheCamel-Bold.otf
+          weight: 700
+        - asset: assets/fonts/TheYearofTheCamel-ExtraBold.otf
+          weight: 800
