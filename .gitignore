@@ -24,16 +24,44 @@ apps/web/.shatibi-paths.json
 /.draft/
 /.darft/
 
-# Flutter / Mobile build & IDE artifacts
+# Flutter / Mobile build, signing & IDE artifacts
 apps/mobile/.dart_tool/
 apps/mobile/.flutter-plugins
 apps/mobile/.flutter-plugins-dependencies
 apps/mobile/.packages
+apps/mobile/.pub-cache/
+apps/mobile/.pub/
 apps/mobile/build/
+apps/mobile/coverage/
+apps/mobile/*.iml
+apps/mobile/.idea/
 apps/mobile/ios/Pods/
 apps/mobile/ios/.symlinks/
+apps/mobile/ios/Flutter/ephemeral/
+apps/mobile/ios/Flutter/Generated.xcconfig
+apps/mobile/ios/Flutter/flutter_export_environment.sh
+apps/mobile/ios/Runner/GeneratedPluginRegistrant.*
+apps/mobile/ios/**/DerivedData/
+apps/mobile/ios/**/xcuserdata/
 apps/mobile/android/.gradle/
+apps/mobile/android/.kotlin/
+apps/mobile/android/captures/
 apps/mobile/android/local.properties
+apps/mobile/android/key.properties
+apps/mobile/android/app/debug/
+apps/mobile/android/app/profile/
+apps/mobile/android/app/release/
+*.jks
+*.keystore
+*.p8
+*.p12
+*.mobileprovision
+*.cer
+*.apk
+*.aab
+*.ipa
+app.*.symbols
+app.*.map.json
 
 # OS & logs
 .DS_Store
