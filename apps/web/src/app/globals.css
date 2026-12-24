@@ -384,6 +384,11 @@ align-items: center;
   transition: transform 240ms var(--ease-out), opacity 180ms var(--ease-out);
 }
 
+.mushaf-leaf-inner {
+  position: relative;
+  flex-shrink: 0;
+}
+
 .mushaf-book-frame[data-flipping='next'] {
   transform: perspective(1400px) rotateY(2.5deg) scale(0.992);
 }
@@ -409,6 +414,9 @@ align-items: center;
   position: relative;
   height: calc(100% - 26px);
   aspect-ratio: 1488 / 2207;
+  display: flex;
+  align-items: center;
+  justify-content: center;
   background: var(--mushaf-paper);
   user-select: none;
   overflow: hidden;

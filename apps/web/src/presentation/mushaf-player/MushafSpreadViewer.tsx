@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import React, { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import * as Popover from '@radix-ui/react-popover';
 import * as Select from '@radix-ui/react-select';
 import {
@@ -19,6 +19,7 @@ import {
 import { MushafPageRenderPayload } from '@/domain/content/providers';
 import { MushafBookmark, MushafRecord } from '@/domain/deck/entities';
 import { CanonicalAyahMask } from '@/domain/quran/mask-schema';
+import { buildUnifiedSlabSvgPath } from '@/domain/quran/mask-slab';
 import { AyahPortion } from '@/domain/quran/types';
 import {
   BrandLoadingState,
@@ -80,6 +81,401 @@ function normalizeSpreadAnchor(page: number, maxPage: number): number {
   return clamped % 2 === 1 ? clamped : clamped - 1;
 }
 
+interface LoadedImageMeta {
+  w: number;
+  h: number;
+}
+
+interface LeafSurfaceProps {
+  payload: MushafPageRenderPayload | null;
+  mushaf: MushafRecord;
+  side: 'right' | 'left';
+  mode: 'preview' | 'examination';
+  loadedUrls: Record<string, LoadedImageMeta>;
+  markUrlLoaded: (url: string, naturalWidth?: number, naturalHeight?: number) => void;
+  examinationMaskMap?: ReadonlyMap<string, MaskedAyahRule>;
+  concealedAyahKeys: ReadonlySet<string>;
+  selectedAyahKey: string | null;
+  activeRecitingAyahKey: string | null;
+  gooeyMasks: boolean;
+  ayahBookmarksMap: ReadonlyMap<string, MushafBookmark>;
+  pageBookmarksMap: ReadonlyMap<number, MushafBookmark>;
+  onAyahClick: (ayahMask: CanonicalAyahMask, clickedPortion?: AyahPortion) => void;
+  onTogglePageBookmark: (canonicalPage: number) => void;
+}
+
+function MushafLeafSurface({
+  payload,
+  mushaf,
+  side,
+  mode,
+  loadedUrls,
+  markUrlLoaded,
+  examinationMaskMap,
+  concealedAyahKeys,
+  selectedAyahKey,
+  activeRecitingAyahKey,
+  gooeyMasks,
+  ayahBookmarksMap,
+  pageBookmarksMap,
+  onAyahClick,
+  onTogglePageBookmark,
+}: LeafSurfaceProps) {
+  const leafRef = useRef<HTMLDivElement | null>(null);
+  const [leafSize, setLeafSize] = useState<{ width: number; height: number }>({
+    width: 0,
+    height: 0,
+  });
+
+  useLayoutEffect(() => {
+    const el = leafRef.current;
+    if (!el) return;
+
+    const updateSize = () => {
+      const w = el.clientWidth;
+      const h = el.clientHeight;
+      setLeafSize((prev) => (prev.width === w && prev.height === h ? prev : { width: w, height: h }));
+    };
+
+    updateSize();
+
+    if (typeof ResizeObserver === 'undefined') return;
+    const ro = new ResizeObserver(() => updateSize());
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, [payload?.canonicalPage]);
+
+  const unifiedPaths = useMemo(() => {
+    if (!payload) return null;
+    const map = new Map<string, { full: string; firstPart?: string; secondPart?: string }>();
+    for (const ayah of payload.mask.ayahs) {
+      map.set(ayah.ayah_key, {
+        full: buildUnifiedSlabSvgPath(ayah.segments, ayah.svg_path),
+        firstPart: ayah.thumun_split_portions
+          ? buildUnifiedSlabSvgPath(
+              ayah.thumun_split_portions.first_part.segments,
+              ayah.thumun_split_portions.first_part.svg_path
+            )
+          : undefined,
+        secondPart: ayah.thumun_split_portions
+          ? buildUnifiedSlabSvgPath(
+              ayah.thumun_split_portions.second_part.segments,
+              ayah.thumun_split_portions.second_part.svg_path
+            )
+          : undefined,
+      });
+    }
+    return map;
+  }, [payload]);
+
+  const canonicalW =
+    mushaf.defaultDimensions.width > 0 ? mushaf.defaultDimensions.width : 1488;
+  const canonicalH =
+    mushaf.defaultDimensions.height > 0 ? mushaf.defaultDimensions.height : 2207;
+
+  if (!payload) {
+    return (
+      <div
+        className={`mushaf-leaf-column ${
+          side === 'right' ? 'mushaf-leaf-column-right' : ''
+        }`}
+      >
+        <div
+          className={`mushaf-leaf mushaf-leaf-${side}`}
+          style={{
+            aspectRatio: `${canonicalW} / ${canonicalH}`,
+            color: 'var(--muted)',
+          }}
+        >
+          —
+        </div>
+        <div className="mushaf-leaf-footer">—</div>
+      </div>
+    );
+  }
+
+  const { width, height } = payload.mask.dimensions;
+  const gooeyFilterId = `ayah-gooey-${side}`;
+  const imgMeta = payload.imageUrl ? loadedUrls[payload.imageUrl] : undefined;
+  const isImgLoaded = Boolean(imgMeta);
+  const pageRatio =
+    imgMeta && imgMeta.w > 0 && imgMeta.h > 0
+      ? imgMeta.w / imgMeta.h
+      : width > 0 && height > 0
+      ? width / height
+      : canonicalW / canonicalH;
+
+  // Every page fills 100% width and height of the fixed canonical leaf container so pages with
+  // varying remote dimensions normalize seamlessly while keeping SVG/raster art & masks aligned 1:1.
+  let innerStyle: React.CSSProperties = { width: '100%', height: '100%' };
+  if (leafSize.width > 0 && leafSize.height > 0) {
+    const leafRatio = leafSize.width / leafSize.height;
+    const baseW = leafRatio >= pageRatio ? leafSize.height * pageRatio : leafSize.width;
+    const baseH = leafRatio >= pageRatio ? leafSize.height : leafSize.width / pageRatio;
+    const scaleX = leafSize.width / baseW;
+    const scaleY = leafSize.height / baseH;
+    const needsScale = Math.abs(scaleX - 1) >= 0.002 || Math.abs(scaleY - 1) >= 0.002;
+    if (needsScale) {
+      innerStyle = {
+        width: baseW,
+        height: baseH,
+        transform: `scale(${scaleX}, ${scaleY})`,
+        transformOrigin: 'center center',
+      };
+    }
+  }
+
+  return (
+    <div
+      className={`mushaf-leaf-column ${
+        side === 'right' ? 'mushaf-leaf-column-right' : ''
+      }`}
+    >
+      <div
+        ref={leafRef}
+        className={`mushaf-leaf mushaf-leaf-${side}`}
+        style={{ aspectRatio: `${canonicalW} / ${canonicalH}` }}
+      >
+        <MushafPageShimmer visible={!isImgLoaded} />
+
+        <div className="mushaf-leaf-inner" style={innerStyle}>
+          <img
+            ref={(el) => {
+              if (el && el.complete && el.naturalWidth > 0) {
+                markUrlLoaded(payload.imageUrl, el.naturalWidth, el.naturalHeight);
+              }
+            }}
+            src={payload.imageUrl}
+            alt={`صفحة المصحف ${payload.canonicalPage}`}
+            className="mushaf-page-img"
+            draggable={false}
+            onLoad={(e) => {
+              const img = e.currentTarget;
+              markUrlLoaded(payload.imageUrl, img.naturalWidth, img.naturalHeight);
+            }}
+            onError={() => markUrlLoaded(payload.imageUrl)}
+            style={{
+              objectFit: 'fill',
+              opacity: isImgLoaded ? 1 : 0,
+              transition: 'opacity 240ms var(--ease-out)',
+            }}
+          />
+
+          <svg
+            className="mushaf-svg-overlay"
+            viewBox={`0 0 ${width} ${height}`}
+            preserveAspectRatio="none"
+            style={{
+              opacity: isImgLoaded ? 1 : 0,
+              transition: 'opacity 240ms var(--ease-out)',
+            }}
+          >
+            {mode === 'examination' && gooeyMasks && (
+              <defs>
+                {/* Exact SVG Gooey Filter adapted from gooey.html in page user-space */}
+                <filter
+                  id={gooeyFilterId}
+                  filterUnits="userSpaceOnUse"
+                  x="0"
+                  y="0"
+                  width={width}
+                  height={height}
+                  colorInterpolationFilters="sRGB"
+                >
+                  <feGaussianBlur in="SourceGraphic" stdDeviation="15" result="blur" />
+                  <feColorMatrix
+                    in="blur"
+                    mode="matrix"
+                    values="
+                      1 0 0 0 0
+                      0 1 0 0 0
+                      0 0 1 0 0
+                      0 0 0 25 -10
+                    "
+                    result="goo"
+                  />
+                  <feComposite in="SourceGraphic" in2="goo" operator="atop" />
+                </filter>
+              </defs>
+            )}
+
+            {/* Layer 1: Interactive hover & click paths for visible / already-revealed Ayahs */}
+            <g>
+              {payload.mask.ayahs.map((ayah) => {
+                const key = ayah.ayah_key;
+                const slab = unifiedPaths?.get(key);
+                const fullD = slab?.full ?? ayah.svg_path;
+                const isSelected = selectedAyahKey === key && !concealedAyahKeys.has(key);
+                const isReciting = activeRecitingAyahKey === key && !concealedAyahKeys.has(key);
+                const examRule =
+                  mode === 'examination' ? examinationMaskMap?.get(key) : undefined;
+
+                // Split-ayah interactive paths
+                if (
+                  examRule &&
+                  examRule.portion !== 'full' &&
+                  ayah.thumun_split_portions
+                ) {
+                  const targetPart = examRule.portion;
+                  const otherPart: AyahPortion =
+                    targetPart === 'first_part' ? 'second_part' : 'first_part';
+                  const targetPath =
+                    targetPart === 'first_part'
+                      ? slab?.firstPart ?? ayah.thumun_split_portions.first_part.svg_path
+                      : slab?.secondPart ?? ayah.thumun_split_portions.second_part.svg_path;
+                  const otherPath =
+                    otherPart === 'first_part'
+                      ? slab?.firstPart ?? ayah.thumun_split_portions.first_part.svg_path
+                      : slab?.secondPart ?? ayah.thumun_split_portions.second_part.svg_path;
+                  const isTargetRevealed = examRule.status === 'revealed';
+
+                  return (
+                    <g key={`inter-${payload.canonicalPage}-${ayah.ayah_index}`}>
+                      <path
+                        d={otherPath}
+                        fill="transparent"
+                        className={`ayah-mask-interactive ${
+                          isSelected ? 'ayah-mask-selected' : ''
+                        }`}
+                        onClick={() => onAyahClick(ayah, otherPart)}
+                      />
+                      {(!gooeyMasks || isTargetRevealed) && (
+                        <path
+                          d={targetPath}
+                          className={
+                            isTargetRevealed
+                              ? `ayah-mask-revealed ayah-mask-interactive ${
+                                  isReciting ? 'ayah-mask-reciting' : ''
+                                } ${isSelected ? 'ayah-mask-selected' : ''}`
+                              : examRule.status === 'concealed_next'
+                              ? 'ayah-mask-concealed-next'
+                              : 'ayah-mask-concealed'
+                          }
+                          onClick={() => onAyahClick(ayah, targetPart)}
+                        />
+                      )}
+                    </g>
+                  );
+                }
+
+                // Full-ayah in examination mode
+                if (examRule) {
+                  const isRevealed = examRule.status === 'revealed';
+                  if (gooeyMasks && !isRevealed) {
+                    // Rendered in Gooey Layer 2 above so adjacent masks fuse & fade smoothly
+                    return null;
+                  }
+                  const cls = isRevealed
+                    ? `ayah-mask-revealed ayah-mask-interactive ${
+                        isReciting ? 'ayah-mask-reciting' : ''
+                      } ${isSelected ? 'ayah-mask-selected' : ''}`
+                    : examRule.status === 'concealed_next'
+                    ? 'ayah-mask-concealed-next'
+                    : 'ayah-mask-concealed';
+
+                  return (
+                    <path
+                      key={`inter-${payload.canonicalPage}-${ayah.ayah_index}`}
+                      d={fullD}
+                      className={cls}
+                      onClick={() => onAyahClick(ayah, 'full')}
+                    />
+                  );
+                }
+
+                // Normal preview / outside-card interactive Ayah
+                const isBookmarked =
+                  mode === 'preview' && ayahBookmarksMap.has(ayah.ayah_key);
+                return (
+                  <path
+                    key={`inter-${payload.canonicalPage}-${ayah.ayah_index}`}
+                    d={fullD}
+                    fill="transparent"
+                    className={`ayah-mask-interactive ${
+                      isSelected
+                        ? 'ayah-mask-selected'
+                        : isBookmarked
+                        ? 'ayah-mask-bookmarked'
+                        : ''
+                    }`}
+                    onClick={() => onAyahClick(ayah)}
+                  />
+                );
+              })}
+            </g>
+
+            {/* Layer 2: Gooey Liquid Green Mask Group (keeps paths mounted so opacity 1 -> 0 melts smoothly!) */}
+            {mode === 'examination' && gooeyMasks && examinationMaskMap && (
+              <g filter={`url(#${gooeyFilterId})`}>
+                {payload.mask.ayahs.map((ayah) => {
+                  const examRule = examinationMaskMap.get(ayah.ayah_key);
+                  if (!examRule) return null;
+
+                  const slab = unifiedPaths?.get(ayah.ayah_key);
+                  const dPath =
+                    examRule.portion === 'first_part' && ayah.thumun_split_portions
+                      ? slab?.firstPart ?? ayah.thumun_split_portions.first_part.svg_path
+                      : examRule.portion === 'second_part' && ayah.thumun_split_portions
+                      ? slab?.secondPart ?? ayah.thumun_split_portions.second_part.svg_path
+                      : slab?.full ?? ayah.svg_path;
+
+                  const isConcealed =
+                    examRule.status === 'concealed' || examRule.status === 'concealed_next';
+                  const blobCls =
+                    examRule.status === 'concealed_next'
+                      ? 'ayah-mask-gooey-blob-next'
+                      : 'ayah-mask-gooey-blob';
+
+                  return (
+                    <path
+                      key={`goo-${payload.canonicalPage}-${ayah.ayah_index}`}
+                      d={dPath}
+                      className={blobCls}
+                      style={{
+                        opacity: isConcealed ? 1 : 0,
+                        pointerEvents: isConcealed ? 'auto' : 'none',
+                        cursor: isConcealed ? 'not-allowed' : 'pointer',
+                      }}
+                    />
+                  );
+                })}
+              </g>
+            )}
+          </svg>
+        </div>
+      </div>
+
+      {/* Dedicated non-overlapping bottom page-number bar */}
+      <div className="mushaf-leaf-footer" aria-label={`صفحة ${payload.canonicalPage}`}>
+        <span>{payload.canonicalPage}</span>
+        {mode === 'preview' && (
+          <button
+            type="button"
+            className="mushaf-leaf-bookmark-btn"
+            data-active={pageBookmarksMap.has(payload.canonicalPage) ? 'true' : 'false'}
+            onClick={() => onTogglePageBookmark(payload.canonicalPage)}
+            aria-label={
+              pageBookmarksMap.has(payload.canonicalPage)
+                ? `إزالة علامة الصفحة ${payload.canonicalPage}`
+                : `حفظ علامة على الصفحة ${payload.canonicalPage}`
+            }
+            title={
+              pageBookmarksMap.has(payload.canonicalPage)
+                ? 'إزالة علامة الصفحة'
+                : 'حفظ علامة على هذه الصفحة'
+            }
+          >
+            <Bookmark
+              size={13}
+              fill={pageBookmarksMap.has(payload.canonicalPage) ? 'currentColor' : 'none'}
+            />
+          </button>
+        )}
+      </div>
+    </div>
+  );
+}
+
 export function MushafSpreadViewer({
   mushaf,
   mode,
@@ -96,7 +492,7 @@ export function MushafSpreadViewer({
   const spreadRightPage = normalizeSpreadAnchor(currentPage, mushaf.pageCount);
   const [spread, setSpread] = useState<SpreadState>({ rightPage: null, leftPage: null });
   const [loading, setLoading] = useState<boolean>(true);
-  const [loadedUrls, setLoadedUrls] = useState<Record<string, boolean>>({});
+  const [loadedUrls, setLoadedUrls] = useState<Record<string, LoadedImageMeta>>({});
   const [flipDirection, setFlipDirection] = useState<'idle' | 'next' | 'prev'>('idle');
   const [selectedAyahKey, setSelectedAyahKey] = useState<string | null>(null);
   const [bookmarks, setBookmarks] = useState<MushafBookmark[]>([]);
@@ -104,10 +500,19 @@ export function MushafSpreadViewer({
   const [bookmarkLabel, setBookmarkLabel] = useState('');
   const prevAnchorRef = useRef<number>(spreadRightPage);
 
-  const markUrlLoaded = useCallback((url: string) => {
-    if (!url) return;
-    setLoadedUrls((prev) => (prev[url] ? prev : { ...prev, [url]: true }));
-  }, []);
+  const markUrlLoaded = useCallback(
+    (url: string, naturalWidth = 0, naturalHeight = 0) => {
+      if (!url) return;
+      setLoadedUrls((prev) => {
+        const existing = prev[url];
+        if (existing && (existing.w === naturalWidth || naturalWidth === 0)) {
+          return prev;
+        }
+        return { ...prev, [url]: { w: naturalWidth, h: naturalHeight } };
+      });
+    },
+    []
+  );
 
   const fetchSpread = useCallback(
     async (anchorOddPage: number): Promise<SpreadState> => {
@@ -331,281 +736,21 @@ export function MushafSpreadViewer({
     [ayahBookmarksMap, deleteBookmark, mushaf.id, upsertBookmarkLocal]
   );
 
-  const handleAyahClick = (ayahMask: CanonicalAyahMask, clickedPortion?: AyahPortion) => {
-    const key = ayahMask.ayah_key;
-    if (mode === 'examination' && examinationMaskMap) {
-      const rule = examinationMaskMap.get(key);
-      if (rule && (rule.status === 'concealed' || rule.status === 'concealed_next')) {
-        if (rule.portion === 'full' || !clickedPortion || rule.portion === clickedPortion) {
-          return;
+  const handleAyahClick = useCallback(
+    (ayahMask: CanonicalAyahMask, clickedPortion?: AyahPortion) => {
+      const key = ayahMask.ayah_key;
+      if (mode === 'examination' && examinationMaskMap) {
+        const rule = examinationMaskMap.get(key);
+        if (rule && (rule.status === 'concealed' || rule.status === 'concealed_next')) {
+          if (rule.portion === 'full' || !clickedPortion || rule.portion === clickedPortion) {
+            return;
+          }
         }
       }
-    }
-    setSelectedAyahKey((prev) => (prev === key ? null : key));
-  };
-
-  const renderLeaf = (payload: MushafPageRenderPayload | null, side: 'right' | 'left') => {
-    if (!payload) {
-      return (
-        <div
-          className={`mushaf-leaf-column ${
-            side === 'right' ? 'mushaf-leaf-column-right' : ''
-          }`}
-        >
-          <div
-            className={`mushaf-leaf mushaf-leaf-${side}`}
-            style={{
-              aspectRatio: `${mushaf.defaultDimensions.width} / ${mushaf.defaultDimensions.height}`,
-              display: 'flex',
-              alignItems: 'center',
-              justifyContent: 'center',
-              color: 'var(--muted)',
-            }}
-          >
-            —
-          </div>
-          <div className="mushaf-leaf-footer">—</div>
-        </div>
-      );
-    }
-
-    const { width, height } = payload.mask.dimensions;
-    const gooeyFilterId = `ayah-gooey-${side}`;
-    const isImgLoaded = Boolean(payload.imageUrl && loadedUrls[payload.imageUrl]);
-
-    return (
-      <div
-        className={`mushaf-leaf-column ${
-          side === 'right' ? 'mushaf-leaf-column-right' : ''
-        }`}
-      >
-        <div
-          className={`mushaf-leaf mushaf-leaf-${side}`}
-          style={{ aspectRatio: `${width} / ${height}` }}
-        >
-          <MushafPageShimmer visible={!isImgLoaded} />
-
-          <img
-            ref={(el) => {
-              if (el && el.complete && el.naturalWidth > 0) {
-                markUrlLoaded(payload.imageUrl);
-              }
-            }}
-            src={payload.imageUrl}
-            alt={`صفحة المصحف ${payload.canonicalPage}`}
-            className="mushaf-page-img"
-            draggable={false}
-            onLoad={() => markUrlLoaded(payload.imageUrl)}
-            onError={() => markUrlLoaded(payload.imageUrl)}
-            style={{
-              objectFit: 'contain',
-              opacity: isImgLoaded ? 1 : 0,
-              transition: 'opacity 240ms var(--ease-out)',
-            }}
-          />
-
-          <svg
-            className="mushaf-svg-overlay"
-            viewBox={`0 0 ${width} ${height}`}
-            preserveAspectRatio="xMidYMid meet"
-            style={{
-              opacity: isImgLoaded ? 1 : 0,
-              transition: 'opacity 240ms var(--ease-out)',
-            }}
-          >
-            {mode === 'examination' && gooeyMasks && (
-              <defs>
-                {/* Exact SVG Gooey Filter adapted from gooey.html in page user-space */}
-                <filter
-                  id={gooeyFilterId}
-                  filterUnits="userSpaceOnUse"
-                  x="0"
-                  y="0"
-                  width={width}
-                  height={height}
-                  colorInterpolationFilters="sRGB"
-                >
-                  <feGaussianBlur in="SourceGraphic" stdDeviation="15" result="blur" />
-                  <feColorMatrix
-                    in="blur"
-                    mode="matrix"
-                    values="
-                      1 0 0 0 0
-                      0 1 0 0 0
-                      0 0 1 0 0
-                      0 0 0 25 -10
-                    "
-                    result="goo"
-                  />
-                  <feComposite in="SourceGraphic" in2="goo" operator="atop" />
-                </filter>
-              </defs>
-            )}
-
-            {/* Layer 1: Interactive hover & click paths for visible / already-revealed Ayahs */}
-            <g>
-              {payload.mask.ayahs.map((ayah) => {
-                const key = ayah.ayah_key;
-                const isSelected = selectedAyahKey === key && !concealedAyahKeys.has(key);
-                const isReciting = activeRecitingAyahKey === key && !concealedAyahKeys.has(key);
-                const examRule =
-                  mode === 'examination' ? examinationMaskMap?.get(key) : undefined;
-
-                // Split-ayah interactive paths
-                if (
-                  examRule &&
-                  examRule.portion !== 'full' &&
-                  ayah.thumun_split_portions
-                ) {
-                  const targetPart = examRule.portion;
-                  const otherPart: AyahPortion =
-                    targetPart === 'first_part' ? 'second_part' : 'first_part';
-                  const targetGeom = ayah.thumun_split_portions[targetPart];
-                  const otherGeom = ayah.thumun_split_portions[otherPart];
-                  const isTargetRevealed = examRule.status === 'revealed';
-
-                  return (
-                    <g key={`inter-${payload.canonicalPage}-${ayah.ayah_index}`}>
-                      <path
-                        d={otherGeom.svg_path}
-                        fill="transparent"
-                        className={`ayah-mask-interactive ${
-                          isSelected ? 'ayah-mask-selected' : ''
-                        }`}
-                        onClick={() => handleAyahClick(ayah, otherPart)}
-                      />
-                      {(!gooeyMasks || isTargetRevealed) && (
-                        <path
-                          d={targetGeom.svg_path}
-                          className={
-                            isTargetRevealed
-                              ? `ayah-mask-revealed ayah-mask-interactive ${
-                                  isReciting ? 'ayah-mask-reciting' : ''
-                                } ${isSelected ? 'ayah-mask-selected' : ''}`
-                              : examRule.status === 'concealed_next'
-                              ? 'ayah-mask-concealed-next'
-                              : 'ayah-mask-concealed'
-                          }
-                          onClick={() => handleAyahClick(ayah, targetPart)}
-                        />
-                      )}
-                    </g>
-                  );
-                }
-
-                // Full-ayah in examination mode
-                if (examRule) {
-                  const isRevealed = examRule.status === 'revealed';
-                  if (gooeyMasks && !isRevealed) {
-                    // Rendered in Gooey Layer 2 above so adjacent masks fuse & fade smoothly
-                    return null;
-                  }
-                  const cls = isRevealed
-                    ? `ayah-mask-revealed ayah-mask-interactive ${
-                        isReciting ? 'ayah-mask-reciting' : ''
-                      } ${isSelected ? 'ayah-mask-selected' : ''}`
-                    : examRule.status === 'concealed_next'
-                    ? 'ayah-mask-concealed-next'
-                    : 'ayah-mask-concealed';
-
-                  return (
-                    <path
-                      key={`inter-${payload.canonicalPage}-${ayah.ayah_index}`}
-                      d={ayah.svg_path}
-                      className={cls}
-                      onClick={() => handleAyahClick(ayah, 'full')}
-                    />
-                  );
-                }
-
-                // Normal preview / outside-card interactive Ayah
-                const isBookmarked =
-                  mode === 'preview' && ayahBookmarksMap.has(ayah.ayah_key);
-                return (
-                  <path
-                    key={`inter-${payload.canonicalPage}-${ayah.ayah_index}`}
-                    d={ayah.svg_path}
-                    fill="transparent"
-                    className={`ayah-mask-interactive ${
-                      isSelected
-                        ? 'ayah-mask-selected'
-                        : isBookmarked
-                        ? 'ayah-mask-bookmarked'
-                        : ''
-                    }`}
-                    onClick={() => handleAyahClick(ayah)}
-                  />
-                );
-              })}
-            </g>
-
-            {/* Layer 2: Gooey Liquid Green Mask Group (keeps paths mounted so opacity 1 -> 0 melts smoothly!) */}
-            {mode === 'examination' && gooeyMasks && examinationMaskMap && (
-              <g filter={`url(#${gooeyFilterId})`}>
-                {payload.mask.ayahs.map((ayah) => {
-                  const examRule = examinationMaskMap.get(ayah.ayah_key);
-                  if (!examRule) return null;
-
-                  const dPath =
-                    examRule.portion !== 'full' && ayah.thumun_split_portions
-                      ? ayah.thumun_split_portions[examRule.portion].svg_path
-                      : ayah.svg_path;
-
-                  const isConcealed =
-                    examRule.status === 'concealed' || examRule.status === 'concealed_next';
-                  const blobCls =
-                    examRule.status === 'concealed_next'
-                      ? 'ayah-mask-gooey-blob-next'
-                      : 'ayah-mask-gooey-blob';
-
-                  return (
-                    <path
-                      key={`goo-${payload.canonicalPage}-${ayah.ayah_index}`}
-                      d={dPath}
-                      className={blobCls}
-                      style={{
-                        opacity: isConcealed ? 1 : 0,
-                        pointerEvents: isConcealed ? 'auto' : 'none',
-                        cursor: isConcealed ? 'not-allowed' : 'pointer',
-                      }}
-                    />
-                  );
-                })}
-              </g>
-            )}
-          </svg>
-        </div>
-
-        {/* Dedicated non-overlapping bottom page-number bar */}
-        <div className="mushaf-leaf-footer" aria-label={`صفحة ${payload.canonicalPage}`}>
-          <span>{payload.canonicalPage}</span>
-          {mode === 'preview' && (
-            <button
-              type="button"
-              className="mushaf-leaf-bookmark-btn"
-              data-active={pageBookmarksMap.has(payload.canonicalPage) ? 'true' : 'false'}
-              onClick={() => togglePageBookmark(payload.canonicalPage)}
-              aria-label={
-                pageBookmarksMap.has(payload.canonicalPage)
-                  ? `إزالة علامة الصفحة ${payload.canonicalPage}`
-                  : `حفظ علامة على الصفحة ${payload.canonicalPage}`
-              }
-              title={
-                pageBookmarksMap.has(payload.canonicalPage)
-                  ? 'إزالة علامة الصفحة'
-                  : 'حفظ علامة على هذه الصفحة'
-              }
-            >
-              <Bookmark
-                size={13}
-                fill={pageBookmarksMap.has(payload.canonicalPage) ? 'currentColor' : 'none'}
-              />
-            </button>
-          )}
-        </div>
-      </div>
-    );
-  };
+      setSelectedAyahKey((prev) => (prev === key ? null : key));
+    },
+    [examinationMaskMap, mode]
+  );
 
   const activeSurahOnRight = spread.rightPage?.mask.ayahs[0]?.surah_number;
 
@@ -615,11 +760,20 @@ export function MushafSpreadViewer({
       <div className="mushaf-toolbar">
         <div style={{ display: 'flex', alignItems: 'center', gap: 12, minWidth: 0 }}>
           {toolbarStartSlot ?? (
-            <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
-              <span style={{ fontWeight: 800, fontSize: 15.5, color: 'var(--primary)' }}>
+            <div style={{ display: 'flex', alignItems: 'center', gap: 10, minWidth: 0 }}>
+              <span
+                style={{
+                  fontWeight: 800,
+                  fontSize: 15.5,
+                  color: 'var(--primary)',
+                  whiteSpace: 'nowrap',
+                  overflow: 'hidden',
+                  textOverflow: 'ellipsis',
+                }}
+              >
                 {mushaf.title}
               </span>
-              <span className="badge" style={{ fontSize: 12 }}>
+              <span className="badge" style={{ fontSize: 12, whiteSpace: 'nowrap', flexShrink: 0 }}>
                 ص {spreadRightPage} – {Math.min(mushaf.pageCount, spreadRightPage + 1)} من{' '}
                 {mushaf.pageCount}
               </span>
@@ -1091,8 +1245,40 @@ export function MushafSpreadViewer({
           <BrandLoadingState text="جاري فتح صفحات المصحف الشريف..." size="md" />
         ) : (
           <div className="mushaf-book-frame" data-flipping={flipDirection}>
-            {renderLeaf(spread.rightPage, 'right')}
-            {renderLeaf(spread.leftPage, 'left')}
+            <MushafLeafSurface
+              payload={spread.rightPage}
+              mushaf={mushaf}
+              side="right"
+              mode={mode}
+              loadedUrls={loadedUrls}
+              markUrlLoaded={markUrlLoaded}
+              examinationMaskMap={examinationMaskMap}
+              concealedAyahKeys={concealedAyahKeys}
+              selectedAyahKey={selectedAyahKey}
+              activeRecitingAyahKey={activeRecitingAyahKey}
+              gooeyMasks={gooeyMasks}
+              ayahBookmarksMap={ayahBookmarksMap}
+              pageBookmarksMap={pageBookmarksMap}
+              onAyahClick={handleAyahClick}
+              onTogglePageBookmark={togglePageBookmark}
+            />
+            <MushafLeafSurface
+              payload={spread.leftPage}
+              mushaf={mushaf}
+              side="left"
+              mode={mode}
+              loadedUrls={loadedUrls}
+              markUrlLoaded={markUrlLoaded}
+              examinationMaskMap={examinationMaskMap}
+              concealedAyahKeys={concealedAyahKeys}
+              selectedAyahKey={selectedAyahKey}
+              activeRecitingAyahKey={activeRecitingAyahKey}
+              gooeyMasks={gooeyMasks}
+              ayahBookmarksMap={ayahBookmarksMap}
+              pageBookmarksMap={pageBookmarksMap}
+              onAyahClick={handleAyahClick}
+              onTogglePageBookmark={togglePageBookmark}
+            />
           </div>
         )}
       </div>
