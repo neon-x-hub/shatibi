@@ -6,7 +6,7 @@ import '../../domain/notifications/types.dart';
 
 const String defaultNotificationsFeedUrl =
     'https://raw.githubusercontent.com/neon-x-hub/shatibi/main/notifications/notifications.json';
-const String mobileAppVersion = '0.1.0';
+const String mobileAppVersion = '0.1.1';
 const String _seenNotificationIdsPrefKey = 'shatibi:seen_notification_ids';
 
 enum NotificationsFetchStatus { loading, ready, unreachable }

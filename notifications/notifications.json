@@ -1,7 +1,68 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-23T20:38:45.046Z",
+  "generatedAt": "2026-12-25T20:44:27.540Z",
   "notifications": [
+    {
+      "id": "web-0.1.1",
+      "kind": "release",
+      "severity": "update",
+      "targets": [
+        "web",
+        "desktop"
+      ],
+      "app": "web",
+      "version": "0.1.1",
+      "versionRange": {
+        "lt": "0.1.1"
+      },
+      "title": {
+        "ar": "تحديث منصة الشاطبي للويب v0.1.1",
+        "en": "Shatibi Web v0.1.1 Release"
+      },
+      "body": {
+        "ar": "توحيد أبعاد صفحات المصحف المتفاوتة داخل إطار القراءة، وإزالة الخطوط الفاصلة داخل أقنعة الآيات متعددة الأسطر، وتحديث الرخصة إلى PUNCDL 1.0.",
+        "en": "Normalized mismatched remote Mushaf page sizes within fixed spread leaves, unified multi-line ayah mask contours without interior seams, and updated licensing to PUNCDL 1.0."
+      },
+      "action": {
+        "label": {
+          "ar": "عرض سجل التحديث",
+          "en": "View release notes"
+        },
+        "url": "https://github.com/neon-x-hub/shatibi/releases/tag/web-v0.1.1"
+      },
+      "publishedAt": "2026-12-25T20:44:27.540Z",
+      "expiresAt": "2027-02-23T20:44:27.540Z"
+    },
+    {
+      "id": "mobile-0.1.1",
+      "kind": "release",
+      "severity": "update",
+      "targets": [
+        "mobile"
+      ],
+      "app": "mobile",
+      "version": "0.1.1",
+      "versionRange": {
+        "lt": "0.1.1"
+      },
+      "title": {
+        "ar": "إطلاق تطبيق الشاطبي للجوال v0.1.1",
+        "en": "Shatibi Mobile v0.1.1 Release"
+      },
+      "body": {
+        "ar": "توفّر النسخة الموقّعة الأولى لتطبيق الشاطبي على أندرويد مع المصاحف الخمسة المدمجة، وتصدير الأوراد بصيغة JSON، والتسميع الصوتي بالذكاء الاصطناعي، وإغلاق الشاشة على الوضع العمودي.",
+        "en": "Initial signed Android release with all five built-in Mushafs, .json deck export/import, offline FSRS scheduling, voice-assisted ayah reveal, and portrait orientation lock."
+      },
+      "action": {
+        "label": {
+          "ar": "عرض سجل التحديث",
+          "en": "View release notes"
+        },
+        "url": "https://github.com/neon-x-hub/shatibi/releases/tag/mobile-v0.1.1"
+      },
+      "publishedAt": "2026-12-25T20:44:27.540Z",
+      "expiresAt": "2027-02-23T20:44:27.540Z"
+    },
     {
       "id": "web-0.1.0",
       "kind": "release",
