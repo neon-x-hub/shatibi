@@ -1,21 +1,134 @@
-MIT License
+Personal Use & Non-Commercial Distribution Licence (PUNCDL)
 
-Copyright (c) 2026 Shatibi Contributors (neon-x-hub/shatibi)
+Version 1.0
 
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the "Software"), to deal
-in the Software without restriction, including without limitation the rights
-to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, and to permit persons to whom the Software is
-furnished to do so, subject to the following conditions:
+Copyright (c) 2026 Abderrahmane Memmou
 
-The above copyright notice and this permission notice shall be included in all
-copies or substantial portions of the Software.
+All rights reserved, except for the permissions expressly granted below.
 
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
-SOFTWARE.
+1. Definitions
+
+"Software" means the source code, object code, application, associated files, documentation, and other materials distributed under this Licence.
+
+"Author" means Abderrahmane Memmou, the original copyright holder and creator of the Software.
+
+"Commercial Use" means any use of the Software, in whole or in part, for commercial or business purposes, whether directly or indirectly, including:
+
+- Selling the Software or charging users for access to it.
+- Monetising the Software through advertisements, subscriptions, donations tied to access, sponsorships, or other revenue-generating mechanisms.
+- Using the Software to provide paid services or commercial products.
+- Incorporating the Software into a commercial product or service.
+- Using the Software internally as part of a commercial business operation.
+
+"Distribution" means publishing, sharing, transferring, hosting, making available, or otherwise providing copies of the Software or modified versions to third parties.
+
+2. Permissions Granted
+
+Subject to compliance with this Licence, the Author grants you a limited, worldwide, non-exclusive, non-transferable, royalty-free licence to:
+
+- Access and view the publicly available source code.
+- Download and study the Software.
+- Modify and adapt the Software for personal and non-commercial purposes.
+- Create private forks and modified versions.
+- Build and execute copies of the Software for personal, educational, research, and other non-commercial purposes.
+- Share the original or modified source code with others for non-commercial purposes, provided that this Licence and all applicable copyright notices are retained.
+
+These permissions do not transfer ownership of the Software or any intellectual property rights to you.
+
+3. Commercial Use Prohibition
+
+Commercial Use of the Software is strictly prohibited without prior written permission from the Author.
+
+You may not, without the Author's express written authorisation:
+
+- Sell the Software or any modified version.
+- Monetise the Software through advertising, subscriptions, paid downloads, sponsorships, or similar mechanisms.
+- Offer the Software as a paid service or commercial product.
+- Incorporate the Software into a commercial product or service.
+- Use the Software for commercial or business operations.
+- Grant commercial usage rights to another person or organisation.
+
+Commercial permissions may only be obtained through a separate written agreement with the Author.
+
+4. Publishing and Redistribution Restrictions
+
+You may share the Software and modified versions for non-commercial purposes, subject to the following restrictions.
+
+Without prior written permission from the Author, you may not:
+
+- Publish or distribute the Software through Google Play, the Apple App Store, or any other application marketplace or app distribution platform.
+- Publish the Software as an independently competing application using the original application's name, branding, identity, or presentation.
+- Represent yourself as the original developer, creator, or official publisher of the Software.
+- Claim that your modified version is an official release or an authorised release of the Author.
+
+Non-commercial sharing of source code through platforms such as GitHub is permitted, provided that all terms of this Licence are respected.
+
+5. Attribution and Copyright
+
+All copies of the Software and modified versions distributed under this Licence must retain:
+
+- Original copyright notices.
+- This Licence in its entirety.
+- Appropriate attribution to the original Author.
+
+You may identify yourself as the author of your own modifications, but you may not claim ownership of the original Software.
+
+6. Trademarks and Branding
+
+This Licence does not grant any rights to use the Author's trademarks, trade names, logos, application names, icons, or other branding materials.
+
+All such rights remain exclusively with their respective owners.
+
+You may not use the original application's identity in a manner that implies official endorsement, affiliation, or publication by the Author.
+
+7. Ownership
+
+The Software and its original components remain the intellectual property of the Author and/or their respective rights holders.
+
+No ownership rights are transferred under this Licence.
+
+Any contributions or modifications made by third parties remain subject to the applicable rights of their creators and the permissions granted under this Licence.
+
+8. Third-Party Components
+
+This Licence applies only to materials owned or controlled by the Author.
+
+Third-party libraries, dependencies, assets, and components remain subject to their respective licences and terms.
+
+Where third-party licences conflict with this Licence, the applicable third-party licence governs those components.
+
+9. Termination
+
+Any violation of the restrictions in this Licence automatically terminates the permissions granted to the violating party, to the extent permitted by applicable law.
+
+Upon termination, the violating party must cease all activities authorised solely by this Licence and stop distributing or using the Software under the terminated permissions.
+
+Termination does not affect any rights or remedies that the Author may have under applicable law.
+
+10. Disclaimer of Warranty
+
+The Software is provided "AS IS", without warranty of any kind, express or implied, including but not limited to warranties of merchantability, fitness for a particular purpose, and non-infringement.
+
+The Author shall not be liable for any claim, damages, or other liability arising from the use or distribution of the Software, to the maximum extent permitted by applicable law.
+
+11. Reservations of Rights
+
+All rights not expressly granted under this Licence are reserved by the Author.
+
+The Author retains the right to:
+
+- Publish and distribute official versions of the Software.
+- Commercially exploit and monetise the Software.
+- Grant commercial licences to third parties.
+- Change the licensing terms for future releases, subject to rights already granted.
+- Develop and distribute proprietary versions of the Software.
+
+12. Governing Law
+
+This Licence shall be governed by the laws of Algeria, subject to applicable mandatory legal provisions.
+
+Any disputes arising from this Licence shall be resolved by the competent courts of the mentioned country jurisdictions.
+
+---
+
+END OF LICENCE
