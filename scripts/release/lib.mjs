@@ -492,7 +492,7 @@ export async function runRelease({
             const notifRaw = await fs.readFile(notifServicePath, 'utf8');
             const synced = notifRaw.replace(
               /const String mobileAppVersion = '[^']+';/,
-              `const String mobileAppVersion = '${nextSemver}';`
+              `const String mobileAppVersion = '${bumped.nextSemver}';`
             );
             if (synced !== notifRaw) {
               await fs.writeFile(notifServicePath, synced, 'utf8');
