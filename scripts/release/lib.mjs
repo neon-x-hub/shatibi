@@ -479,6 +479,25 @@ export async function runRelease({
         nextVersion = bumped.nextSemver;
         if (highestBump !== 'none' && !dryRun) {
           await fs.writeFile(pubspecPath, bumped.nextContent, 'utf8');
+          const notifServicePath = path.join(
+            repoRoot,
+            'apps',
+            'mobile',
+            'lib',
+            'infrastructure',
+            'notifications',
+            'github_notifications_service.dart'
+          );
+          if (existsSync(notifServicePath)) {
+            const notifRaw = await fs.readFile(notifServicePath, 'utf8');
+            const synced = notifRaw.replace(
+              /const String mobileAppVersion = '[^']+';/,
+              `const String mobileAppVersion = '${nextSemver}';`
+            );
+            if (synced !== notifRaw) {
+              await fs.writeFile(notifServicePath, synced, 'utf8');
+            }
+          }
         }
       } else {
         const latestMobile = existingFeed.notifications.find(

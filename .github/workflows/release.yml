@@ -60,6 +60,22 @@ jobs:
           npm run typecheck
           npm test
 
+      - name: Setup Flutter for release verification
+        if: steps.release.outputs.has_changes == 'true' && inputs.dry_run == false && (inputs.target_app == 'all' || inputs.target_app == 'mobile')
+        uses: subosito/flutter-action@v2
+        with:
+          flutter-version: '3.24.4'
+          channel: stable
+          cache: true
+
+      - name: Verify apps/mobile analyzer & tests after version bump
+        if: steps.release.outputs.has_changes == 'true' && inputs.dry_run == false && (inputs.target_app == 'all' || inputs.target_app == 'mobile')
+        working-directory: apps/mobile
+        run: |
+          flutter pub get
+          flutter analyze
+          flutter test
+
       - name: Open Release Pull Request
         if: steps.release.outputs.has_changes == 'true' && inputs.dry_run == false
         uses: peter-evans/create-pull-request@v7
