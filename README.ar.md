@@ -14,7 +14,7 @@
   <p>
     <a href="https://github.com/neon-x-hub/shatibi/actions/workflows/web-ci.yml"><img src="https://github.com/neon-x-hub/shatibi/actions/workflows/web-ci.yml/badge.svg" alt="Web CI" /></a>
     <a href="https://github.com/neon-x-hub/shatibi/actions/workflows/notifications-ci.yml"><img src="https://github.com/neon-x-hub/shatibi/actions/workflows/notifications-ci.yml/badge.svg" alt="Notifications CI" /></a>
-    <a href="./LICENSE"><img src="https://img.shields.io/badge/License-MIT-144E35.svg" alt="رخصة MIT" /></a>
+    <a href="./LICENSE"><img src="https://img.shields.io/badge/License-PUNCDL%201.0-144E35.svg" alt="رخصة PUNCDL 1.0" /></a>
   </p>
 </div>
 
@@ -105,6 +105,6 @@ npm run test                    # تشغيل جميع الفحوصات والا�
 
 نرحّب بجميع المساهمات البرمجية والتصميمية وتوثيق المصاحف. يُرجى الاطّلاع على ملف [CONTRIBUTING.md](./CONTRIBUTING.md) قبل إرسال طلب دمج (Pull Request).
 
-هذا البرنامج مفتوح المصدر ومجاني للجميع بموجب [رخصة MIT](./LICENSE).
+هذا البرنامج متاح للاستخدام الشخصي وغير التجاري بموجب [رخصة الاستخدام الشخصي والتوزيع غير التجاري (PUNCDL 1.0)](./LICENSE).
 
 </div>

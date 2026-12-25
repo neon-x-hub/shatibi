@@ -14,7 +14,7 @@
   <p>
     <a href="https://github.com/neon-x-hub/shatibi/actions/workflows/web-ci.yml"><img src="https://github.com/neon-x-hub/shatibi/actions/workflows/web-ci.yml/badge.svg" alt="Web CI" /></a>
     <a href="https://github.com/neon-x-hub/shatibi/actions/workflows/notifications-ci.yml"><img src="https://github.com/neon-x-hub/shatibi/actions/workflows/notifications-ci.yml/badge.svg" alt="Notifications CI" /></a>
-    <a href="./LICENSE"><img src="https://img.shields.io/badge/License-MIT-144E35.svg" alt="License: MIT" /></a>
+    <a href="./LICENSE"><img src="https://img.shields.io/badge/License-PUNCDL%201.0-144E35.svg" alt="License: PUNCDL 1.0" /></a>
   </p>
 </div>
 
@@ -151,4 +151,4 @@ See [`.releases/README.md`](./.releases/README.md) for full frontmatter options.
 
 Contributions of all kinds are welcome! Please read [CONTRIBUTING.md](./CONTRIBUTING.md) before opening a pull request.
 
-This project is open source and free for everyone under the [MIT License](./LICENSE).
+This project is source-available for personal and non-commercial use under the [Personal Use & Non-Commercial Distribution Licence (PUNCDL v1.0)](./LICENSE).
