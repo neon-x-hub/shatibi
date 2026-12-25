@@ -42,5 +42,9 @@
 	<true/>
 	<key>UIApplicationSupportsIndirectInputEvents</key>
 	<true/>
+	<key>NSMicrophoneUsageDescription</key>
+	<string>يُستخدم الميكروفون للاستماع إلى تلاوتك وكشف الآيات صوتياً أثناء جلسات التسميع.</string>
+	<key>ITSAppUsesNonExemptEncryption</key>
+	<false/>
 </dict>
 </plist>
