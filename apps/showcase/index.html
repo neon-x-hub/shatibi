@@ -1,0 +1,689 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>منصة الإمام الشاطبي — احفظ القرآن الكريم على صفحات المصحف الشريف</title>
+    <meta
+      name="description"
+      content="منصة الإمام الشاطبي لحفظ القرآن الكريم ومراجعته مباشرة على صفحات المصحف الشريف بتكرار متباعد FSRS v5، وأقنعة تفاعلية، وتسميع صوتي ذكي دون إنترنت."
+    />
+    <link rel="canonical" href="https://shatibi.mmmo.dev/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://shatibi.mmmo.dev/" />
+    <meta property="og:title" content="منصة الإمام الشاطبي — حفظ القرآن الكريم على المصحف الشريف" />
+    <meta
+      property="og:description"
+      content="تطبيق الأندرويد ومنصة الويب المحلية لحفظ القرآن الكريم بالتكرار المتباعد وتفاعل مباشر مع صفحات المصحف."
+    />
+    <meta property="og:image" content="https://shatibi.mmmo.dev/assets/brand/app_logo.png" />
+    <link rel="icon" type="image/svg+xml" href="./assets/brand/logo_icon@green.svg" />
+    <link rel="apple-touch-icon" href="./assets/brand/app_logo.png" />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container header-inner">
+        <a href="#top" class="brand-mark" aria-label="منصة الإمام الشاطبي">
+          <img src="./assets/brand/logo@green.svg" alt="شعار منصة الإمام الشاطبي" height="36" />
+        </a>
+
+        <button
+          type="button"
+          class="nav-toggle"
+          id="nav-toggle"
+          aria-expanded="false"
+          aria-controls="main-nav"
+          aria-label="فتح القائمة"
+        >
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+
+        <nav class="main-nav" id="main-nav" aria-label="التنقل الرئيسي">
+          <a href="#how-it-works">كيف يعمل؟</a>
+          <a href="#gallery">لقطات المنصة</a>
+          <a href="#features">المزايا والمصاحف</a>
+          <a href="#downloads">التحميل</a>
+          <a
+            href="https://github.com/neon-x-hub/shatibi"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="nav-github"
+          >
+            GitHub
+          </a>
+          <a href="#downloads" class="btn btn-primary btn-sm nav-cta">تحميل التطبيق</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="top">
+      <!-- Hero Section -->
+      <section class="hero-section">
+        <div class="container hero-grid">
+          <div class="hero-content">
+            <div class="hero-pill">
+              <span class="dot"></span>
+              <span id="hero-release-badge">الإصدار الرسمي v0.1.1 متاح الآن • رخصة PUNCDL 1.0</span>
+            </div>
+
+            <h1>
+              احفظ القرآن الكريم على
+              <span>صفحات المصحف الشريف</span>
+            </h1>
+
+            <p class="hero-lead">
+              بدلاً من حفظ البطاقات النصيّة المنفصلة، تلو وسمّع مباشرة على صفحات المصحف المتقابلة مع
+              إخفاءٍ ناعمٍ للآيات، وجدولة ذكية بالتكرار المتباعد (FSRS v5)، وتسميعٍ صوتيٍّ بالذكاء
+              الاصطناعي يعمل على جهازك دون اتصال.
+            </p>
+
+            <div class="hero-actions">
+              <a
+                id="hero-primary-apk"
+                href="https://github.com/neon-x-hub/shatibi/releases/download/mobile-v0.1.1/shatibi-mobile-v0.1.1-arm64-v8a.apk"
+                class="btn btn-primary btn-lg"
+                download
+              >
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                  <polyline points="7 10 12 15 17 10" />
+                  <line x1="12" y1="15" x2="12" y2="3" />
+                </svg>
+                <span>تحميل للأندرويد (arm64 APK)</span>
+              </a>
+
+              <a href="#downloads" class="btn btn-secondary btn-lg">جميع خيارات التحميل والويب</a>
+            </div>
+
+            <div class="hero-meta">
+              <span id="hero-apk-meta">حزمة arm64 الموصى بها (~50.8 MB)</span>
+              <span>•</span>
+              <span>٥ مصاحف مدمجة جاهزة</span>
+              <span>•</span>
+              <span>خصوصية كاملة وتخزين محلي</span>
+            </div>
+          </div>
+
+          <div class="hero-stage" aria-label="معاينة المنصة على سطح المكتب والجوال">
+            <div class="desktop-frame">
+              <div class="desktop-topbar">
+                <div class="window-dots" aria-hidden="true">
+                  <span></span>
+                  <span></span>
+                  <span></span>
+                </div>
+                <span class="window-title">شاشة الويب — عرض المصحف بصفحتين</span>
+              </div>
+              <img
+                src="./assets/screenshots/web/mushaf_preview.webp"
+                alt="عرض صفحتين متقابلتين من مصحف الشاذلي على نسخة الويب"
+                loading="eager"
+              />
+            </div>
+
+            <div class="phone-frame">
+              <img
+                src="./assets/screenshots/mobile/playground.webp"
+                alt="شاشة التسميع بالأقنعة السائلة على تطبيق الأندرويد"
+                loading="eager"
+              />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Quick Value Strip -->
+      <section class="highlights-strip">
+        <div class="container strip-grid">
+          <div class="strip-item">
+            <strong>٥ مصاحف قياسية</strong>
+            <span>الشاذلي الجزائري + مجمع الملك فهد (حفص، قالون، شعبة، ورش)</span>
+          </div>
+          <div class="strip-item">
+            <strong>تقسيم قرآني دقيق</strong>
+            <span>٤٨٠ ثمناً (مع قسمة وسط الآية)، ٢٤٠ ربعاً، أو نطاق آيات وصفحات</span>
+          </div>
+          <div class="strip-item">
+            <strong>تسميع ذكي محلياً</strong>
+            <span>نموذج Whisper-Tajweed INT8 مكمّم يعمل على هاتفك بلا إنترنت</span>
+          </div>
+          <div class="strip-item">
+            <strong>توافق الويب والجوال</strong>
+            <span>صدّر أورادك بسجلّ مراجعتها بصيغة JSON وتابع من أي جهاز</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- How It Works Section -->
+      <section id="how-it-works" class="section">
+        <div class="container">
+          <div class="section-header">
+            <span class="section-eyebrow">آلية العمل</span>
+            <h2>من إعداد الورد إلى التثبيت المتقن في أربع خطوات</h2>
+            <p>
+              يجمع الشاطبي بين انضباط التسميع على صفحات المصحف الورقية وقوّة الخوارزميات الحديثة
+              لجدولة المراجعة في وقتها المناسب.
+            </p>
+          </div>
+
+          <div class="explainer-layout">
+            <div class="explainer-video-card">
+              <div class="video-badge">عرض توضيحي للنظام</div>
+              <video
+                src="./assets/brand/explainer.webm"
+                autoplay
+                loop
+                muted
+                playsinline
+                disablepictureinpicture
+                aria-label="عرض مرئي لكيفية عمل نظام الأوراد والمراجعة في الشاطبي"
+              ></video>
+            </div>
+
+            <div class="steps-grid">
+              <article class="step-card">
+                <div class="step-num">١</div>
+                <div>
+                  <h3>اختر المصحف وقسّم الورد</h3>
+                  <p>
+                    أنشئ وردك على مصحف الشاذلي أو مصاحف المدينة المنورة، وحدّد التقسيم بالأثمان
+                    (٤٨٠ ثمناً)، أو الأرباع، أو عدد الآيات، أو الصفحات، مع تحديد سقفك اليومي.
+                  </p>
+                </div>
+              </article>
+
+              <article class="step-card">
+                <div class="step-num">٢</div>
+                <div>
+                  <h3>سمّع مع الإخفاء التدرّجي</h3>
+                  <p>
+                    اكشف الآيات آيةً تلو أخرى بالنقر، أو تلقائياً بالسرعة التي تناسبك، أو عبر
+                    التسميع الصوتي بالذكاء الاصطناعي فور نطقك الصحيح للآية.
+                  </p>
+                </div>
+              </article>
+
+              <article class="step-card">
+                <div class="step-num">٣</div>
+                <div>
+                  <h3>تأمّل التفسير والمتشابهات والتلاوة</h3>
+                  <p>
+                    اضغط مطوّلاً على أي آية لعرض تفسيرها بلغات متعدّدة، أو الاستماع لتلاوتها بالرواية
+                    الموافقة مع التكرار والسرعة، أو مقارنة الآيات المتشابهة لفظياً.
+                  </p>
+                </div>
+              </article>
+
+              <article class="step-card">
+                <div class="step-num">٤</div>
+                <div>
+                  <h3>قيّم حفظك ليُجدوَل تلقائياً</h3>
+                  <p>
+                    أربعة تقييمات واضحة (إعادة، صعب، جيد، سهل) تغذّي خوارزمية FSRS v5 لتحديد موعد
+                    مراجعتك القادمة وتتبّع ثباتك على مدار السنة.
+                  </p>
+                </div>
+              </article>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Screenshots Gallery -->
+      <section id="gallery" class="section section-alt">
+        <div class="container">
+          <div class="section-header">
+            <span class="section-eyebrow">معرض الواجهات</span>
+            <h2>تجربة متناغمة على الجوال وسطح المكتب</h2>
+            <p>انقر على أي لقطة لتكبيرها واستعراض التفاصيل الكاملة.</p>
+          </div>
+
+          <div class="gallery-tabs" role="tablist" aria-label="تصفية لقطات الشاشة">
+            <button type="button" class="tab-btn active" data-filter="all" role="tab" aria-selected="true">
+              جميع اللقطات
+            </button>
+            <button type="button" class="tab-btn" data-filter="mobile" role="tab" aria-selected="false">
+              تطبيق الأندرويد
+            </button>
+            <button type="button" class="tab-btn" data-filter="web" role="tab" aria-selected="false">
+              تطبيق الويب
+            </button>
+          </div>
+
+          <div class="gallery-grid" id="gallery-grid">
+            <figure class="shot-card shot-mobile" data-platform="mobile">
+              <button
+                type="button"
+                class="shot-trigger"
+                data-src="./assets/screenshots/mobile/playground.webp"
+                data-title="شاشة التسميع على الأندرويد — أقنعة سائلة وتسميع ذكي"
+              >
+                <div class="shot-media shot-media-phone">
+                  <img
+                    src="./assets/screenshots/mobile/playground.webp"
+                    alt="شاشة التسميع التفاعلي على الأندرويد"
+                    loading="lazy"
+                  />
+                </div>
+                <figcaption>
+                  <span class="tag tag-mobile">أندرويد</span>
+                  <h3>شاشة التسميع والأقنعة التفاعلية</h3>
+                  <p>تلاوة تلقائية، وكشف ذكي بالصوت، وإزالة تدرّجية ناعمة للأقنعة.</p>
+                </figcaption>
+              </button>
+            </figure>
+
+            <figure class="shot-card shot-web" data-platform="web">
+              <button
+                type="button"
+                class="shot-trigger"
+                data-src="./assets/screenshots/web/ayah_info_panel.webp"
+                data-title="لوحة الآية والمتشابهات على الويب"
+              >
+                <div class="shot-media shot-media-desktop">
+                  <img
+                    src="./assets/screenshots/web/ayah_info_panel.webp"
+                    alt="لوحة معلومات الآية والمتشابهات على نسخة الويب"
+                    loading="lazy"
+                  />
+                </div>
+                <figcaption>
+                  <span class="tag tag-web">الويب</span>
+                  <h3>كشف المتشابهات والتفسير والتلاوة</h3>
+                  <p>لوحة جانبية تعرض المواضع المتشابهة مع إبراز الكلمات المشتركة.</p>
+                </figcaption>
+              </button>
+            </figure>
+
+            <figure class="shot-card shot-mobile" data-platform="mobile">
+              <button
+                type="button"
+                class="shot-trigger"
+                data-src="./assets/screenshots/mobile/deck_list.webp"
+                data-title="لوحة الأوراد والمراجعة اليومية على الأندرويد"
+              >
+                <div class="shot-media shot-media-phone">
+                  <img
+                    src="./assets/screenshots/mobile/deck_list.webp"
+                    alt="لوحة الأوراد والمراجعة اليومية على تطبيق الجوال"
+                    loading="lazy"
+                  />
+                </div>
+                <figcaption>
+                  <span class="tag tag-mobile">أندرويد</span>
+                  <h3>لوحة الأوراد والمراجعة اليومية</h3>
+                  <p>ملخّص المواظبة، بطاقات اليوم، ومستوى التقدّم مع استيراد/تصدير JSON.</p>
+                </figcaption>
+              </button>
+            </figure>
+
+            <figure class="shot-card shot-mobile" data-platform="mobile">
+              <button
+                type="button"
+                class="shot-trigger"
+                data-src="./assets/screenshots/mobile/mushaf_list.webp"
+                data-title="مكتبة المصاحف المدمجة على الأندرويد"
+              >
+                <div class="shot-media shot-media-phone">
+                  <img
+                    src="./assets/screenshots/mobile/mushaf_list.webp"
+                    alt="قائمة المصاحف الخمسة المدمجة في تطبيق الأندرويد"
+                    loading="lazy"
+                  />
+                </div>
+                <figcaption>
+                  <span class="tag tag-mobile">أندرويد</span>
+                  <h3>المصاحف الخمسة المدمجة</h3>
+                  <p>مصحف الشاذلي وإصدارات مجمع الملك فهد جاهزة للتصفّح أو إنشاء الأوراد.</p>
+                </figcaption>
+              </button>
+            </figure>
+
+            <figure class="shot-card shot-mobile" data-platform="mobile">
+              <button
+                type="button"
+                class="shot-trigger"
+                data-src="./assets/screenshots/mobile/ayah_info_panel.webp"
+                data-title="تفسير وتلاوة الآية على الجوال"
+              >
+                <div class="shot-media shot-media-phone">
+                  <img
+                    src="./assets/screenshots/mobile/ayah_info_panel.webp"
+                    alt="لوحة التفسير والتلاوة على الجوال"
+                    loading="lazy"
+                  />
+                </div>
+                <figcaption>
+                  <span class="tag tag-mobile">أندرويد</span>
+                  <h3>التفسير والتلاوة ونسخ الآية</h3>
+                  <p>تفاسير متعدّدة اللغات، قرّاء مصنّفون حسب الرواية، ونسخ فوري للنص.</p>
+                </figcaption>
+              </button>
+            </figure>
+
+            <figure class="shot-card shot-web" data-platform="web">
+              <button
+                type="button"
+                class="shot-trigger"
+                data-src="./assets/screenshots/web/deck_stats.webp"
+                data-title="الإحصائيات التفصيلية وتوقعات المراجعة على الويب"
+              >
+                <div class="shot-media shot-media-desktop">
+                  <img
+                    src="./assets/screenshots/web/deck_stats.webp"
+                    alt="إحصائيات الورد وتوقعات المراجعة على الويب"
+                    loading="lazy"
+                  />
+                </div>
+                <figcaption>
+                  <span class="tag tag-web">الويب</span>
+                  <h3>إحصائيات الحفظ وتوقّعات المراجعة</h3>
+                  <p>توزيع حالات البطاقات وتوقّعات الأيام المقبلة وسجل النشاط السنوي.</p>
+                </figcaption>
+              </button>
+            </figure>
+
+            <figure class="shot-card shot-mobile" data-platform="mobile">
+              <button
+                type="button"
+                class="shot-trigger"
+                data-src="./assets/screenshots/mobile/deck_stats.webp"
+                data-title="إحصائيات الورد على الأندرويد"
+              >
+                <div class="shot-media shot-media-phone">
+                  <img
+                    src="./assets/screenshots/mobile/deck_stats.webp"
+                    alt="إحصائيات الورد على الأندرويد"
+                    loading="lazy"
+                  />
+                </div>
+                <figcaption>
+                  <span class="tag tag-mobile">أندرويد</span>
+                  <h3>إحصائيات دقيقة في جيبك</h3>
+                  <p>مخطّط التوقعات لمدة ١٤ أو ٣٠ أو ٦٠ يوماً ونسبة إتقان الأثمان.</p>
+                </figcaption>
+              </button>
+            </figure>
+
+            <figure class="shot-card shot-web" data-platform="web">
+              <button
+                type="button"
+                class="shot-trigger"
+                data-src="./assets/screenshots/web/mushaf_preview.webp"
+                data-title="تصفح المصحف الشريف بصفحتين متقابلتين على الويب"
+              >
+                <div class="shot-media shot-media-desktop">
+                  <img
+                    src="./assets/screenshots/web/mushaf_preview.webp"
+                    alt="تصفح المصحف على الويب"
+                    loading="lazy"
+                  />
+                </div>
+                <figcaption>
+                  <span class="tag tag-web">الويب</span>
+                  <h3>تصفّح المصحف بصفحتين متقابلتين</h3>
+                  <p>انتقال سريع بالسورة والأحزاب والعلامات المحفوظة مع محاذاة تامة.</p>
+                </figcaption>
+              </button>
+            </figure>
+          </div>
+        </div>
+      </section>
+
+      <!-- Features & Mushafs Section -->
+      <section id="features" class="section">
+        <div class="container">
+          <div class="section-header">
+            <span class="section-eyebrow">المصاحف والمزايا</span>
+            <h2>مصمّم خصيصاً لطلبة القرآن الكريم</h2>
+            <p>أدوات متكاملة تحترم تعدّد الروايات وأنظمة العدّ القرآنية دون تعقيد.</p>
+          </div>
+
+          <div class="features-grid">
+            <article class="feature-card">
+              <h3>٥ مصاحف مدمجة بأغلفتها</h3>
+              <p>
+                تأتي النسخة مزوّدة ببيانات خمسة مصاحف كاملة جاهزة للاستخدام فور التثبيت مع دعم استيراد
+                أي مصحف إضافي بصيغة ZIP.
+              </p>
+              <ul class="mushaf-list">
+                <li><strong>مصحف الشاذلي</strong> — ورش عن نافع (العدّ الكوفي، ٦٠٦ صفحات)</li>
+                <li><strong>مصحف المدينة</strong> — حفص عن عاصم (٦٠٤ صفحات متجهة SVG)</li>
+                <li><strong>مصحف المدينة</strong> — قالون عن نافع (العدّ المدني الأخير)</li>
+                <li><strong>مصحف المدينة</strong> — شعبة عن عاصم (العدّ الكوفي)</li>
+                <li><strong>مصحف المدينة</strong> — ورش عن نافع (العدّ المدني الأخير)</li>
+              </ul>
+            </article>
+
+            <article class="feature-card">
+              <h3>نظام FSRS v5 ودراسة مخصّصة</h3>
+              <p>
+                جدولة علمية متكيّفة تتعلّم صعوبة كل موضع لديك، وتمنع تسريب الآية التالية عبر إخفاء
+                المقاطع غير المدروسة، مع أوضاع مراجعة مخصّصة:
+              </p>
+              <ul class="feature-bullets">
+                <li>زيادة البطاقات الجديدة ليوم واحد دون تغيير السقف اليومي</li>
+                <li>المراجعة الاستباقية للأيام القادمة قبل السفر أو الانشغال</li>
+                <li>تركيز مراجعة المواضع المتعثّرة أو تسميع نطاق أحزاب محدّد</li>
+                <li>تحويل موثوق بين أنظمة العدّ (الكوفي، المدني، المكي، الشامي، البصري)</li>
+              </ul>
+            </article>
+
+            <article class="feature-card">
+              <h3>خصوصية محلية وأداء سلس</h3>
+              <p>
+                جميع أورادك وسجلات مراجعتك وعلاماتك محفوظة محلياً على جهازك (SQLite على الجوال
+                وSegmon على الويب) دون حاجة إلى تسجيل دخول أو خوادم مركزية.
+              </p>
+              <ul class="feature-bullets">
+                <li>تخزين مؤقت لصفحات المصحف على القرص بحد أقصى (افتراضياً ٢٥٠ MB) للتصفّح بلا إنترنت</li>
+                <li>نموذج تسميع صوتي مكمّم (Whisper-Tajweed INT8) يعمل على الجهاز مباشرة</li>
+                <li>تصدير واستيراد حزم الأوراد بصيغة <code>.json</code> موحّدة بين الجوال والويب</li>
+                <li>تنبيهات فورية بالإصدارات الجديدة مباشرة من GitHub Releases</li>
+              </ul>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Download Center -->
+      <section id="downloads" class="section section-download">
+        <div class="container">
+          <div class="section-header">
+            <span class="section-eyebrow">مركز التحميل المباشر</span>
+            <h2>حمّل الإصدار الأخير من GitHub Releases</h2>
+            <p>
+              تُجلب ملفات التثبيت تلقائياً من صفحة الإصدارات الرسمية مع ملفات التحقق الأمني SHA-256.
+            </p>
+          </div>
+
+          <div class="download-layout">
+            <!-- Mobile Release Box -->
+            <div class="download-panel download-panel-primary">
+              <div class="panel-head">
+                <div class="panel-title-wrap">
+                  <img
+                    src="./assets/brand/app_logo.png"
+                    alt="أيقونة تطبيق الشاطبي"
+                    class="app-icon-thumb"
+                    width="52"
+                    height="52"
+                  />
+                  <div>
+                    <div class="badge-row">
+                      <span class="version-pill" id="mobile-version-pill">mobile-v0.1.1</span>
+                      <span class="release-date" id="mobile-release-date">أحدث إصدار للأندرويد</span>
+                    </div>
+                    <h3>تطبيق الشاطبي للأندرويد (Android APK)</h3>
+                  </div>
+                </div>
+                <a
+                  id="mobile-release-page-link"
+                  href="https://github.com/neon-x-hub/shatibi/releases/tag/mobile-v0.1.1"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="release-ext-link"
+                >
+                  صفحة الإصدار على GitHub ↗
+                </a>
+              </div>
+
+              <div class="apk-list" id="apk-download-list">
+                <a
+                  id="dl-arm64"
+                  href="https://github.com/neon-x-hub/shatibi/releases/download/mobile-v0.1.1/shatibi-mobile-v0.1.1-arm64-v8a.apk"
+                  class="apk-card apk-card-recommended"
+                  download
+                >
+                  <div class="apk-info">
+                    <div class="apk-name-row">
+                      <strong>النسخة الموصى بها (arm64-v8a)</strong>
+                      <span class="rec-badge">معظم الهواتف الحديثة</span>
+                    </div>
+                    <span class="apk-sub" id="dl-arm64-meta">shatibi-mobile-v0.1.1-arm64-v8a.apk • ~50.8 MB</span>
+                  </div>
+                  <span class="apk-action">تحميل ⬇</span>
+                </a>
+
+                <a
+                  id="dl-armeabi"
+                  href="https://github.com/neon-x-hub/shatibi/releases/download/mobile-v0.1.1/shatibi-mobile-v0.1.1-armeabi-v7a.apk"
+                  class="apk-card"
+                  download
+                >
+                  <div class="apk-info">
+                    <div class="apk-name-row">
+                      <strong>نسخة المعالجات الأقدم (armeabi-v7a)</strong>
+                    </div>
+                    <span class="apk-sub" id="dl-armeabi-meta">shatibi-mobile-v0.1.1-armeabi-v7a.apk • ~44.4 MB</span>
+                  </div>
+                  <span class="apk-action">تحميل ⬇</span>
+                </a>
+
+                <a
+                  id="dl-universal"
+                  href="https://github.com/neon-x-hub/shatibi/releases/download/mobile-v0.1.1/shatibi-mobile-v0.1.1-universal.apk"
+                  class="apk-card"
+                  download
+                >
+                  <div class="apk-info">
+                    <div class="apk-name-row">
+                      <strong>الحزمة الشاملة (Universal APK)</strong>
+                    </div>
+                    <span class="apk-sub" id="dl-universal-meta">shatibi-mobile-v0.1.1-universal.apk • ~94.8 MB</span>
+                  </div>
+                  <span class="apk-action">تحميل ⬇</span>
+                </a>
+              </div>
+
+              <div class="panel-footer-tools">
+                <a
+                  id="dl-sha256"
+                  href="https://github.com/neon-x-hub/shatibi/releases/download/mobile-v0.1.1/SHA256SUMS.txt"
+                  class="checksum-link"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  ملف التحقق SHA256SUMS.txt
+                </a>
+                <span class="install-hint">
+                  عند التثبيت على أندرويد لأول مرة، فعّل خيار «السماح بالتثبيت من هذا المصدر».
+                </span>
+              </div>
+            </div>
+
+            <!-- Web & iOS Box -->
+            <div class="download-side-col">
+              <div class="download-panel">
+                <div class="badge-row">
+                  <span class="version-pill version-pill-muted" id="web-version-pill">web-v0.1.1</span>
+                </div>
+                <h3>نسخة الويب وسطح المكتب</h3>
+                <p>
+                  تطبيق Next.js محلي يعمل على Windows وmacOS وLinux بتخزين Segmon على القرص دون الحاجة
+                  إلى إنترنت للبيانات:
+                </p>
+                <pre class="code-box" dir="ltr"><code>git clone https://github.com/neon-x-hub/shatibi.git
+cd shatibi/apps/web
+npm install
+npm run dev</code></pre>
+                <a
+                  id="web-release-page-link"
+                  href="https://github.com/neon-x-hub/shatibi/releases/tag/web-v0.1.1"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="btn btn-secondary btn-block"
+                >
+                  سجلّ إصدار الويب على GitHub ↗
+                </a>
+              </div>
+
+              <div class="download-panel ios-note-panel">
+                <h3>ملاحظة لمستخدمي Apple iOS</h3>
+                <p>
+                  تهيئة مشروع iOS مدمجة داخل المستودع البرمجي، غير أن النشر المباشر لملف
+                  <code>.ipa</code> متوقّف حالياً على التوقيع عبر جهاز Mac وعضوية مطوّري Apple.
+                  يمكن للمطوّرين البناء مباشرة من مجلد <code>apps/mobile</code> باستخدام Xcode.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <div class="footer-brand">
+          <img src="./assets/brand/logo@green.svg" alt="منصة الإمام الشاطبي" height="32" />
+          <p>
+            منصة الإمام الشاطبي — جميع الحقوق محفوظة © 2026 Abderrahmane Memmou. متاحة للاستخدام
+            الشخصي وغير التجاري بموجب
+            <a
+              href="https://github.com/neon-x-hub/shatibi/blob/main/LICENSE"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              رخصة PUNCDL 1.0
+            </a>
+            (يُحظر الاستخدام التجاري أو إعادة النشر في المتاجر دون إذن خطي).
+          </p>
+        </div>
+
+        <div class="footer-links">
+          <a href="https://github.com/neon-x-hub/shatibi" target="_blank" rel="noopener noreferrer">
+            المستودع على GitHub
+          </a>
+          <a href="https://github.com/neon-x-hub/shatibi/releases" target="_blank" rel="noopener noreferrer">
+            الإصدارات والتحميل
+          </a>
+          <a href="https://github.com/neon-x-hub/shatibi/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">
+            ملف الترخيص
+          </a>
+          <a href="https://github.com/neon-x-hub/shatibi/blob/main/CONTRIBUTING.md" target="_blank" rel="noopener noreferrer">
+            دليل المساهمة
+          </a>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Screenshot Lightbox Modal -->
+    <div class="lightbox" id="lightbox" hidden aria-modal="true" role="dialog" aria-labelledby="lightbox-title">
+      <div class="lightbox-backdrop" id="lightbox-backdrop"></div>
+      <div class="lightbox-dialog">
+        <div class="lightbox-bar">
+          <h3 id="lightbox-title">معاينة اللقطة</h3>
+          <button type="button" class="lightbox-close" id="lightbox-close" aria-label="إغلاق">×</button>
+        </div>
+        <div class="lightbox-body">
+          <img id="lightbox-img" src="" alt="" />
+        </div>
+      </div>
+    </div>
+
+    <script src="./app.js"></script>
+  </body>
+</html>
