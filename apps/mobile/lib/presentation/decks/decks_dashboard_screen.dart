@@ -5,9 +5,6 @@ import 'dart:typed_data';
 import 'package:file_picker/file_picker.dart';
 import 'package:flutter/material.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
-import 'package:path/path.dart' as p;
-import 'package:path_provider/path_provider.dart';
-import 'package:share_plus/share_plus.dart';
 import '../../app/di.dart';
 import '../../app/theme.dart';
 import '../../application/deck_export_codec.dart';
@@ -21,6 +18,7 @@ import 'deck_detail_screen.dart';
 import 'deck_stats_screen.dart';
 import 'deck_wizard_screen.dart';
 import 'exam_player_screen.dart';
+import 'widgets/deck_share_helper.dart';
 
 class DecksDashboardScreen extends StatefulWidget {
   final AppContainer container;
@@ -83,7 +81,7 @@ class _DecksDashboardScreenState extends State<DecksDashboardScreen> {
   Future<void> _importShatibiBundle() async {
     final result = await FilePicker.platform.pickFiles(
       type: FileType.custom,
-      allowedExtensions: const ['shatibi', 'json'],
+      allowedExtensions: const ['json', 'shatibi'],
       withData: true,
     );
     if (result == null || result.files.isEmpty) return;
@@ -122,33 +120,13 @@ class _DecksDashboardScreenState extends State<DecksDashboardScreen> {
     }
   }
 
-  Future<void> _exportDeck(Deck deck) async {
-    try {
-      final bundle =
-          await widget.container.deckService.exportDeckBundle(deck.id);
-      final encoded = encodeDeckExportBundle(bundle);
-      final tempDir = await getTemporaryDirectory();
-      final safeName = deck.title
-          .replaceAll(RegExp(r'[^\w\u0600-\u06FF-]+'), '_')
-          .replaceAll(RegExp(r'_+'), '_');
-      final file = File(p.join(
-        tempDir.path,
-        '${safeName.isEmpty ? "shatibi_deck" : safeName}.shatibi',
-      ));
-      await file.writeAsString(jsonEncode(encoded));
-      await Share.shareXFiles(
-        [XFile(file.path)],
-        subject: 'ورد ${deck.title} — منصة الإمام الشاطبي',
-      );
-    } catch (err) {
-      if (!mounted) return;
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(
-          content: Text('تعذّر تصدير الورد: $err'),
-          backgroundColor: ShatibiColors.danger,
-        ),
-      );
-    }
+  Future<void> _exportDeck(Deck deck) {
+    return exportAndShareDeckJson(
+      context: context,
+      container: widget.container,
+      deck: deck,
+      includeBrandSubject: true,
+    );
   }
 
   @override
@@ -619,7 +597,7 @@ class _WebParityDeckCard extends StatelessWidget {
                   IconButton(
                     icon: const Icon(LucideIcons.download,
                         size: 17, color: ShatibiColors.muted),
-                    tooltip: 'تصدير (.shatibi)',
+                    tooltip: 'تصدير (.json)',
                     onPressed: onExport,
                   ),
                 ],
