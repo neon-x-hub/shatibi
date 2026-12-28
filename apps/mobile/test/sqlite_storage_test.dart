@@ -13,6 +13,9 @@ import 'package:shatibi_mobile/infrastructure/storage/sqlite_storage_provider.da
 
 class _NoopPackageStore implements MushafPackageStore {
   @override
+  Future<MushafZipManifest?> getManifest(String slug) async => null;
+
+  @override
   Future<CanonicalMushafPageMask> getMask(String slug, int canonicalPage) =>
       throw UnimplementedError();
 
@@ -35,6 +38,24 @@ class _NoopPackageStore implements MushafPackageStore {
   Future<({String contentType, String filePath})?> resolveLocalPageFile(
           String slug, int canonicalPage) async =>
       null;
+
+  @override
+  Future<List<({int canonicalPage, String filePath, int sizeBytes})>>
+      listLocalPageFiles(String slug) async => const [];
+
+  @override
+  Future<int> deleteLocalPageFiles(String slug) async => 0;
+
+  @override
+  Future<void> deletePackage(String slug) async {}
+
+  @override
+  Future<void> updateManifestAndPointers({
+    required String slug,
+    required MushafZipManifest manifest,
+    Map<String, RemotePagePointer>? remotePointers,
+    Uint8List? coverBytes,
+  }) async {}
 
   @override
   Future<void> writePackage({
