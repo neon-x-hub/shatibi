@@ -180,8 +180,7 @@ Future<int> reconcileBuiltInSeedMetadata({
 
       final localFiles = await packageStore.listLocalPageFiles(seed.slug);
       final localCount = localFiles.length;
-      final localBytes =
-          localFiles.fold<int>(0, (acc, f) => acc + f.sizeBytes);
+      final localBytes = localFiles.fold<int>(0, (acc, f) => acc + f.sizeBytes);
       final nextStatus = localCount >= mushaf.pageCount
           ? 'complete'
           : (mushaf.pagesDelivery == 'local' ? 'complete' : 'none');

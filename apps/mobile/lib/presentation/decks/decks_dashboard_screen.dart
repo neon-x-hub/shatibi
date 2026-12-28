@@ -224,9 +224,7 @@ class _DecksDashboardScreenState extends State<DecksDashboardScreen> {
                           Color(0xFF2B7556),
                         ],
                 ),
-                border: colors.isDark
-                    ? Border.all(color: colors.border)
-                    : null,
+                border: colors.isDark ? Border.all(color: colors.border) : null,
               ),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,

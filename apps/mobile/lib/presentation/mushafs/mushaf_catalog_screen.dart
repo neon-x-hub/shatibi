@@ -210,7 +210,8 @@ class _MushafCatalogScreenState extends State<MushafCatalogScreen> {
                               setDialogState(() => cascadeChecked = v == true),
                           title: Text(
                             'احذف المصحف وجميع الأوراد المرتبطة به أيضاً',
-                            style: TextStyle(fontSize: 12.5, color: colors.text),
+                            style:
+                                TextStyle(fontSize: 12.5, color: colors.text),
                           ),
                         ),
                       ],
@@ -299,8 +300,7 @@ class _MushafCatalogScreenState extends State<MushafCatalogScreen> {
                 final calligrapher = m.attribution?['calligrapher'] as String?;
                 final dl = widget.container.releaseDownloader.getProgress(m.id);
                 final isDownloading = dl != null && dl.isActive;
-                final isDownloadedComplete =
-                    m.pagesDelivery == 'local' ||
+                final isDownloadedComplete = m.pagesDelivery == 'local' ||
                     m.localPagesStatus == 'complete';
                 final canDownloadFull = m.pagesDelivery == 'remote' &&
                     !isDownloadedComplete &&
@@ -377,7 +377,8 @@ class _MushafCatalogScreenState extends State<MushafCatalogScreen> {
                                             _startFullDownload(m);
                                           } else if (action == 'delete_pages') {
                                             _deleteOfflinePages(m);
-                                          } else if (action == 'delete_mushaf') {
+                                          } else if (action ==
+                                              'delete_mushaf') {
                                             _confirmDeleteMushaf(m);
                                           }
                                         },
@@ -389,10 +390,12 @@ class _MushafCatalogScreenState extends State<MushafCatalogScreen> {
                                                 'تحميل كامل (${_formatBytesAr(m.release!.size)})',
                                               ),
                                             ),
-                                          if (canDeleteOffline && !isDownloading)
+                                          if (canDeleteOffline &&
+                                              !isDownloading)
                                             const PopupMenuItem(
                                               value: 'delete_pages',
-                                              child: Text('حذف الصفحات المحمّلة'),
+                                              child:
+                                                  Text('حذف الصفحات المحمّلة'),
                                             ),
                                           PopupMenuItem(
                                             value: 'delete_mushaf',
@@ -472,7 +475,8 @@ class _MushafCatalogScreenState extends State<MushafCatalogScreen> {
                                 decoration: BoxDecoration(
                                   color: colors.bg,
                                   borderRadius: BorderRadius.circular(10),
-                                  border: Border.all(color: colors.borderSubtle),
+                                  border:
+                                      Border.all(color: colors.borderSubtle),
                                 ),
                                 child: Column(
                                   crossAxisAlignment:

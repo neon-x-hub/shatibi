@@ -192,8 +192,7 @@ class MushafReleaseDownloader extends ChangeNotifier {
       final streamed =
           await client.send(req).timeout(const Duration(seconds: 30));
       if (streamed.statusCode < 200 || streamed.statusCode >= 300) {
-        throw Exception(
-            'HTTP ${streamed.statusCode} أثناء تحميل حزمة المصحف');
+        throw Exception('HTTP ${streamed.statusCode} أثناء تحميل حزمة المصحف');
       }
 
       final totalBytes = (streamed.contentLength ?? 0) > 0

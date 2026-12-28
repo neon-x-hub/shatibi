@@ -369,10 +369,26 @@ class _MushafPageCanvasState extends State<MushafPageCanvas>
   }
 
   static const List<double> _darkMushafPageMatrix = <double>[
-    -0.80, 0, 0, 0, 218,
-    0, -0.81, 0, 0, 223,
-    0, 0, -0.82, 0, 221,
-    0, 0, 0, 1, 0,
+    -0.80,
+    0,
+    0,
+    0,
+    218,
+    0,
+    -0.81,
+    0,
+    0,
+    223,
+    0,
+    0,
+    -0.82,
+    0,
+    221,
+    0,
+    0,
+    0,
+    1,
+    0,
   ];
 
   Widget _buildLeafSurface(

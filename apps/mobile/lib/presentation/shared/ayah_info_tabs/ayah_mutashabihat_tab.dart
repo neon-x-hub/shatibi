@@ -238,8 +238,8 @@ class AyahMutashabihatTab extends StatelessWidget {
                                 Navigator.pop(ctx);
                                 onNavigateToPage!(c.canonicalPageInMushaf!);
                               },
-                              icon:
-                                  const Icon(LucideIcons.externalLink, size: 13),
+                              icon: const Icon(LucideIcons.externalLink,
+                                  size: 13),
                               label: Text(
                                 'ص ${c.canonicalPageInMushaf}',
                                 style: const TextStyle(fontSize: 11.5),

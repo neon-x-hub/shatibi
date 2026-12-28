@@ -248,7 +248,8 @@ class MushafRecord {
       localPagesStatus: localPagesStatus ?? this.localPagesStatus,
       localPagesCount: localPagesCount ?? this.localPagesCount,
       localPagesSizeBytes: localPagesSizeBytes ?? this.localPagesSizeBytes,
-      downloadedAt: clearDownloadedAt ? null : (downloadedAt ?? this.downloadedAt),
+      downloadedAt:
+          clearDownloadedAt ? null : (downloadedAt ?? this.downloadedAt),
       spreadParity: spreadParity,
       isPageAyahAligned: isPageAyahAligned,
       hasCoverImage: hasCoverImage ?? this.hasCoverImage,

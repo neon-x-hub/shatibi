@@ -68,7 +68,8 @@ class AyahTilawahTab extends StatelessWidget {
       children: [
         GroupedPickerButton<String>(
           label: 'القارئ (مُرتّب حسب الرواية)',
-          currentText: '${activeReciter.nameAr} • ${activeReciter.riwayah.labelAr}',
+          currentText:
+              '${activeReciter.nameAr} • ${activeReciter.riwayah.labelAr}',
           selectedValue: selectedReciterId,
           groups: buildReciterPickerGroups(reciters),
           onSelected: onSelectReciter,

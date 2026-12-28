@@ -778,8 +778,9 @@ class _SqliteMushafRepository implements MushafRepository {
         'title': updated.title,
         'title_en': updated.titleEn,
         'description': updated.description,
-        'attribution_json':
-            updated.attribution != null ? jsonEncode(updated.attribution) : null,
+        'attribution_json': updated.attribution != null
+            ? jsonEncode(updated.attribution)
+            : null,
         'release_url': updated.release?.url,
         'release_size_bytes': updated.release?.size,
         'local_pages_status': updated.localPagesStatus,
@@ -1021,9 +1022,10 @@ class _SqliteSettingsRepository implements UserSettingsRepository {
       }
     }
     final rawTheme = json['themeMode'] as String?;
-    final themeMode = (rawTheme == 'dark' || rawTheme == 'system' || rawTheme == 'light')
-        ? rawTheme!
-        : 'light';
+    final themeMode =
+        (rawTheme == 'dark' || rawTheme == 'system' || rawTheme == 'light')
+            ? rawTheme!
+            : 'light';
 
     return UserSettings(
       id: id,
