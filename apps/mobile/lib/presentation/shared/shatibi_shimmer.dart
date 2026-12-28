@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 import '../../app/theme.dart';
 
-/// Neutral parchment/stone shimmer skeleton for Mushaf page scans while loading.
+/// Neutral parchment/dark-surface shimmer skeleton for Mushaf page scans while loading.
 class MushafPageShimmer extends StatefulWidget {
   final BorderRadius borderRadius;
 
@@ -30,6 +30,9 @@ class _MushafPageShimmerState extends State<MushafPageShimmer>
 
   @override
   Widget build(BuildContext context) {
+    final colors = context.shatibiColors;
+    final shimmerPeak = Color.lerp(colors.elevated, colors.border, 0.45)!;
+
     return AnimatedBuilder(
       animation: _controller,
       builder: (_, __) {
@@ -42,17 +45,17 @@ class _MushafPageShimmerState extends State<MushafPageShimmer>
               gradient: LinearGradient(
                 begin: Alignment(slide - 0.8, -0.3),
                 end: Alignment(slide + 0.8, 0.3),
-                colors: const [
-                  ShatibiColors.surface,
-                  ShatibiColors.elevated,
-                  Color(0xFFE7DEC9),
-                  ShatibiColors.elevated,
-                  ShatibiColors.surface,
+                colors: [
+                  colors.surface,
+                  colors.elevated,
+                  shimmerPeak,
+                  colors.elevated,
+                  colors.surface,
                 ],
                 stops: const [0.0, 0.35, 0.5, 0.65, 1.0],
               ),
             ),
-            child: const SizedBox.expand(
+            child: SizedBox.expand(
               child: Center(
                 child: Column(
                   mainAxisSize: MainAxisSize.min,
@@ -60,14 +63,14 @@ class _MushafPageShimmerState extends State<MushafPageShimmer>
                     Icon(
                       LucideIcons.bookOpen,
                       size: 32,
-                      color: ShatibiColors.border,
+                      color: colors.border,
                     ),
-                    SizedBox(height: 8),
+                    const SizedBox(height: 8),
                     Text(
                       'جارٍ تهيئة الصفحة...',
                       style: TextStyle(
                         fontSize: 12.5,
-                        color: ShatibiColors.muted,
+                        color: colors.muted,
                         fontWeight: FontWeight.w600,
                       ),
                     ),

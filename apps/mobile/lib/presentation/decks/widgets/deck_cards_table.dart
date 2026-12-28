@@ -30,6 +30,7 @@ String formatCardDueDateAr(CardRecord card, int nowMs) {
 }
 
 ({String label, Color bg, Color fg}) cardSchedulingStyle(
+  ShatibiThemePalette colors,
   CardRecord card,
   int nowMs,
 ) {
@@ -37,44 +38,44 @@ String formatCardDueDateAr(CardRecord card, int nowMs) {
     case 'suspended':
       return (
         label: 'معلّقة',
-        bg: const Color(0x2E8A8175),
-        fg: const Color(0xFF5E574E),
+        bg: colors.stateSuspended.withOpacity(0.18),
+        fg: colors.stateSuspended,
       );
     case 'buried':
       return (
         label: 'مدفونة',
-        bg: const Color(0x33C49A45),
-        fg: const Color(0xFF8A661B),
+        bg: colors.stateBuried.withOpacity(0.20),
+        fg: colors.isDark ? colors.stateBuried : const Color(0xFF8A661B),
       );
     case 'learning':
       return (
         label: 'قيد التعلّم',
-        bg: const Color(0x26C97A2B),
-        fg: const Color(0xFFA35C14),
+        bg: colors.stateLearning.withOpacity(0.18),
+        fg: colors.isDark ? colors.stateLearning : const Color(0xFFA35C14),
       );
     case 'relearning':
       return (
         label: 'إعادة تعلّم',
-        bg: const Color(0x24B03A3A),
-        fg: const Color(0xFF9E2A2B),
+        bg: colors.stateRelearning.withOpacity(0.18),
+        fg: colors.isDark ? colors.stateRelearning : colors.danger,
       );
     case 'young':
       return (
         label: 'حديثة',
-        bg: const Color(0x263B7255),
-        fg: const Color(0xFF2C5E43),
+        bg: colors.stateYoung.withOpacity(0.18),
+        fg: colors.stateYoung,
       );
     case 'mature':
       return (
         label: 'متقنة',
-        bg: const Color(0x29144E35),
-        fg: const Color(0xFF144E35),
+        bg: colors.stateMature.withOpacity(0.18),
+        fg: colors.stateMature,
       );
     default:
       return (
         label: 'جديدة',
-        bg: const Color(0x213B7A9E),
-        fg: const Color(0xFF2B6282),
+        bg: colors.stateNew.withOpacity(0.18),
+        fg: colors.stateNew,
       );
   }
 }
@@ -108,6 +109,7 @@ class DeckCardsTableCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final colors = context.shatibiColors;
     final now = DateTime.now().millisecondsSinceEpoch;
     final totalPages = math.max(1, (filteredCards.length / pageSize).ceil());
     final currentPage = page.clamp(1, totalPages);
@@ -143,11 +145,11 @@ class DeckCardsTableCard extends StatelessWidget {
                                 ?.copyWith(fontWeight: FontWeight.w800),
                           ),
                           const SizedBox(height: 2),
-                          const Text(
+                          Text(
                             'تصفّح المواضع ونطاق آياتها ومواعيد استحقاقها وحالاتها',
                             style: TextStyle(
                               fontSize: 12,
-                              color: ShatibiColors.muted,
+                              color: colors.muted,
                             ),
                           ),
                         ],
@@ -199,14 +201,14 @@ class DeckCardsTableCard extends StatelessWidget {
                           padding: const EdgeInsets.only(left: 6),
                           child: ChoiceChip(
                             showCheckmark: false,
-                            selectedColor: ShatibiColors.primary,
-                            backgroundColor: ShatibiColors.surface,
+                            selectedColor: colors.primary,
+                            backgroundColor: colors.elevated,
                             labelStyle: TextStyle(
                               fontSize: 12,
                               fontWeight: FontWeight.w700,
                               color: bucketFilter == item.$1
-                                  ? Colors.white
-                                  : ShatibiColors.text,
+                                  ? colors.onPrimary
+                                  : colors.text,
                             ),
                             label: Text(item.$2),
                             selected: bucketFilter == item.$1,
@@ -219,14 +221,14 @@ class DeckCardsTableCard extends StatelessWidget {
               ],
             ),
           ),
-          const Divider(height: 1, color: ShatibiColors.borderSubtle),
+          Divider(height: 1, color: colors.borderSubtle),
           if (pagedCards.isEmpty)
-            const Padding(
-              padding: EdgeInsets.all(28),
+            Padding(
+              padding: const EdgeInsets.all(28),
               child: Center(
                 child: Text(
                   'لا توجد بطاقات تطابق معايير البحث أو التصفية المحدّدة.',
-                  style: TextStyle(color: ShatibiColors.muted),
+                  style: TextStyle(color: colors.muted),
                 ),
               ),
             )
@@ -258,10 +260,10 @@ class DeckCardsTableCard extends StatelessWidget {
           if (totalPages > 1)
             Container(
               padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
-              decoration: const BoxDecoration(
-                color: ShatibiColors.bg,
+              decoration: BoxDecoration(
+                color: colors.bg,
                 border: Border(
-                  top: BorderSide(color: ShatibiColors.borderSubtle),
+                  top: BorderSide(color: colors.borderSubtle),
                 ),
               ),
               child: Row(
@@ -280,10 +282,10 @@ class DeckCardsTableCard extends StatelessWidget {
                   ),
                   Text(
                     'صفحة $currentPage من $totalPages',
-                    style: const TextStyle(
+                    style: TextStyle(
                       fontSize: 12.5,
                       fontWeight: FontWeight.w700,
-                      color: ShatibiColors.text,
+                      color: colors.text,
                     ),
                   ),
                   OutlinedButton(
@@ -309,30 +311,31 @@ class DeckCardsTableCard extends StatelessWidget {
 class _TableHeader extends StatelessWidget {
   const _TableHeader();
 
-  static const _style = TextStyle(
-    fontSize: 12,
-    fontWeight: FontWeight.w700,
-    color: ShatibiColors.muted,
-  );
-
   @override
   Widget build(BuildContext context) {
+    final colors = context.shatibiColors;
+    final style = TextStyle(
+      fontSize: 12,
+      fontWeight: FontWeight.w700,
+      color: colors.muted,
+    );
+
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
-      decoration: const BoxDecoration(
-        color: ShatibiColors.bg,
-        border: Border(bottom: BorderSide(color: ShatibiColors.border)),
+      decoration: BoxDecoration(
+        color: colors.bg,
+        border: Border(bottom: BorderSide(color: colors.border)),
       ),
-      child: const Row(
+      child: Row(
         children: [
-          SizedBox(width: 112, child: Text('# / الموضع', style: _style)),
-          SizedBox(width: 168, child: Text('نطاق الآيات', style: _style)),
-          SizedBox(width: 82, child: Text('الحالة', style: _style)),
-          SizedBox(width: 96, child: Text('الاستحقاق', style: _style)),
-          SizedBox(width: 88, child: Text('الفاصل', style: _style)),
+          SizedBox(width: 112, child: Text('# / الموضع', style: style)),
+          SizedBox(width: 168, child: Text('نطاق الآيات', style: style)),
+          SizedBox(width: 82, child: Text('الحالة', style: style)),
+          SizedBox(width: 96, child: Text('الاستحقاق', style: style)),
+          SizedBox(width: 88, child: Text('الفاصل', style: style)),
           SizedBox(
             width: 48,
-            child: Text('إجراء', textAlign: TextAlign.center, style: _style),
+            child: Text('إجراء', textAlign: TextAlign.center, style: style),
           ),
         ],
       ),
@@ -357,7 +360,8 @@ class _CardTableRow extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final st = cardSchedulingStyle(card, nowMs);
+    final colors = context.shatibiColors;
+    final st = cardSchedulingStyle(colors, card, nowMs);
     final dueText = formatCardDueDateAr(card, nowMs);
     final label = card.contentRef.meta?.labelAr ??
         '${card.contentRef.start.surah}:${card.contentRef.start.ayah} – ${card.contentRef.end.surah}:${card.contentRef.end.ayah}';
@@ -370,8 +374,8 @@ class _CardTableRow extends StatelessWidget {
         padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
         decoration: BoxDecoration(
           border: showBottomBorder
-              ? const Border(
-                  bottom: BorderSide(color: ShatibiColors.borderSubtle),
+              ? Border(
+                  bottom: BorderSide(color: colors.borderSubtle),
                 )
               : null,
         ),
@@ -386,17 +390,17 @@ class _CardTableRow extends StatelessWidget {
                     card.ordinalLabel,
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
-                    style: const TextStyle(
+                    style: TextStyle(
                       fontWeight: FontWeight.w700,
                       fontSize: 13,
-                      color: ShatibiColors.primary,
+                      color: colors.primary,
                     ),
                   ),
                   Text(
                     '$unitSingularLabel ${card.partitionIndex + 1}',
-                    style: const TextStyle(
+                    style: TextStyle(
                       fontSize: 11,
-                      color: ShatibiColors.muted,
+                      color: colors.muted,
                     ),
                   ),
                 ],
@@ -423,9 +427,9 @@ class _CardTableRow extends StatelessWidget {
                         '﴿ $opening ... ﴾',
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
-                        style: const TextStyle(
+                        style: TextStyle(
                           fontSize: 11.5,
-                          color: ShatibiColors.muted,
+                          color: colors.muted,
                         ),
                       ),
                   ],
@@ -460,7 +464,7 @@ class _CardTableRow extends StatelessWidget {
                 dueText,
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
-                style: const TextStyle(fontSize: 12, color: ShatibiColors.text),
+                style: TextStyle(fontSize: 12, color: colors.text),
               ),
             ),
             SizedBox(
@@ -470,17 +474,17 @@ class _CardTableRow extends StatelessWidget {
                 children: [
                   Text(
                     '${card.intervalDays > 0 ? "${card.intervalDays} ي" : "—"} • ${card.reviewCount}',
-                    style: const TextStyle(
+                    style: TextStyle(
                       fontSize: 11.5,
-                      color: ShatibiColors.muted,
+                      color: colors.muted,
                     ),
                   ),
                   if (card.lapseCount > 0)
                     Text(
                       '${card.lapseCount} تعثّر',
-                      style: const TextStyle(
+                      style: TextStyle(
                         fontSize: 10.5,
-                        color: ShatibiColors.danger,
+                        color: colors.danger,
                       ),
                     ),
                 ],
@@ -496,8 +500,7 @@ class _CardTableRow extends StatelessWidget {
                       ? LucideIcons.playCircle
                       : LucideIcons.pauseCircle,
                   size: 18,
-                  color:
-                      isSuspended ? ShatibiColors.primary : ShatibiColors.muted,
+                  color: isSuspended ? colors.primary : colors.muted,
                 ),
                 tooltip: isSuspended ? 'إلغاء تعليق البطاقة' : 'تعليق البطاقة',
                 onPressed: () => onToggleSuspend(card, !isSuspended),

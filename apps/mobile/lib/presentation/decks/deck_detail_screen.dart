@@ -104,8 +104,10 @@ class _DeckDetailScreenState extends State<DeckDetailScreen> {
             child: const Text('إلغاء'),
           ),
           FilledButton(
-            style:
-                FilledButton.styleFrom(backgroundColor: ShatibiColors.danger),
+            style: FilledButton.styleFrom(
+              backgroundColor: context.shatibiColors.danger,
+              foregroundColor: context.shatibiColors.onPrimary,
+            ),
             onPressed: () => Navigator.pop(ctx, true),
             child: const Text('حذف'),
           ),
@@ -143,11 +145,12 @@ class _DeckDetailScreenState extends State<DeckDetailScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final colors = context.shatibiColors;
     if (_loading || _deck == null) {
       return Scaffold(
         appBar: AppBar(title: const Text('تفاصيل الورد')),
-        body: const Center(
-          child: CircularProgressIndicator(color: ShatibiColors.primary),
+        body: Center(
+          child: CircularProgressIndicator(color: colors.primary),
         ),
       );
     }
@@ -228,12 +231,12 @@ class _DeckDetailScreenState extends State<DeckDetailScreen> {
                   _HeaderBadgePill(
                     text:
                         '${_mushaf!.title} • ${_mushaf!.riwayah.labelAr.split(' ').first}',
-                    textColor: ShatibiColors.primary,
+                    textColor: colors.primary,
                   ),
                 _HeaderBadgePill(
                   text:
                       'السقف اليومي: ${deck.dailyNewLimit} ${labels.singular}/يوم',
-                  textColor: ShatibiColors.text,
+                  textColor: colors.text,
                 ),
               ],
             ),
@@ -241,8 +244,7 @@ class _DeckDetailScreenState extends State<DeckDetailScreen> {
               const SizedBox(height: 6),
               Text(
                 deck.description!,
-                style:
-                    const TextStyle(fontSize: 13.5, color: ShatibiColors.muted),
+                style: TextStyle(fontSize: 13.5, color: colors.muted),
               ),
             ],
             const SizedBox(height: 12),
@@ -324,12 +326,13 @@ class _HeaderBadgePill extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final colors = context.shatibiColors;
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
       decoration: BoxDecoration(
-        color: ShatibiColors.elevated,
+        color: colors.elevated,
         borderRadius: BorderRadius.circular(20),
-        border: Border.all(color: ShatibiColors.border),
+        border: Border.all(color: colors.border),
       ),
       child: Text(
         text,

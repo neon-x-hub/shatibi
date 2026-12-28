@@ -24,14 +24,14 @@ class DueCountBox extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final colors = context.shatibiColors;
     return Expanded(
       child: Container(
         padding: padding,
         decoration: BoxDecoration(
-          color: ShatibiColors.bg,
+          color: colors.bg,
           borderRadius: BorderRadius.circular(borderRadius),
-          border:
-              bordered ? Border.all(color: ShatibiColors.borderSubtle) : null,
+          border: bordered ? Border.all(color: colors.borderSubtle) : null,
         ),
         child: Column(
           children: [
@@ -39,7 +39,7 @@ class DueCountBox extends StatelessWidget {
               label,
               maxLines: 1,
               overflow: TextOverflow.ellipsis,
-              style: const TextStyle(fontSize: 11, color: ShatibiColors.muted),
+              style: TextStyle(fontSize: 11, color: colors.muted),
             ),
             const SizedBox(height: 2),
             Text(

@@ -15,16 +15,22 @@ import {
 import { BrandLoadingState } from '@/presentation/design-system/LoadingShimmer';
 
 const BUCKET_COLORS: Record<EffectiveCardBucket, string> = {
-  new: '#3B7A9E',
-  learning: '#C97A2B',
-  relearning: '#B03A3A',
-  young: '#3B7255',
-  mature: '#144E35',
-  suspended: '#8A8175',
-  buried: '#C49A45',
+  new: 'var(--state-new)',
+  learning: 'var(--state-learning)',
+  relearning: 'var(--state-relearning)',
+  young: 'var(--state-young)',
+  mature: 'var(--state-mature)',
+  suspended: 'var(--state-suspended)',
+  buried: 'var(--state-buried)',
 };
 
-const HEATMAP_COLORS = ['#EFE7D8', '#C6DEC9', '#7FB08E', '#3B7255', '#144E35'] as const;
+const HEATMAP_COLORS = [
+  'var(--heatmap-0)',
+  'var(--heatmap-1)',
+  'var(--heatmap-2)',
+  'var(--heatmap-3)',
+  'var(--heatmap-4)',
+] as const;
 
 export default function DeckStatisticsPage() {
   const params = useParams<{ id: string }>();
@@ -398,7 +404,7 @@ export default function DeckStatisticsPage() {
                 {ALL_CARD_BUCKETS.map((bucket) => {
                   const row = stats.distribution.buckets[bucket];
                   return (
-                    <tr key={bucket} style={{ borderBottom: '1px solid rgba(214,199,175,0.28)' }}>
+                    <tr key={bucket} style={{ borderBottom: '1px solid var(--border-subtle)' }}>
                       <td style={{ padding: '5px 0', display: 'flex', alignItems: 'center', gap: 8 }}>
                         <span
                           style={{
@@ -482,7 +488,7 @@ export default function DeckStatisticsPage() {
                       height: 13,
                       borderRadius: 3,
                       background: HEATMAP_COLORS[day.intensityLevel],
-                      border: '1px solid rgba(18, 51, 37, 0.06)',
+                      border: '1px solid var(--heatmap-cell-border)',
                       cursor: 'pointer',
                     }}
                   />
@@ -513,7 +519,7 @@ export default function DeckStatisticsPage() {
                 borderRadius: 3,
                 background: col,
                 display: 'inline-block',
-                border: '1px solid rgba(18, 51, 37, 0.08)',
+                border: '1px solid var(--heatmap-cell-border)',
               }}
             />
           ))}

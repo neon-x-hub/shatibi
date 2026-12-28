@@ -25,7 +25,7 @@ class NotificationsBellButton extends StatelessWidget {
               context: context,
               isScrollControlled: true,
               showDragHandle: true,
-              backgroundColor: ShatibiColors.surface,
+              backgroundColor: context.shatibiColors.surface,
               builder: (_) => _NotificationsSheetBody(service: service),
             );
           },
@@ -41,10 +41,12 @@ class NotificationsBellButton extends StatelessWidget {
                     width: 9,
                     height: 9,
                     decoration: BoxDecoration(
-                      color: ShatibiColors.accent,
+                      color: context.shatibiColors.accent,
                       shape: BoxShape.circle,
-                      border:
-                          Border.all(color: ShatibiColors.surface, width: 1.5),
+                      border: Border.all(
+                        color: context.shatibiColors.surface,
+                        width: 1.5,
+                      ),
                     ),
                   ),
                 ),
@@ -62,32 +64,32 @@ class _NotificationsSheetBody extends StatelessWidget {
   const _NotificationsSheetBody({required this.service});
 
   ({String label, Color color, IconData icon}) _badgeForKind(
-      NotificationItem item) {
+    ShatibiThemePalette colors,
+    NotificationItem item,
+  ) {
     switch (item.kind) {
       case 'release':
         return (
           label: item.version != null ? 'إصدار ${item.version}' : 'إصدار جديد',
-          color: ShatibiColors.primary,
+          color: colors.primary,
           icon: LucideIcons.sparkles,
         );
       case 'maintenance':
         return (
           label: 'صيانة',
-          color: ShatibiColors.warning,
+          color: colors.warning,
           icon: LucideIcons.sliders,
         );
       case 'content':
         return (
           label: 'محتوى',
-          color: ShatibiColors.info,
+          color: colors.info,
           icon: LucideIcons.bookOpen,
         );
       default:
         return (
           label: 'إعلان',
-          color: item.severity == 'important'
-              ? ShatibiColors.danger
-              : ShatibiColors.accent,
+          color: item.severity == 'important' ? colors.danger : colors.accent,
           icon: LucideIcons.bellRing,
         );
     }
@@ -110,6 +112,7 @@ class _NotificationsSheetBody extends StatelessWidget {
       minChildSize: 0.4,
       maxChildSize: 0.9,
       builder: (ctx, scrollCtrl) {
+        final colors = ctx.shatibiColors;
         return ListenableBuilder(
           listenable: service,
           builder: (ctx, _) {
@@ -119,8 +122,7 @@ class _NotificationsSheetBody extends StatelessWidget {
                   padding: const EdgeInsets.fromLTRB(18, 2, 18, 10),
                   child: Row(
                     children: [
-                      const Icon(LucideIcons.bellRing,
-                          color: ShatibiColors.primary),
+                      Icon(LucideIcons.bellRing, color: colors.primary),
                       const SizedBox(width: 8),
                       Expanded(
                         child: Text(
@@ -138,13 +140,12 @@ class _NotificationsSheetBody extends StatelessWidget {
                     ],
                   ),
                 ),
-                const Divider(height: 1, color: ShatibiColors.border),
+                Divider(height: 1, color: colors.border),
                 Expanded(
                   child: Builder(builder: (_) {
                     if (service.status == NotificationsFetchStatus.loading) {
-                      return const Center(
-                        child: CircularProgressIndicator(
-                            color: ShatibiColors.primary),
+                      return Center(
+                        child: CircularProgressIndicator(color: colors.primary),
                       );
                     }
                     if (service.status ==
@@ -155,14 +156,14 @@ class _NotificationsSheetBody extends StatelessWidget {
                           child: Column(
                             mainAxisSize: MainAxisSize.min,
                             children: [
-                              const Icon(LucideIcons.cloudOff,
-                                  size: 42, color: ShatibiColors.muted),
+                              Icon(LucideIcons.cloudOff,
+                                  size: 42, color: colors.muted),
                               const SizedBox(height: 10),
-                              const Text(
+                              Text(
                                 'تعذّر الوصول إلى خدمة الإشعارات عن بُعد.\nتحقّق من الاتصال بالإنترنت ثم حاول مجدداً.',
                                 textAlign: TextAlign.center,
-                                style: TextStyle(
-                                    color: ShatibiColors.muted, height: 1.5),
+                                style:
+                                    TextStyle(color: colors.muted, height: 1.5),
                               ),
                               const SizedBox(height: 12),
                               OutlinedButton.icon(
@@ -177,19 +178,19 @@ class _NotificationsSheetBody extends StatelessWidget {
                       );
                     }
                     if (service.items.isEmpty) {
-                      return const Center(
+                      return Center(
                         child: Padding(
-                          padding: EdgeInsets.all(24),
+                          padding: const EdgeInsets.all(24),
                           child: Column(
                             mainAxisSize: MainAxisSize.min,
                             children: [
                               Icon(LucideIcons.bell,
-                                  size: 44, color: ShatibiColors.muted),
-                              SizedBox(height: 10),
+                                  size: 44, color: colors.muted),
+                              const SizedBox(height: 10),
                               Text(
                                 'لا توجد إشعارات أو تحديثات جديدة حالياً.',
                                 textAlign: TextAlign.center,
-                                style: TextStyle(color: ShatibiColors.muted),
+                                style: TextStyle(color: colors.muted),
                               ),
                             ],
                           ),
@@ -204,7 +205,7 @@ class _NotificationsSheetBody extends StatelessWidget {
                       separatorBuilder: (_, __) => const SizedBox(height: 10),
                       itemBuilder: (_, idx) {
                         final item = service.items[idx];
-                        final badge = _badgeForKind(item);
+                        final badge = _badgeForKind(colors, item);
                         return Card(
                           child: Padding(
                             padding: const EdgeInsets.all(14),
@@ -217,7 +218,7 @@ class _NotificationsSheetBody extends StatelessWidget {
                                       padding: const EdgeInsets.symmetric(
                                           horizontal: 8, vertical: 3),
                                       decoration: BoxDecoration(
-                                        color: badge.color.withOpacity(0.12),
+                                        color: badge.color.withOpacity(0.14),
                                         borderRadius: BorderRadius.circular(14),
                                       ),
                                       child: Row(
@@ -255,10 +256,10 @@ class _NotificationsSheetBody extends StatelessWidget {
                                 const SizedBox(height: 4),
                                 Text(
                                   item.resolveBody('ar'),
-                                  style: const TextStyle(
+                                  style: TextStyle(
                                     fontSize: 13.5,
                                     height: 1.6,
-                                    color: ShatibiColors.text,
+                                    color: colors.text,
                                   ),
                                 ),
                                 if (item.action != null) ...[

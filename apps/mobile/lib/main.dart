@@ -19,8 +19,39 @@ Future<void> main() async {
   runApp(const ShatibiApp());
 }
 
-class ShatibiApp extends StatelessWidget {
+class ShatibiApp extends StatefulWidget {
   const ShatibiApp({super.key});
+
+  @override
+  State<ShatibiApp> createState() => _ShatibiAppState();
+}
+
+class _ShatibiAppState extends State<ShatibiApp> {
+  ThemeMode _themeMode = ThemeMode.light;
+  AppContainer? _boundContainer;
+
+  void _bindContainer(AppContainer container) {
+    if (_boundContainer == container) return;
+    _boundContainer?.removeListener(_syncThemeFromContainer);
+    _boundContainer = container;
+    container.addListener(_syncThemeFromContainer);
+    _syncThemeFromContainer();
+  }
+
+  void _syncThemeFromContainer() {
+    final container = _boundContainer;
+    if (container == null || !mounted) return;
+    final nextMode = resolveFlutterThemeMode(container.settings.themeMode);
+    if (nextMode != _themeMode) {
+      setState(() => _themeMode = nextMode);
+    }
+  }
+
+  @override
+  void dispose() {
+    _boundContainer?.removeListener(_syncThemeFromContainer);
+    super.dispose();
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -35,13 +66,17 @@ class ShatibiApp extends StatelessWidget {
         GlobalCupertinoLocalizations.delegate,
       ],
       theme: buildShatibiTheme(),
-      home: const _BootstrapGate(),
+      darkTheme: buildShatibiDarkTheme(),
+      themeMode: _themeMode,
+      home: _BootstrapGate(onContainerReady: _bindContainer),
     );
   }
 }
 
 class _BootstrapGate extends StatefulWidget {
-  const _BootstrapGate();
+  final ValueChanged<AppContainer> onContainerReady;
+
+  const _BootstrapGate({required this.onContainerReady});
 
   @override
   State<_BootstrapGate> createState() => _BootstrapGateState();
@@ -87,6 +122,7 @@ class _BootstrapGateState extends State<_BootstrapGate> {
       notifications.refresh();
 
       if (!mounted) return;
+      widget.onContainerReady(container);
       setState(() {
         _container = container;
         _notifications = notifications;
@@ -99,6 +135,7 @@ class _BootstrapGateState extends State<_BootstrapGate> {
 
   @override
   Widget build(BuildContext context) {
+    final colors = context.shatibiColors;
     if (_container != null && _notifications != null) {
       return _MainShell(
         container: _container!,
@@ -116,13 +153,16 @@ class _BootstrapGateState extends State<_BootstrapGate> {
               SvgPicture.asset(
                 'assets/brand/logo@green.svg',
                 height: 68,
+                colorFilter: colors.isDark
+                    ? ColorFilter.mode(colors.primary, BlendMode.srcIn)
+                    : null,
               ),
               const SizedBox(height: 24),
               if (_error != null) ...[
                 Text(
                   'تعذّر تشغيل التطبيق:\n$_error',
                   textAlign: TextAlign.center,
-                  style: const TextStyle(color: ShatibiColors.danger),
+                  style: TextStyle(color: colors.danger),
                 ),
                 const SizedBox(height: 16),
                 FilledButton(
@@ -134,16 +174,16 @@ class _BootstrapGateState extends State<_BootstrapGate> {
                   width: 220,
                   child: LinearProgressIndicator(
                     value: _progress,
-                    color: ShatibiColors.primary,
-                    backgroundColor: ShatibiColors.borderSubtle,
+                    color: colors.primary,
+                    backgroundColor: colors.borderSubtle,
                   ),
                 ),
                 const SizedBox(height: 14),
                 Text(
                   _statusText,
                   textAlign: TextAlign.center,
-                  style: const TextStyle(
-                    color: ShatibiColors.muted,
+                  style: TextStyle(
+                    color: colors.muted,
                     fontSize: 13.5,
                   ),
                 ),
@@ -175,6 +215,7 @@ class _MainShellState extends State<_MainShell> {
   @override
   Widget build(BuildContext context) {
     const titles = ['الأوراد والمراجعة', 'المصاحف', 'الإعدادات'];
+    final colors = context.shatibiColors;
 
     return Scaffold(
       appBar: AppBar(
@@ -184,6 +225,9 @@ class _MainShellState extends State<_MainShell> {
             SvgPicture.asset(
               'assets/brand/logo_icon@green.svg',
               height: 26,
+              colorFilter: colors.isDark
+                  ? ColorFilter.mode(colors.primary, BlendMode.srcIn)
+                  : null,
             ),
             const SizedBox(width: 10),
             Text(titles[_tabIndex]),
@@ -202,10 +246,10 @@ class _MainShellState extends State<_MainShell> {
         ],
       ),
       bottomNavigationBar: Container(
-        decoration: const BoxDecoration(
-          color: ShatibiColors.surface,
+        decoration: BoxDecoration(
+          color: colors.surface,
           border: Border(
-            top: BorderSide(color: ShatibiColors.borderSubtle),
+            top: BorderSide(color: colors.borderSubtle),
           ),
         ),
         child: SafeArea(
@@ -236,7 +280,7 @@ class _MainShellState extends State<_MainShell> {
                             ),
                             decoration: BoxDecoration(
                               color: _tabIndex == item.$1
-                                  ? ShatibiColors.elevated
+                                  ? colors.elevated
                                   : Colors.transparent,
                               borderRadius: BorderRadius.circular(12),
                             ),
@@ -247,8 +291,8 @@ class _MainShellState extends State<_MainShell> {
                                   item.$2,
                                   size: 21,
                                   color: _tabIndex == item.$1
-                                      ? ShatibiColors.primary
-                                      : ShatibiColors.muted,
+                                      ? colors.primary
+                                      : colors.muted,
                                 ),
                                 const SizedBox(height: 3),
                                 Text(
@@ -261,8 +305,8 @@ class _MainShellState extends State<_MainShell> {
                                         ? FontWeight.w800
                                         : FontWeight.w600,
                                     color: _tabIndex == item.$1
-                                        ? ShatibiColors.primary
-                                        : ShatibiColors.muted,
+                                        ? colors.primary
+                                        : colors.muted,
                                   ),
                                 ),
                               ],

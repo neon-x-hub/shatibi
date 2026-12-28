@@ -56,19 +56,22 @@ class MushafCoverThumb extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final colors = context.shatibiColors;
     final pal = _paletteFor(mushaf.riwayah);
     return Container(
       width: width,
       height: height,
       decoration: BoxDecoration(
-        color: ShatibiColors.elevated,
+        color: colors.elevated,
         borderRadius: BorderRadius.circular(8),
-        border: Border.all(color: ShatibiColors.border),
-        boxShadow: const [
+        border: Border.all(color: colors.border),
+        boxShadow: [
           BoxShadow(
-            color: Color(0x14123325),
+            color: colors.isDark
+                ? const Color(0x40000000)
+                : const Color(0x14123325),
             blurRadius: 8,
-            offset: Offset(0, 3),
+            offset: const Offset(0, 3),
           ),
         ],
       ),

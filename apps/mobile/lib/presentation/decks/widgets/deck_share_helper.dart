@@ -39,7 +39,7 @@ Future<void> exportAndShareDeckJson({
     ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(
         content: Text('تعذّر تصدير الورد: $err'),
-        backgroundColor: ShatibiColors.danger,
+        backgroundColor: context.shatibiColors.danger,
       ),
     );
   }

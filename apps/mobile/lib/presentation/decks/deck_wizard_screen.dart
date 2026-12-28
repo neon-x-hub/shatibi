@@ -219,7 +219,7 @@ class _DeckWizardScreenState extends State<DeckWizardScreen> {
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
           content: Text(err.message),
-          backgroundColor: ShatibiColors.danger,
+          backgroundColor: context.shatibiColors.danger,
         ),
       );
     } catch (err) {
@@ -227,7 +227,7 @@ class _DeckWizardScreenState extends State<DeckWizardScreen> {
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
           content: Text('تعذّر إنشاء الورد: $err'),
-          backgroundColor: ShatibiColors.danger,
+          backgroundColor: context.shatibiColors.danger,
         ),
       );
     } finally {
@@ -252,6 +252,7 @@ class _DeckWizardScreenState extends State<DeckWizardScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final colors = context.shatibiColors;
     final mushaf = _selectedMushaf;
     final surahs = mushaf != null
         ? widget.container.refService.getSurahCatalog(mushaf.numberingScheme)
@@ -260,8 +261,8 @@ class _DeckWizardScreenState extends State<DeckWizardScreen> {
     return Scaffold(
       appBar: AppBar(title: const Text('إنشاء ورد جديد')),
       body: _loadingMushafs
-          ? const Center(
-              child: CircularProgressIndicator(color: ShatibiColors.primary),
+          ? Center(
+              child: CircularProgressIndicator(color: colors.primary),
             )
           : _mushafs.isEmpty
               ? const Center(
@@ -280,7 +281,7 @@ class _DeckWizardScreenState extends State<DeckWizardScreen> {
                                 .titleLarge
                                 ?.copyWith(
                                   fontWeight: FontWeight.w800,
-                                  color: ShatibiColors.primary,
+                                  color: colors.primary,
                                 ),
                           ),
                         ),
@@ -289,10 +290,9 @@ class _DeckWizardScreenState extends State<DeckWizardScreen> {
                       ],
                     ),
                     const SizedBox(height: 4),
-                    const Text(
+                    Text(
                       'اختر المصحف الشريف، طريقة التقسيم، ومعدل الإدخال اليومي.',
-                      style:
-                          TextStyle(fontSize: 13, color: ShatibiColors.muted),
+                      style: TextStyle(fontSize: 13, color: colors.muted),
                     ),
                     const SizedBox(height: 14),
                     TextField(
@@ -655,29 +655,28 @@ class _DeckWizardScreenState extends State<DeckWizardScreen> {
                     ),
                     const SizedBox(height: 14),
                     Card(
-                      color: ShatibiColors.elevated,
+                      color: colors.elevated,
                       child: Padding(
                         padding: const EdgeInsets.all(14),
                         child: _previewing
-                            ? const Row(
+                            ? Row(
                                 children: [
                                   SizedBox(
                                     width: 18,
                                     height: 18,
                                     child: CircularProgressIndicator(
                                       strokeWidth: 2,
-                                      color: ShatibiColors.primary,
+                                      color: colors.primary,
                                     ),
                                   ),
-                                  SizedBox(width: 10),
-                                  Text('جارٍ معاينة تقسيم الورد...'),
+                                  const SizedBox(width: 10),
+                                  const Text('جارٍ معاينة تقسيم الورد...'),
                                 ],
                               )
                             : _previewError != null
                                 ? Text(
                                     _previewError!,
-                                    style: const TextStyle(
-                                        color: ShatibiColors.danger),
+                                    style: TextStyle(color: colors.danger),
                                   )
                                 : Column(
                                     crossAxisAlignment:
@@ -685,9 +684,9 @@ class _DeckWizardScreenState extends State<DeckWizardScreen> {
                                     children: [
                                       Text(
                                         'عدد البطاقات المتولدة: ${_previewCount ?? 0} بطاقة',
-                                        style: const TextStyle(
+                                        style: TextStyle(
                                           fontWeight: FontWeight.w800,
-                                          color: ShatibiColors.primary,
+                                          color: colors.primary,
                                         ),
                                       ),
                                       if (_previewFirst != null) ...[

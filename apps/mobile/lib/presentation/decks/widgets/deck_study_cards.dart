@@ -22,6 +22,7 @@ class PlannedStudyCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final colors = context.shatibiColors;
     final totalPlannedToday =
         counts.learning + counts.review + counts.newAvailable;
 
@@ -30,7 +31,7 @@ class PlannedStudyCard extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          Container(height: 4, color: ShatibiColors.primary),
+          Container(height: 4, color: colors.primary),
           Padding(
             padding: const EdgeInsets.all(16),
             child: Column(
@@ -38,13 +39,13 @@ class PlannedStudyCard extends StatelessWidget {
               children: [
                 Row(
                   children: [
-                    const Expanded(
+                    Expanded(
                       child: Text(
                         'الدراسة المخطّطة لليوم',
                         style: TextStyle(
                           fontSize: 18,
                           fontWeight: FontWeight.w800,
-                          color: ShatibiColors.primary,
+                          color: colors.primary,
                         ),
                       ),
                     ),
@@ -52,16 +53,16 @@ class PlannedStudyCard extends StatelessWidget {
                       padding: const EdgeInsets.symmetric(
                           horizontal: 10, vertical: 3),
                       decoration: BoxDecoration(
-                        color: ShatibiColors.elevated,
+                        color: colors.elevated,
                         borderRadius: BorderRadius.circular(20),
-                        border: Border.all(color: ShatibiColors.border),
+                        border: Border.all(color: colors.border),
                       ),
-                      child: const Text(
+                      child: Text(
                         'الجدول المعتاد',
                         style: TextStyle(
                           fontSize: 11.5,
                           fontWeight: FontWeight.w700,
-                          color: ShatibiColors.primary,
+                          color: colors.primary,
                         ),
                       ),
                     ),
@@ -70,10 +71,10 @@ class PlannedStudyCard extends StatelessWidget {
                 const SizedBox(height: 6),
                 Text(
                   'ادرس حصتك اليومية المجدولة تلقائياً وفق خوارزمية التكرار المتباعد وسقف الحفظ اليومي المحدّد ($dailyNewLimit بطاقات جديدة).',
-                  style: const TextStyle(
+                  style: TextStyle(
                     fontSize: 13,
                     height: 1.55,
-                    color: ShatibiColors.muted,
+                    color: colors.muted,
                   ),
                 ),
                 const SizedBox(height: 14),
@@ -82,7 +83,7 @@ class PlannedStudyCard extends StatelessWidget {
                     DueCountBox(
                       label: 'جديد متاح اليوم',
                       value: counts.newAvailable,
-                      color: ShatibiColors.stateNew,
+                      color: colors.stateNew,
                       bordered: true,
                       valueFontSize: 22,
                       padding: const EdgeInsets.symmetric(
@@ -93,7 +94,7 @@ class PlannedStudyCard extends StatelessWidget {
                     DueCountBox(
                       label: 'قيد التثبيت',
                       value: counts.learning,
-                      color: ShatibiColors.stateLearning,
+                      color: colors.stateLearning,
                       bordered: true,
                       valueFontSize: 22,
                       padding: const EdgeInsets.symmetric(
@@ -104,7 +105,7 @@ class PlannedStudyCard extends StatelessWidget {
                     DueCountBox(
                       label: 'مراجعة مستحقة',
                       value: counts.review,
-                      color: ShatibiColors.primary,
+                      color: colors.primary,
                       bordered: true,
                       valueFontSize: 22,
                       padding: const EdgeInsets.symmetric(
@@ -132,16 +133,16 @@ class PlannedStudyCard extends StatelessWidget {
                     padding: const EdgeInsets.symmetric(
                         horizontal: 14, vertical: 12),
                     decoration: BoxDecoration(
-                      color: ShatibiColors.successSoft,
+                      color: colors.successSoft,
                       borderRadius: BorderRadius.circular(10),
                     ),
-                    child: const Text(
+                    child: Text(
                       'أتممت حصة اليوم المخطّطة بالكامل! يمكنك بدء جلسة دراسة مخصّصة من البطاقة المجاورة في أي وقت.',
                       textAlign: TextAlign.center,
                       style: TextStyle(
                         fontSize: 13,
                         fontWeight: FontWeight.w700,
-                        color: ShatibiColors.success,
+                        color: colors.success,
                         height: 1.45,
                       ),
                     ),
@@ -200,12 +201,15 @@ class CustomStudyCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final colors = context.shatibiColors;
+    final accentFg = colors.isDark ? colors.bg : colors.text;
+
     return Card(
       clipBehavior: Clip.antiAlias,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          Container(height: 4, color: ShatibiColors.accent),
+          Container(height: 4, color: colors.accent),
           Padding(
             padding: const EdgeInsets.all(16),
             child: Column(
@@ -213,13 +217,13 @@ class CustomStudyCard extends StatelessWidget {
               children: [
                 Row(
                   children: [
-                    const Expanded(
+                    Expanded(
                       child: Text(
                         'دراسة مخصّصة لهذا اليوم',
                         style: TextStyle(
                           fontSize: 18,
                           fontWeight: FontWeight.w800,
-                          color: ShatibiColors.text,
+                          color: colors.text,
                         ),
                       ),
                     ),
@@ -227,21 +231,21 @@ class CustomStudyCard extends StatelessWidget {
                       padding: const EdgeInsets.symmetric(
                           horizontal: 10, vertical: 3),
                       decoration: BoxDecoration(
-                        color: ShatibiColors.accentSoft,
+                        color: colors.accentSoft,
                         borderRadius: BorderRadius.circular(20),
                       ),
-                      child: const Row(
+                      child: Row(
                         mainAxisSize: MainAxisSize.min,
                         children: [
                           Icon(LucideIcons.sparkles,
-                              size: 12, color: ShatibiColors.text),
-                          SizedBox(width: 4),
+                              size: 12, color: colors.text),
+                          const SizedBox(width: 4),
                           Text(
                             'متاحة دائماً',
                             style: TextStyle(
                               fontSize: 11.5,
                               fontWeight: FontWeight.w700,
-                              color: ShatibiColors.text,
+                              color: colors.text,
                             ),
                           ),
                         ],
@@ -250,12 +254,12 @@ class CustomStudyCard extends StatelessWidget {
                   ],
                 ),
                 const SizedBox(height: 6),
-                const Text(
+                Text(
                   'خصّص جلسة إضافية لزيادة ورد اليوم، المراجعة الاستباقية لأيام قادمة، أو تثبيت الأحزاب حتى بعد إتمام حصتك اليومية.',
                   style: TextStyle(
                     fontSize: 13,
                     height: 1.55,
-                    color: ShatibiColors.muted,
+                    color: colors.muted,
                   ),
                 ),
                 const SizedBox(height: 12),
@@ -307,11 +311,11 @@ class CustomStudyCard extends StatelessWidget {
                   width: double.infinity,
                   padding: const EdgeInsets.all(12),
                   decoration: BoxDecoration(
-                    color: ShatibiColors.bg,
+                    color: colors.bg,
                     borderRadius: BorderRadius.circular(10),
-                    border: Border.all(color: ShatibiColors.borderSubtle),
+                    border: Border.all(color: colors.borderSubtle),
                   ),
-                  child: _buildModeControls(),
+                  child: _buildModeControls(colors),
                 ),
                 const SizedBox(height: 14),
                 SizedBox(
@@ -319,12 +323,10 @@ class CustomStudyCard extends StatelessWidget {
                   height: 46,
                   child: FilledButton.icon(
                     style: FilledButton.styleFrom(
-                      backgroundColor: ShatibiColors.accent,
-                      foregroundColor: ShatibiColors.text,
-                      disabledBackgroundColor:
-                          ShatibiColors.accent.withOpacity(0.42),
-                      disabledForegroundColor:
-                          ShatibiColors.text.withOpacity(0.55),
+                      backgroundColor: colors.accent,
+                      foregroundColor: accentFg,
+                      disabledBackgroundColor: colors.accent.withOpacity(0.32),
+                      disabledForegroundColor: colors.muted,
                     ),
                     onPressed: _canLaunch ? onStartCustom : null,
                     icon: const Icon(LucideIcons.sparkles, size: 17),
@@ -343,7 +345,7 @@ class CustomStudyCard extends StatelessWidget {
     );
   }
 
-  Widget _buildModeControls() {
+  Widget _buildModeControls(ShatibiThemePalette colors) {
     switch (mode) {
       case CustomStudyMode.extraNew:
         final maxExtra = math.max(1, remainingUnseenNew);
@@ -353,16 +355,20 @@ class CustomStudyCard extends StatelessWidget {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  const Text(
+                  Text(
                     'عدد البطاقات الجديدة الإضافية لهذه الجلسة:',
-                    style: TextStyle(fontWeight: FontWeight.w700, fontSize: 13),
+                    style: TextStyle(
+                      fontWeight: FontWeight.w700,
+                      fontSize: 13,
+                      color: colors.text,
+                    ),
                   ),
                   const SizedBox(height: 2),
                   Text(
                     'المتبقي غير المدروس في الورد: $remainingUnseenNew بطاقة',
-                    style: const TextStyle(
+                    style: TextStyle(
                       fontSize: 11.5,
-                      color: ShatibiColors.muted,
+                      color: colors.muted,
                     ),
                   ),
                 ],
@@ -383,16 +389,20 @@ class CustomStudyCard extends StatelessWidget {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  const Text(
+                  Text(
                     'تقديم مراجعة المستحقة خلال (أيام):',
-                    style: TextStyle(fontWeight: FontWeight.w700, fontSize: 13),
+                    style: TextStyle(
+                      fontWeight: FontWeight.w700,
+                      fontSize: 13,
+                      color: colors.text,
+                    ),
                   ),
                   const SizedBox(height: 2),
                   Text(
                     'البطاقات المجدولة خلال ٣٠ يوماً قادمة: $ahead30dCount بطاقة',
-                    style: const TextStyle(
+                    style: TextStyle(
                       fontSize: 11.5,
-                      color: ShatibiColors.muted,
+                      color: colors.muted,
                     ),
                   ),
                 ],
@@ -410,14 +420,18 @@ class CustomStudyCard extends StatelessWidget {
         return Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            const Text(
+            Text(
               'تركيز على المواضع التي سبق التعثّر فيها',
-              style: TextStyle(fontWeight: FontWeight.w700, fontSize: 13),
+              style: TextStyle(
+                fontWeight: FontWeight.w700,
+                fontSize: 13,
+                color: colors.text,
+              ),
             ),
             const SizedBox(height: 2),
             Text(
               'عدد البطاقات المتعثّرة المتوفرة حالياً: $lapsedCount بطاقة.',
-              style: const TextStyle(fontSize: 12, color: ShatibiColors.muted),
+              style: TextStyle(fontSize: 12, color: colors.muted),
             ),
           ],
         );
@@ -474,16 +488,17 @@ class _CustomModePill extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final colors = context.shatibiColors;
     return InkWell(
       onTap: onTap,
       borderRadius: BorderRadius.circular(8),
       child: Container(
         padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 9),
         decoration: BoxDecoration(
-          color: selected ? ShatibiColors.elevated : ShatibiColors.bg,
+          color: selected ? colors.elevated : colors.bg,
           borderRadius: BorderRadius.circular(8),
           border: Border.all(
-            color: selected ? ShatibiColors.primary : ShatibiColors.border,
+            color: selected ? colors.primary : colors.border,
             width: selected ? 1.5 : 1.0,
           ),
         ),
@@ -492,7 +507,7 @@ class _CustomModePill extends StatelessWidget {
             Icon(
               icon,
               size: 14,
-              color: selected ? ShatibiColors.primary : ShatibiColors.text,
+              color: selected ? colors.primary : colors.text,
             ),
             const SizedBox(width: 6),
             Expanded(
@@ -503,7 +518,7 @@ class _CustomModePill extends StatelessWidget {
                 style: TextStyle(
                   fontSize: 12,
                   fontWeight: selected ? FontWeight.w700 : FontWeight.w500,
-                  color: selected ? ShatibiColors.primary : ShatibiColors.text,
+                  color: selected ? colors.primary : colors.text,
                   height: 1.25,
                 ),
               ),
@@ -530,6 +545,7 @@ class _StepperBadge extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final colors = context.shatibiColors;
     return Row(
       mainAxisSize: MainAxisSize.min,
       children: [
@@ -542,10 +558,10 @@ class _StepperBadge extends StatelessWidget {
           alignment: Alignment.center,
           child: Text(
             '$value',
-            style: const TextStyle(
+            style: TextStyle(
               fontWeight: FontWeight.w800,
               fontSize: 15,
-              color: ShatibiColors.text,
+              color: colors.text,
             ),
           ),
         ),

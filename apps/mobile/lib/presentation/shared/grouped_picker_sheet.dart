@@ -36,7 +36,7 @@ Future<T?> showGroupedPickerSheet<T>({
     context: context,
     isScrollControlled: true,
     showDragHandle: true,
-    backgroundColor: ShatibiColors.surface,
+    backgroundColor: context.shatibiColors.surface,
     builder: (ctx) => _GroupedPickerSheetBody<T>(
       title: title,
       selectedValue: selectedValue,
@@ -73,6 +73,7 @@ class _GroupedPickerSheetBodyState<T>
 
   @override
   Widget build(BuildContext context) {
+    final colors = context.shatibiColors;
     final q = _query.trim().toLowerCase();
     final filteredGroups = <PickerGroup<T>>[];
     for (final g in widget.groups) {
@@ -105,7 +106,7 @@ class _GroupedPickerSheetBodyState<T>
                     widget.title,
                     style: Theme.of(context).textTheme.titleMedium?.copyWith(
                           fontWeight: FontWeight.w800,
-                          color: ShatibiColors.primary,
+                          color: colors.primary,
                         ),
                   ),
                 ),
@@ -124,7 +125,7 @@ class _GroupedPickerSheetBodyState<T>
                 onChanged: (v) => setState(() => _query = v),
               ),
             ),
-          const Divider(height: 1, color: ShatibiColors.border),
+          Divider(height: 1, color: colors.border),
           Flexible(
             child: ListView(
               shrinkWrap: true,
@@ -136,10 +137,10 @@ class _GroupedPickerSheetBodyState<T>
                       padding: const EdgeInsets.fromLTRB(8, 10, 8, 6),
                       child: Text(
                         g.groupTitle!,
-                        style: const TextStyle(
+                        style: TextStyle(
                           fontSize: 12,
                           fontWeight: FontWeight.w800,
-                          color: ShatibiColors.primary,
+                          color: colors.primary,
                         ),
                       ),
                     ),
@@ -150,29 +151,29 @@ class _GroupedPickerSheetBodyState<T>
                         borderRadius: BorderRadius.circular(10),
                       ),
                       selected: opt.value == widget.selectedValue,
-                      selectedTileColor: ShatibiColors.elevated,
+                      selectedTileColor: colors.elevated,
                       title: Text(
                         opt.label,
                         style: TextStyle(
                           fontWeight: opt.value == widget.selectedValue
                               ? FontWeight.w800
                               : FontWeight.w500,
-                          color: ShatibiColors.text,
+                          color: colors.text,
                         ),
                       ),
                       subtitle: opt.subtitle != null
                           ? Text(
                               opt.subtitle!,
-                              style: const TextStyle(
+                              style: TextStyle(
                                 fontSize: 11.5,
-                                color: ShatibiColors.muted,
+                                color: colors.muted,
                               ),
                             )
                           : null,
                       trailing: opt.value == widget.selectedValue
-                          ? const Icon(
+                          ? Icon(
                               LucideIcons.check,
-                              color: ShatibiColors.primary,
+                              color: colors.primary,
                               size: 18,
                             )
                           : null,
@@ -208,31 +209,43 @@ class GroupedPickerButton<T> extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return InkWell(
-      borderRadius: BorderRadius.circular(12),
-      onTap: () async {
-        final chosen = await showGroupedPickerSheet<T>(
-          context: context,
-          title: label,
-          selectedValue: selectedValue,
-          groups: groups,
-          searchable: searchable,
-        );
-        if (chosen != null) onSelected(chosen);
-      },
-      child: InputDecorator(
-        decoration: InputDecoration(
-          labelText: label,
-          isDense: true,
-          suffixIcon: const Icon(LucideIcons.chevronDown, size: 18),
-        ),
-        child: Text(
-          currentText,
-          maxLines: 1,
-          overflow: TextOverflow.ellipsis,
-          style: const TextStyle(
-            fontSize: 14,
-            color: ShatibiColors.text,
+    final colors = context.shatibiColors;
+    return Material(
+      color: colors.elevated,
+      borderRadius: BorderRadius.circular(10),
+      child: InkWell(
+        borderRadius: BorderRadius.circular(10),
+        onTap: () async {
+          final chosen = await showGroupedPickerSheet<T>(
+            context: context,
+            title: label,
+            selectedValue: selectedValue,
+            groups: groups,
+            searchable: searchable,
+          );
+          if (chosen != null) onSelected(chosen);
+        },
+        child: InputDecorator(
+          decoration: InputDecoration(
+            labelText: label,
+            filled: true,
+            fillColor: colors.elevated,
+            isDense: true,
+            suffixIcon: Icon(
+              LucideIcons.chevronDown,
+              size: 18,
+              color: colors.muted,
+            ),
+          ),
+          child: Text(
+            currentText,
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis,
+            style: TextStyle(
+              fontSize: 14,
+              fontWeight: FontWeight.w600,
+              color: colors.text,
+            ),
           ),
         ),
       ),

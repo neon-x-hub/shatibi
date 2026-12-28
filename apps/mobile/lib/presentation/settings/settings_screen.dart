@@ -57,11 +57,17 @@ class _SettingsScreenState extends State<SettingsScreen> {
   Widget build(BuildContext context) {
     final settings = widget.container.settings;
     final reciters = widget.container.recitationProvider.getReciters();
+    final colors = context.shatibiColors;
+    final themeLabel = switch (settings.themeMode) {
+      'dark' => 'الوضع الداكن',
+      'system' => 'تلقائي حسب النظام',
+      _ => 'الوضع الفاتح',
+    };
 
     return ListView(
       padding: const EdgeInsets.fromLTRB(16, 12, 16, 36),
       children: [
-        // 1. Language
+        // 1. Language & Theme
         Card(
           child: Padding(
             padding: const EdgeInsets.all(16),
@@ -76,6 +82,27 @@ class _SettingsScreenState extends State<SettingsScreen> {
                 ),
                 const SizedBox(height: 10),
                 GroupedPickerButton<String>(
+                  label: 'مظهر التطبيق',
+                  currentText: themeLabel,
+                  selectedValue: settings.themeMode,
+                  groups: const [
+                    PickerGroup(
+                      options: [
+                        PickerOption(value: 'light', label: 'الوضع الفاتح'),
+                        PickerOption(value: 'dark', label: 'الوضع الداكن'),
+                        PickerOption(
+                            value: 'system', label: 'تلقائي حسب النظام'),
+                      ],
+                    ),
+                  ],
+                  onSelected: (val) {
+                    widget.container.updateSettings(
+                      settings.copyWith(themeMode: val),
+                    );
+                  },
+                ),
+                const SizedBox(height: 12),
+                GroupedPickerButton<String>(
                   label: 'لغة التطبيق',
                   currentText: 'العربية',
                   selectedValue: settings.language,
@@ -87,9 +114,9 @@ class _SettingsScreenState extends State<SettingsScreen> {
                   onSelected: (_) {},
                 ),
                 const SizedBox(height: 8),
-                const Text(
+                Text(
                   'العربية هي اللغة المتاحة حالياً، وسيتم دعم لغات إضافية لاحقاً عند فصل نصوص الواجهة.',
-                  style: TextStyle(color: ShatibiColors.muted, fontSize: 12.5),
+                  style: TextStyle(color: colors.muted, fontSize: 12.5),
                 ),
               ],
             ),
@@ -111,9 +138,9 @@ class _SettingsScreenState extends State<SettingsScreen> {
                       ),
                 ),
                 const SizedBox(height: 6),
-                const Text(
+                Text(
                   'تُحفظ الصفحة عند طلبها لتصفح أسرع ودون إنترنت، وتُحذف الصفحات الأقدم تلقائياً عند تجاوز السقف المحدّد.',
-                  style: TextStyle(color: ShatibiColors.muted, fontSize: 12.5),
+                  style: TextStyle(color: colors.muted, fontSize: 12.5),
                 ),
                 const SizedBox(height: 12),
                 RadioListTile<String>(
@@ -184,8 +211,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
                         _cacheStats == null
                             ? 'جارٍ الحساب...'
                             : 'المستخدم حالياً: ${_cacheStats!.itemCount} صفحة (${_formatBytes(_cacheStats!.totalSizeBytes)})',
-                        style: const TextStyle(
-                            fontSize: 12.5, color: ShatibiColors.muted),
+                        style: TextStyle(fontSize: 12.5, color: colors.muted),
                       ),
                     ),
                     TextButton.icon(
@@ -324,7 +350,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
 
         // 4. Open source note & GitHub link
         Card(
-          color: ShatibiColors.elevated,
+          color: colors.elevated,
           child: Padding(
             padding: const EdgeInsets.all(16),
             child: Column(
@@ -332,7 +358,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
               children: [
                 Row(
                   children: [
-                    const Icon(LucideIcons.heart, color: ShatibiColors.primary),
+                    Icon(LucideIcons.heart, color: colors.primary),
                     const SizedBox(width: 8),
                     Text(
                       'عن منصة الإمام الشاطبي',
@@ -343,12 +369,12 @@ class _SettingsScreenState extends State<SettingsScreen> {
                   ],
                 ),
                 const SizedBox(height: 8),
-                const Text(
+                Text(
                   'منصة الإمام الشاطبي برمجية مجانية للاستخدام الشخصي وغير التجاري في خدمة كتاب الله الكريم، تُتاح شيفرتها المصدرية للاطلاع والدراسة والتطوير غير التجاري بموجب رخصة الاستخدام الشخصي والتوزيع غير التجاري (PUNCDL 1.0).',
                   style: TextStyle(
                     fontSize: 13.5,
                     height: 1.7,
-                    color: ShatibiColors.text,
+                    color: colors.text,
                   ),
                 ),
                 const SizedBox(height: 10),
@@ -365,10 +391,9 @@ class _SettingsScreenState extends State<SettingsScreen> {
                       label: const Text('الشيفرة المصدرية على GitHub'),
                     ),
                     const Spacer(),
-                    const Text(
+                    Text(
                       'v$mobileAppVersion',
-                      style:
-                          TextStyle(color: ShatibiColors.muted, fontSize: 12),
+                      style: TextStyle(color: colors.muted, fontSize: 12),
                     ),
                   ],
                 ),

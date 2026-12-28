@@ -345,44 +345,58 @@ class _MushafPageCanvasState extends State<MushafPageCanvas>
           }
           return const SizedBox.shrink();
         },
-        errorBuilder: (_, __, ___) => const Center(
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              Icon(LucideIcons.cloudOff, size: 34, color: ShatibiColors.muted),
-              SizedBox(height: 8),
-              Text(
-                'تعذّر تحميل صورة الصفحة.\nتحقّق من الاتصال بالإنترنت.',
-                textAlign: TextAlign.center,
-                style: TextStyle(color: ShatibiColors.muted, fontSize: 13),
-              ),
-            ],
-          ),
-        ),
+        errorBuilder: (ctx, __, ___) {
+          final errColors = ctx.shatibiColors;
+          return Center(
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Icon(LucideIcons.cloudOff, size: 34, color: errColors.muted),
+                const SizedBox(height: 8),
+                Text(
+                  'تعذّر تحميل صورة الصفحة.\nتحقّق من الاتصال بالإنترنت.',
+                  textAlign: TextAlign.center,
+                  style: TextStyle(color: errColors.muted, fontSize: 13),
+                ),
+              ],
+            ),
+          );
+        },
       );
     }
 
     return const SizedBox.shrink();
   }
 
+  static const List<double> _darkMushafPageMatrix = <double>[
+    -0.80, 0, 0, 0, 218,
+    0, -0.81, 0, 0, 223,
+    0, 0, -0.82, 0, 221,
+    0, 0, 0, 1, 0,
+  ];
+
   Widget _buildLeafSurface(
+    ShatibiThemePalette colors,
     PageDimensions dims,
     List<_RenderedAyahShape> shapes,
   ) {
+    final isDark = Theme.of(context).brightness == Brightness.dark;
     final isFillScreen = widget.fitMode == 'fill_screen';
     final core = Container(
       decoration: BoxDecoration(
-        color: ShatibiColors.mushafPaper,
+        color: colors.mushafPaper,
         borderRadius:
             isFillScreen ? BorderRadius.zero : BorderRadius.circular(10),
-        border: isFillScreen ? null : Border.all(color: ShatibiColors.border),
+        border: isFillScreen ? null : Border.all(color: colors.border),
         boxShadow: isFillScreen
             ? null
-            : const [
+            : [
                 BoxShadow(
-                  color: Color(0x16123325),
+                  color: isDark
+                      ? const Color(0x66000000)
+                      : const Color(0x16123325),
                   blurRadius: 16,
-                  offset: Offset(0, 6),
+                  offset: const Offset(0, 6),
                 ),
               ],
       ),
@@ -438,7 +452,14 @@ class _MushafPageCanvasState extends State<MushafPageCanvas>
                       widget.visual.localFilePath == null &&
                       widget.visual.contentType != 'image/svg+xml')
                     const MushafPageShimmer(),
-                  _buildBasePageVisual(),
+                  if (isDark)
+                    ColorFiltered(
+                      colorFilter:
+                          const ColorFilter.matrix(_darkMushafPageMatrix),
+                      child: _buildBasePageVisual(),
+                    )
+                  else
+                    _buildBasePageVisual(),
                   AnimatedBuilder(
                     animation: _revealFadeController,
                     builder: (_, __) {
@@ -449,6 +470,7 @@ class _MushafPageCanvasState extends State<MushafPageCanvas>
                                   .transform(_revealFadeController.value));
                       return CustomPaint(
                         painter: _AyahMaskPainter(
+                          colors: colors,
                           dims: dims,
                           shapes: shapes,
                           isExamination: widget.isExamination,
@@ -467,6 +489,7 @@ class _MushafPageCanvasState extends State<MushafPageCanvas>
                       animation: _holdAnimController,
                       builder: (_, __) => CustomPaint(
                         painter: _HoldRingPainter(
+                          color: colors.primary,
                           center: _holdProgressPos!,
                           progress: _holdAnimController.value,
                         ),
@@ -492,15 +515,16 @@ class _MushafPageCanvasState extends State<MushafPageCanvas>
 
   @override
   Widget build(BuildContext context) {
+    final colors = context.shatibiColors;
     final dims = widget.visual.mask.dimensions;
     final shapes = _buildShapes();
 
     if (widget.fitMode == 'floating') {
       return Center(
-        child: _buildLeafSurface(dims, shapes),
+        child: _buildLeafSurface(colors, dims, shapes),
       );
     }
-    return _buildLeafSurface(dims, shapes);
+    return _buildLeafSurface(colors, dims, shapes);
   }
 }
 
@@ -519,20 +543,25 @@ class _RenderedAyahShape {
 }
 
 class _HoldRingPainter extends CustomPainter {
+  final Color color;
   final Offset center;
   final double progress;
 
-  const _HoldRingPainter({required this.center, required this.progress});
+  const _HoldRingPainter({
+    required this.color,
+    required this.center,
+    required this.progress,
+  });
 
   @override
   void paint(Canvas canvas, Size size) {
     final bgPaint = Paint()
-      ..color = ShatibiColors.primary.withOpacity(0.16)
+      ..color = color.withOpacity(0.16)
       ..style = PaintingStyle.fill;
     canvas.drawCircle(center, 22, bgPaint);
 
     final ringPaint = Paint()
-      ..color = ShatibiColors.primary
+      ..color = color
       ..style = PaintingStyle.stroke
       ..strokeWidth = 3.2
       ..strokeCap = StrokeCap.round;
@@ -547,10 +576,11 @@ class _HoldRingPainter extends CustomPainter {
 
   @override
   bool shouldRepaint(covariant _HoldRingPainter old) =>
-      old.center != center || old.progress != progress;
+      old.color != color || old.center != center || old.progress != progress;
 }
 
 class _AyahMaskPainter extends CustomPainter {
+  final ShatibiThemePalette colors;
   final PageDimensions dims;
   final List<_RenderedAyahShape> shapes;
   final bool isExamination;
@@ -562,6 +592,7 @@ class _AyahMaskPainter extends CustomPainter {
   final double fadingRevealOpacity;
 
   const _AyahMaskPainter({
+    required this.colors,
     required this.dims,
     required this.shapes,
     required this.isExamination,
@@ -596,14 +627,13 @@ class _AyahMaskPainter extends CustomPainter {
     -2400,
   ];
 
-  // Clean green shades without any yellow stroke on the current ayah
-  static const Color _concealedColor = Color(0xFF144E35);
-  static const Color _concealedNextColor = Color(0xFF287353);
-
   @override
   void paint(Canvas canvas, Size size) {
     canvas.save();
     canvas.scale(size.width / dims.width, size.height / dims.height);
+
+    final concealedColor = colors.maskConcealedFill;
+    final concealedNextColor = colors.maskActiveNextFill;
 
     // Layer 1: Revealed / Interactive / Selected / Bookmarked / Reciting highlights
     for (final shape in shapes) {
@@ -626,26 +656,26 @@ class _AyahMaskPainter extends CustomPainter {
       double strokeWidth = 2.0;
 
       if (shape.examStatus == ExamAyahMaskStatus.concealed) {
-        fillColor = _concealedColor;
+        fillColor = concealedColor;
       } else if (shape.examStatus == ExamAyahMaskStatus.concealedNext) {
-        fillColor = _concealedNextColor;
+        fillColor = concealedNextColor;
       } else if (shape.examStatus == ExamAyahMaskStatus.revealed) {
-        fillColor = const Color(0x1E3B7255);
-        strokeColor = const Color(0x8A144E35);
+        fillColor = colors.secondary.withOpacity(0.14);
+        strokeColor = colors.primary.withOpacity(0.55);
         strokeWidth = 1.8;
       }
 
       if (isReciting) {
-        fillColor = const Color(0x3DC49A45);
-        strokeColor = ShatibiColors.accent;
+        fillColor = colors.accent.withOpacity(0.24);
+        strokeColor = colors.accent;
         strokeWidth = 3.2;
       } else if (isSelected) {
-        fillColor = const Color(0x33144E35);
-        strokeColor = ShatibiColors.primary;
+        fillColor = colors.primary.withOpacity(0.20);
+        strokeColor = colors.primary;
         strokeWidth = 3.2;
       } else if (isBookmarked) {
-        fillColor = const Color(0x24C49A45);
-        strokeColor = ShatibiColors.accent;
+        fillColor = colors.accent.withOpacity(0.16);
+        strokeColor = colors.accent;
         strokeWidth = 2.5;
       }
 
@@ -672,7 +702,7 @@ class _AyahMaskPainter extends CustomPainter {
         canvas.drawPath(
           shape.path,
           Paint()
-            ..color = _concealedNextColor.withOpacity(fadingRevealOpacity)
+            ..color = concealedNextColor.withOpacity(fadingRevealOpacity)
             ..style = PaintingStyle.fill,
         );
       }
@@ -707,9 +737,9 @@ class _AyahMaskPainter extends CustomPainter {
           final isNext = shape.examStatus == ExamAyahMaskStatus.concealedNext;
           final isFading = fadingRevealOpacity > 0.01 &&
               fadingRevealKeys.contains(shape.ayah.ayahKey);
-          final baseColor = isNext ? _concealedNextColor : _concealedColor;
+          final baseColor = isNext ? concealedNextColor : concealedColor;
           final blobColor = isFading
-              ? _concealedNextColor.withOpacity(fadingRevealOpacity)
+              ? concealedNextColor.withOpacity(fadingRevealOpacity)
               : baseColor;
           canvas.drawPath(
             shape.path,
@@ -736,7 +766,8 @@ class _AyahMaskPainter extends CustomPainter {
 
   @override
   bool shouldRepaint(covariant _AyahMaskPainter oldDelegate) {
-    return oldDelegate.shapes != shapes ||
+    return oldDelegate.colors != colors ||
+        oldDelegate.shapes != shapes ||
         oldDelegate.selectedAyahKey != selectedAyahKey ||
         oldDelegate.activeRecitingAyahKey != activeRecitingAyahKey ||
         oldDelegate.bookmarkedAyahKeys != bookmarkedAyahKeys ||

@@ -29,6 +29,13 @@ export async function PATCH(req: NextRequest) {
       allowedPatch.language = 'ar';
     }
 
+    if (body.themeMode !== undefined) {
+      if (body.themeMode !== 'light' && body.themeMode !== 'dark' && body.themeMode !== 'system') {
+        throw new ValidationError('INVALID_THEME_MODE', 'وضع المظهر غير صالح.');
+      }
+      allowedPatch.themeMode = body.themeMode;
+    }
+
     if (body.mushafCache !== undefined) {
       if (!body.mushafCache || typeof body.mushafCache !== 'object') {
         throw new ValidationError('INVALID_CACHE_SETTINGS', 'إعدادات التخزين المؤقت غير صالحة.');
@@ -104,7 +111,15 @@ export async function PATCH(req: NextRequest) {
       await mushafDiskCache.enforceLimit(settings.mushafCache.maxSizeMb * 1024 * 1024);
     }
     const cacheStats = await mushafDiskCache.getStats();
-    return NextResponse.json({ settings, cacheStats });
+    const res = NextResponse.json({ settings, cacheStats });
+    if (settings.themeMode) {
+      res.cookies.set('shatibi-theme', settings.themeMode, {
+        path: '/',
+        maxAge: 60 * 60 * 24 * 365,
+        sameSite: 'lax',
+      });
+    }
+    return res;
   } catch (err) {
     return handleApiError(err);
   }

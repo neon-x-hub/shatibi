@@ -106,7 +106,7 @@ class _DecksDashboardScreenState extends State<DecksDashboardScreen> {
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
           content: Text(err.message),
-          backgroundColor: ShatibiColors.danger,
+          backgroundColor: context.shatibiColors.danger,
         ),
       );
     } catch (err) {
@@ -114,7 +114,7 @@ class _DecksDashboardScreenState extends State<DecksDashboardScreen> {
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
           content: Text('تعذّر قراءة ملف الورد: $err'),
-          backgroundColor: ShatibiColors.danger,
+          backgroundColor: context.shatibiColors.danger,
         ),
       );
     }
@@ -131,9 +131,10 @@ class _DecksDashboardScreenState extends State<DecksDashboardScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final colors = context.shatibiColors;
     if (_loading) {
-      return const Center(
-        child: CircularProgressIndicator(color: ShatibiColors.primary),
+      return Center(
+        child: CircularProgressIndicator(color: colors.primary),
       );
     }
 
@@ -170,12 +171,12 @@ class _DecksDashboardScreenState extends State<DecksDashboardScreen> {
         children: [
           FloatingActionButton.extended(
             heroTag: 'import_deck_fab',
-            backgroundColor: ShatibiColors.surface,
-            foregroundColor: ShatibiColors.primary,
+            backgroundColor: colors.elevated,
+            foregroundColor: colors.primary,
             elevation: 2,
             shape: RoundedRectangleBorder(
               borderRadius: BorderRadius.circular(10),
-              side: const BorderSide(color: ShatibiColors.border),
+              side: BorderSide(color: colors.border),
             ),
             onPressed: _importShatibiBundle,
             icon: const Icon(LucideIcons.fileUp, size: 17),
@@ -199,7 +200,7 @@ class _DecksDashboardScreenState extends State<DecksDashboardScreen> {
       ),
       body: RefreshIndicator(
         onRefresh: _load,
-        color: ShatibiColors.primary,
+        color: colors.primary,
         child: ListView(
           padding: const EdgeInsets.fromLTRB(16, 12, 16, 140),
           children: [
@@ -208,15 +209,24 @@ class _DecksDashboardScreenState extends State<DecksDashboardScreen> {
               padding: const EdgeInsets.all(16),
               decoration: BoxDecoration(
                 borderRadius: BorderRadius.circular(16),
-                gradient: const LinearGradient(
+                gradient: LinearGradient(
                   begin: Alignment.topRight,
                   end: Alignment.bottomLeft,
-                  colors: [
-                    Color(0xFF144E35),
-                    Color(0xFF1E6346),
-                    Color(0xFF2B7556),
-                  ],
+                  colors: colors.isDark
+                      ? const [
+                          Color(0xFF123626),
+                          Color(0xFF164732),
+                          Color(0xFF1D583F),
+                        ]
+                      : const [
+                          Color(0xFF144E35),
+                          Color(0xFF1E6346),
+                          Color(0xFF2B7556),
+                        ],
                 ),
+                border: colors.isDark
+                    ? Border.all(color: colors.border)
+                    : null,
               ),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
@@ -228,7 +238,7 @@ class _DecksDashboardScreenState extends State<DecksDashboardScreen> {
                         child: Text(
                           'لوحة الأوراد والمراجعة اليومية',
                           style: TextStyle(
-                            color: ShatibiColors.surface,
+                            color: Color(0xFFFBF9F4),
                             fontSize: 22,
                             fontWeight: FontWeight.w800,
                             height: 1.25,
@@ -289,10 +299,10 @@ class _DecksDashboardScreenState extends State<DecksDashboardScreen> {
                 padding: const EdgeInsets.symmetric(vertical: 48),
                 child: Column(
                   children: [
-                    const Icon(
+                    Icon(
                       LucideIcons.bookOpen,
                       size: 48,
-                      color: ShatibiColors.accent,
+                      color: colors.accent,
                     ),
                     const SizedBox(height: 12),
                     Text(
@@ -300,8 +310,8 @@ class _DecksDashboardScreenState extends State<DecksDashboardScreen> {
                           ? 'لا توجد أوراد حفظ بعد — ابدأ بإنشاء وردك القرآني الأول.'
                           : 'لا توجد أوراد تطابق معايير البحث الحالية.',
                       textAlign: TextAlign.center,
-                      style: const TextStyle(
-                        color: ShatibiColors.muted,
+                      style: TextStyle(
+                        color: colors.muted,
                         height: 1.6,
                       ),
                     ),
@@ -479,6 +489,7 @@ class _WebParityDeckCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final colors = context.shatibiColors;
     final labels = getDeckUnitLabels(item.deck.partitioningConfig);
     final dueTotal = item.dueCounts.learning +
         item.dueCounts.review +
@@ -523,17 +534,16 @@ class _WebParityDeckCard extends StatelessWidget {
                                 padding: const EdgeInsets.symmetric(
                                     horizontal: 8, vertical: 2),
                                 decoration: BoxDecoration(
-                                  color: ShatibiColors.elevated,
+                                  color: colors.elevated,
                                   borderRadius: BorderRadius.circular(14),
-                                  border:
-                                      Border.all(color: ShatibiColors.border),
+                                  border: Border.all(color: colors.border),
                                 ),
                                 child: Text(
                                   item.mushaf!.title,
-                                  style: const TextStyle(
+                                  style: TextStyle(
                                     fontSize: 11,
                                     fontWeight: FontWeight.w600,
-                                    color: ShatibiColors.primary,
+                                    color: colors.primary,
                                   ),
                                 ),
                               ),
@@ -542,8 +552,8 @@ class _WebParityDeckCard extends StatelessWidget {
                                   horizontal: 8, vertical: 2),
                               decoration: BoxDecoration(
                                 color: item.studiedToday
-                                    ? ShatibiColors.successSoft
-                                    : ShatibiColors.bg,
+                                    ? colors.successSoft
+                                    : colors.bg,
                                 borderRadius: BorderRadius.circular(14),
                               ),
                               child: Row(
@@ -553,8 +563,8 @@ class _WebParityDeckCard extends StatelessWidget {
                                     LucideIcons.clock,
                                     size: 11,
                                     color: item.studiedToday
-                                        ? ShatibiColors.success
-                                        : ShatibiColors.muted,
+                                        ? colors.success
+                                        : colors.muted,
                                   ),
                                   const SizedBox(width: 4),
                                   Text(
@@ -562,8 +572,8 @@ class _WebParityDeckCard extends StatelessWidget {
                                     style: TextStyle(
                                       fontSize: 11,
                                       color: item.studiedToday
-                                          ? ShatibiColors.success
-                                          : ShatibiColors.muted,
+                                          ? colors.success
+                                          : colors.muted,
                                     ),
                                   ),
                                 ],
@@ -574,10 +584,10 @@ class _WebParityDeckCard extends StatelessWidget {
                         const SizedBox(height: 6),
                         Text(
                           item.deck.title,
-                          style: const TextStyle(
+                          style: TextStyle(
                             fontSize: 19.5,
                             fontWeight: FontWeight.w800,
-                            color: ShatibiColors.text,
+                            color: colors.text,
                             height: 1.25,
                           ),
                         ),
@@ -595,8 +605,8 @@ class _WebParityDeckCard extends StatelessWidget {
                     ),
                   ),
                   IconButton(
-                    icon: const Icon(LucideIcons.download,
-                        size: 17, color: ShatibiColors.muted),
+                    icon: Icon(LucideIcons.download,
+                        size: 17, color: colors.muted),
                     tooltip: 'تصدير (.json)',
                     onPressed: onExport,
                   ),
@@ -609,28 +619,28 @@ class _WebParityDeckCard extends StatelessWidget {
                 padding:
                     const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
                 decoration: BoxDecoration(
-                  color: ShatibiColors.bg,
+                  color: colors.bg,
                   borderRadius: BorderRadius.circular(10),
-                  border: Border.all(color: ShatibiColors.borderSubtle),
+                  border: Border.all(color: colors.borderSubtle),
                 ),
                 child: Column(
                   children: [
                     Row(
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
-                        const Text(
+                        Text(
                           'تقدّم الحفظ',
                           style: TextStyle(
                             fontSize: 12.5,
-                            color: ShatibiColors.muted,
+                            color: colors.muted,
                           ),
                         ),
                         Text(
                           '$learnedCount / $total ${labels.singular} ($pct%)',
-                          style: const TextStyle(
+                          style: TextStyle(
                             fontSize: 12.5,
                             fontWeight: FontWeight.w700,
-                            color: ShatibiColors.primary,
+                            color: colors.primary,
                           ),
                         ),
                       ],
@@ -641,8 +651,8 @@ class _WebParityDeckCard extends StatelessWidget {
                       child: LinearProgressIndicator(
                         value: (pct / 100.0).clamp(0.0, 1.0),
                         minHeight: 7,
-                        color: ShatibiColors.primary,
-                        backgroundColor: ShatibiColors.elevated,
+                        color: colors.primary,
+                        backgroundColor: colors.elevated,
                       ),
                     ),
                   ],
@@ -656,19 +666,19 @@ class _WebParityDeckCard extends StatelessWidget {
                   DueCountBox(
                     label: 'جديد اليوم',
                     value: item.dueCounts.newAvailable,
-                    color: ShatibiColors.stateNew,
+                    color: colors.stateNew,
                   ),
                   const SizedBox(width: 8),
                   DueCountBox(
                     label: 'قيد التثبيت',
                     value: item.dueCounts.learning,
-                    color: ShatibiColors.stateLearning,
+                    color: colors.stateLearning,
                   ),
                   const SizedBox(width: 8),
                   DueCountBox(
                     label: 'مراجعة مستحقة',
                     value: item.dueCounts.review,
-                    color: ShatibiColors.primary,
+                    color: colors.primary,
                   ),
                 ],
               ),

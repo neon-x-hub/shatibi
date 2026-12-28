@@ -41,22 +41,30 @@ class _DeckStatsScreenState extends State<DeckStatsScreen> {
     'buried': 'مدفونة',
   };
 
-  static const _bucketColors = <String, Color>{
-    'new': ShatibiColors.stateNew,
-    'learning': ShatibiColors.stateLearning,
-    'relearning': ShatibiColors.stateRelearning,
-    'young': ShatibiColors.stateYoung,
-    'mature': ShatibiColors.stateMature,
-    'suspended': ShatibiColors.stateSuspended,
-    'buried': ShatibiColors.stateBuried,
-  };
+  Map<String, Color> _bucketColorsFor(ShatibiThemePalette colors) => {
+        'new': colors.stateNew,
+        'learning': colors.stateLearning,
+        'relearning': colors.stateRelearning,
+        'young': colors.stateYoung,
+        'mature': colors.stateMature,
+        'suspended': colors.stateSuspended,
+        'buried': colors.stateBuried,
+      };
 
-  static const _heatmapColors = <Color>[
+  static const _heatmapColorsLight = <Color>[
     Color(0xFFEFE7D8),
     Color(0xFFC6DEC9),
     Color(0xFF7FB08E),
     Color(0xFF3B7255),
     Color(0xFF144E35),
+  ];
+
+  static const _heatmapColorsDark = <Color>[
+    Color(0xFF1A1C18),
+    Color(0xFF163B2A),
+    Color(0xFF1E5C40),
+    Color(0xFF288D60),
+    Color(0xFF33C888),
   ];
 
   Deck? _deck;
@@ -117,11 +125,16 @@ class _DeckStatsScreenState extends State<DeckStatsScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final colors = context.shatibiColors;
+    final isDark = Theme.of(context).brightness == Brightness.dark;
+    final heatmapColors = isDark ? _heatmapColorsDark : _heatmapColorsLight;
+    final bucketColors = _bucketColorsFor(colors);
+
     if (_loading || _deck == null || _stats == null) {
       return Scaffold(
         appBar: AppBar(title: const Text('إحصائيات الورد')),
-        body: const Center(
-          child: CircularProgressIndicator(color: ShatibiColors.primary),
+        body: Center(
+          child: CircularProgressIndicator(color: colors.primary),
         ),
       );
     }
@@ -166,7 +179,7 @@ class _DeckStatsScreenState extends State<DeckStatsScreen> {
       ),
       body: RefreshIndicator(
         onRefresh: _load,
-        color: ShatibiColors.primary,
+        color: colors.primary,
         child: ListView(
           padding: const EdgeInsets.fromLTRB(16, 12, 16, 36),
           children: [
@@ -187,28 +200,28 @@ class _DeckStatsScreenState extends State<DeckStatsScreen> {
               children: [
                 _KpiCard(
                   icon: LucideIcons.trendingUp,
-                  color: ShatibiColors.stateNew,
+                  color: colors.stateNew,
                   title: '${unit.plural} جديدة اليوم',
                   value: '${stats.todayNewLearnedCount}',
                   subtitle: 'السقف اليومي: ${deck.dailyNewLimit}',
                 ),
                 _KpiCard(
                   icon: LucideIcons.flame,
-                  color: ShatibiColors.primary,
+                  color: colors.primary,
                   title: 'مراجعات اليوم',
                   value: '${stats.todayReviewsCount}',
                   subtitle: 'الإجمالي: ${stats.totalReviews} مراجعة',
                 ),
                 _KpiCard(
                   icon: LucideIcons.clock,
-                  color: ShatibiColors.accent,
+                  color: colors.accent,
                   title: 'زمن التسميع اليوم',
                   value: '$minutesToday د',
                   subtitle: 'نسبة الثبات: ${stats.retentionRatePct.round()}%',
                 ),
                 _KpiCard(
                   icon: LucideIcons.layers,
-                  color: ShatibiColors.secondary,
+                  color: colors.secondary,
                   title: 'إجمالي ${unit.definitePlural}',
                   value: '${stats.totalCards}',
                   subtitle: 'المدروسة: ${stats.reviewedCards}',
@@ -237,9 +250,9 @@ class _DeckStatsScreenState extends State<DeckStatsScreen> {
                         ),
                         Container(
                           decoration: BoxDecoration(
-                            color: ShatibiColors.surface,
+                            color: colors.surface,
                             borderRadius: BorderRadius.circular(10),
-                            border: Border.all(color: ShatibiColors.border),
+                            border: Border.all(color: colors.border),
                           ),
                           clipBehavior: Clip.antiAlias,
                           child: Row(
@@ -263,8 +276,8 @@ class _DeckStatsScreenState extends State<DeckStatsScreen> {
                                     ),
                                     decoration: BoxDecoration(
                                       color: _forecastDays == opt.$1
-                                          ? ShatibiColors.primary
-                                          : ShatibiColors.surface,
+                                          ? colors.primary
+                                          : colors.surface,
                                     ),
                                     child: Text(
                                       opt.$2,
@@ -272,8 +285,8 @@ class _DeckStatsScreenState extends State<DeckStatsScreen> {
                                         fontSize: 12,
                                         fontWeight: FontWeight.w700,
                                         color: _forecastDays == opt.$1
-                                            ? Colors.white
-                                            : ShatibiColors.text,
+                                            ? colors.onPrimary
+                                            : colors.text,
                                       ),
                                     ),
                                   ),
@@ -288,9 +301,9 @@ class _DeckStatsScreenState extends State<DeckStatsScreen> {
                       height: 162,
                       padding: const EdgeInsets.fromLTRB(8, 10, 8, 6),
                       decoration: BoxDecoration(
-                        color: ShatibiColors.bg,
+                        color: colors.bg,
                         borderRadius: BorderRadius.circular(10),
-                        border: Border.all(color: ShatibiColors.borderSubtle),
+                        border: Border.all(color: colors.borderSubtle),
                       ),
                       child: Row(
                         crossAxisAlignment: CrossAxisAlignment.end,
@@ -315,10 +328,10 @@ class _DeckStatsScreenState extends State<DeckStatsScreen> {
                                             fit: BoxFit.scaleDown,
                                             child: Text(
                                               '${stats.futureDue[i].dueCount}',
-                                              style: const TextStyle(
+                                              style: TextStyle(
                                                 fontSize: 9.5,
                                                 fontWeight: FontWeight.w700,
-                                                color: ShatibiColors.muted,
+                                                color: colors.muted,
                                               ),
                                             ),
                                           ),
@@ -340,11 +353,10 @@ class _DeckStatsScreenState extends State<DeckStatsScreen> {
                                                 color: stats.futureDue[i]
                                                             .dueCount ==
                                                         0
-                                                    ? ShatibiColors.elevated
+                                                    ? colors.elevated
                                                     : (i == 0
-                                                        ? ShatibiColors.accent
-                                                        : ShatibiColors
-                                                            .primary),
+                                                        ? colors.accent
+                                                        : colors.primary),
                                                 borderRadius:
                                                     BorderRadius.circular(3),
                                               ),
@@ -407,10 +419,11 @@ class _DeckStatsScreenState extends State<DeckStatsScreen> {
                                   if ((stats.bucketCounts[b] ?? 0) > 0)
                                     (
                                       count: stats.bucketCounts[b]!,
-                                      color: _bucketColors[b]!,
+                                      color: bucketColors[b]!,
                                     ),
                               ],
                               total: stats.totalCards,
+                              trackColor: colors.elevated,
                             ),
                             child: Center(
                               child: Column(
@@ -418,17 +431,17 @@ class _DeckStatsScreenState extends State<DeckStatsScreen> {
                                 children: [
                                   Text(
                                     '${stats.totalCards}',
-                                    style: const TextStyle(
+                                    style: TextStyle(
                                       fontSize: 20,
                                       fontWeight: FontWeight.w800,
-                                      color: ShatibiColors.text,
+                                      color: colors.text,
                                     ),
                                   ),
                                   Text(
                                     unit.singular,
-                                    style: const TextStyle(
+                                    style: TextStyle(
                                       fontSize: 11.5,
-                                      color: ShatibiColors.muted,
+                                      color: colors.muted,
                                     ),
                                   ),
                                 ],
@@ -450,7 +463,7 @@ class _DeckStatsScreenState extends State<DeckStatsScreen> {
                                         width: 10,
                                         height: 10,
                                         decoration: BoxDecoration(
-                                          color: _bucketColors[b],
+                                          color: bucketColors[b],
                                           borderRadius:
                                               BorderRadius.circular(3),
                                         ),
@@ -475,9 +488,9 @@ class _DeckStatsScreenState extends State<DeckStatsScreen> {
                                         child: Text(
                                           '${(stats.bucketPercentages[b] ?? 0).toStringAsFixed(1)}%',
                                           textAlign: TextAlign.end,
-                                          style: const TextStyle(
+                                          style: TextStyle(
                                               fontSize: 11.5,
-                                              color: ShatibiColors.muted),
+                                              color: colors.muted),
                                         ),
                                       ),
                                     ],
@@ -512,9 +525,9 @@ class _DeckStatsScreenState extends State<DeckStatsScreen> {
                     Text(
                       _selectedHeatmapLabel ??
                           'اضغط على أي مربع لعرض تفاصيل اليوم',
-                      style: const TextStyle(
+                      style: TextStyle(
                         fontSize: 12.5,
-                        color: ShatibiColors.primary,
+                        color: colors.primary,
                         fontWeight: FontWeight.w600,
                       ),
                     ),
@@ -527,10 +540,9 @@ class _DeckStatsScreenState extends State<DeckStatsScreen> {
                         child: Container(
                           padding: const EdgeInsets.all(10),
                           decoration: BoxDecoration(
-                            color: ShatibiColors.bg,
+                            color: colors.bg,
                             borderRadius: BorderRadius.circular(10),
-                            border:
-                                Border.all(color: ShatibiColors.borderSubtle),
+                            border: Border.all(color: colors.borderSubtle),
                           ),
                           child: Row(
                             children: [
@@ -553,7 +565,7 @@ class _DeckStatsScreenState extends State<DeckStatsScreen> {
                                             margin: const EdgeInsets.only(
                                                 bottom: 3),
                                             decoration: BoxDecoration(
-                                              color: _heatmapColors[
+                                              color: heatmapColors[
                                                   day.intensityLevel],
                                               borderRadius:
                                                   BorderRadius.circular(3),
@@ -639,6 +651,7 @@ class _KpiCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final colors = context.shatibiColors;
     return Card(
       child: Padding(
         padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 9),
@@ -655,9 +668,9 @@ class _KpiCard extends StatelessWidget {
                     title,
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
-                    style: const TextStyle(
+                    style: TextStyle(
                       fontSize: 11.5,
-                      color: ShatibiColors.muted,
+                      color: colors.muted,
                     ),
                   ),
                 ),
@@ -676,8 +689,7 @@ class _KpiCard extends StatelessWidget {
               subtitle,
               maxLines: 1,
               overflow: TextOverflow.ellipsis,
-              style:
-                  const TextStyle(fontSize: 10.5, color: ShatibiColors.muted),
+              style: TextStyle(fontSize: 10.5, color: colors.muted),
             ),
           ],
         ),
@@ -689,8 +701,13 @@ class _KpiCard extends StatelessWidget {
 class _DonutPainter extends CustomPainter {
   final List<({int count, Color color})> slices;
   final int total;
+  final Color trackColor;
 
-  const _DonutPainter({required this.slices, required this.total});
+  const _DonutPainter({
+    required this.slices,
+    required this.total,
+    required this.trackColor,
+  });
 
   @override
   void paint(Canvas canvas, Size size) {
@@ -702,7 +719,7 @@ class _DonutPainter extends CustomPainter {
       center,
       radius,
       Paint()
-        ..color = ShatibiColors.elevated
+        ..color = trackColor
         ..style = PaintingStyle.stroke
         ..strokeWidth = stroke,
     );
@@ -728,5 +745,5 @@ class _DonutPainter extends CustomPainter {
 
   @override
   bool shouldRepaint(covariant _DonutPainter old) =>
-      old.total != total || old.slices != slices;
+      old.total != total || old.slices != slices || old.trackColor != trackColor;
 }

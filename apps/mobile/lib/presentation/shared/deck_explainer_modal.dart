@@ -102,9 +102,11 @@ class DeckExplainerTriggerButton extends StatelessWidget {
 }
 
 Future<void> showDeckExplainerModal(BuildContext context) {
+  final colors = context.shatibiColors;
   return showDialog<void>(
     context: context,
-    barrierColor: const Color(0x80123325),
+    barrierColor:
+        colors.isDark ? const Color(0x99000000) : const Color(0x80123325),
     builder: (ctx) => const _DeckExplainerDialog(),
   );
 }
@@ -114,14 +116,15 @@ class _DeckExplainerDialog extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final colors = context.shatibiColors;
     final screenH = MediaQuery.of(context).size.height;
 
     return Dialog(
-      backgroundColor: ShatibiColors.surface,
+      backgroundColor: colors.surface,
       insetPadding: const EdgeInsets.symmetric(horizontal: 14, vertical: 24),
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(14),
-        side: const BorderSide(color: ShatibiColors.border),
+        side: BorderSide(color: colors.border),
       ),
       clipBehavior: Clip.antiAlias,
       child: ConstrainedBox(
@@ -136,27 +139,27 @@ class _DeckExplainerDialog extends StatelessWidget {
             // Header
             Container(
               padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
-              decoration: const BoxDecoration(
-                color: ShatibiColors.bg,
+              decoration: BoxDecoration(
+                color: colors.bg,
                 border: Border(
-                  bottom: BorderSide(color: ShatibiColors.border),
+                  bottom: BorderSide(color: colors.border),
                 ),
               ),
               child: Row(
                 children: [
-                  const Icon(
+                  Icon(
                     LucideIcons.sparkles,
                     size: 17,
-                    color: ShatibiColors.accent,
+                    color: colors.accent,
                   ),
                   const SizedBox(width: 8),
-                  const Expanded(
+                  Expanded(
                     child: Text(
                       'كيف يعمل نظام الأوراد والمراجعة؟',
                       style: TextStyle(
                         fontSize: 16.5,
                         fontWeight: FontWeight.w800,
-                        color: ShatibiColors.primary,
+                        color: colors.primary,
                       ),
                     ),
                   ),
@@ -182,9 +185,9 @@ class _DeckExplainerDialog extends StatelessWidget {
                     // Auto-playing, muted, looping, control-free WebM explainer
                     Container(
                       decoration: BoxDecoration(
-                        color: ShatibiColors.bg,
+                        color: colors.bg,
                         borderRadius: BorderRadius.circular(12),
-                        border: Border.all(color: ShatibiColors.border),
+                        border: Border.all(color: colors.border),
                       ),
                       clipBehavior: Clip.antiAlias,
                       child: const AspectRatio(
@@ -194,14 +197,14 @@ class _DeckExplainerDialog extends StatelessWidget {
                     ),
                     const SizedBox(height: 14),
 
-                    const Text.rich(
+                    Text.rich(
                       TextSpan(
                         style: TextStyle(
                           fontSize: 14,
-                          color: ShatibiColors.text,
+                          color: colors.text,
                           height: 1.75,
                         ),
-                        children: [
+                        children: const [
                           TextSpan(text: 'يحوّل '),
                           TextSpan(
                             text: 'الشاطبي',
@@ -247,10 +250,10 @@ class _DeckExplainerDialog extends StatelessWidget {
             // Footer
             Container(
               padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
-              decoration: const BoxDecoration(
-                color: ShatibiColors.surface,
+              decoration: BoxDecoration(
+                color: colors.surface,
                 border: Border(
-                  top: BorderSide(color: ShatibiColors.borderSubtle),
+                  top: BorderSide(color: colors.borderSubtle),
                 ),
               ),
               child: Align(
@@ -321,24 +324,25 @@ class _ExplainerWebmLoopState extends State<_ExplainerWebmLoop> {
 
   @override
   Widget build(BuildContext context) {
+    final colors = context.shatibiColors;
     final ctrl = _controller;
     if (_unavailable) {
-      return const Center(
+      return Center(
         child: Icon(
           LucideIcons.playCircle,
           size: 36,
-          color: ShatibiColors.muted,
+          color: colors.muted,
         ),
       );
     }
     if (!_ready || ctrl == null || !ctrl.value.isInitialized) {
-      return const Center(
+      return Center(
         child: SizedBox(
           width: 24,
           height: 24,
           child: CircularProgressIndicator(
             strokeWidth: 2,
-            color: ShatibiColors.primary,
+            color: colors.primary,
           ),
         ),
       );
@@ -369,31 +373,32 @@ class _ExplainerStepCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final colors = context.shatibiColors;
     return Container(
       width: double.infinity,
       padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 11),
       decoration: BoxDecoration(
-        color: ShatibiColors.bg,
+        color: colors.bg,
         borderRadius: BorderRadius.circular(10),
-        border: Border.all(color: ShatibiColors.borderSubtle),
+        border: Border.all(color: colors.borderSubtle),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text(
             title,
-            style: const TextStyle(
+            style: TextStyle(
               fontWeight: FontWeight.w800,
               fontSize: 13.5,
-              color: ShatibiColors.primary,
+              color: colors.primary,
             ),
           ),
           const SizedBox(height: 3),
           Text(
             body,
-            style: const TextStyle(
+            style: TextStyle(
               fontSize: 13,
-              color: ShatibiColors.muted,
+              color: colors.muted,
               height: 1.6,
             ),
           ),
