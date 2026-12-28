@@ -16,9 +16,9 @@ import '../../domain/scheduling/types.dart';
 import '../../infrastructure/recitation/voice_ayah_controller.dart';
 import '../mushafs/mushaf_page_canvas.dart';
 import '../shared/ayah_info_sheet.dart';
-import '../shared/grouped_picker_sheet.dart';
-import '../shared/mushaf_ui_pickers.dart';
 import '../shared/shatibi_shimmer.dart';
+import 'widgets/exam_player_controls.dart';
+import 'widgets/exam_settings_sheet.dart';
 
 const _uuid = Uuid();
 
@@ -325,7 +325,7 @@ class _ExamPlayerScreenState extends State<ExamPlayerScreen> {
         SnackBar(
           content:
               Text(_voiceController.errorMsg ?? 'تعذّر تفعيل التسميع الذكي'),
-          backgroundColor: ShatibiColors.danger,
+          backgroundColor: context.shatibiColors.danger,
         ),
       );
     }
@@ -495,7 +495,7 @@ class _ExamPlayerScreenState extends State<ExamPlayerScreen> {
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
           content: Text('تعذّر حفظ التقييم: $err'),
-          backgroundColor: ShatibiColors.danger,
+          backgroundColor: context.shatibiColors.danger,
         ),
       );
     } finally {
@@ -543,7 +543,6 @@ class _ExamPlayerScreenState extends State<ExamPlayerScreen> {
   Future<void> _openAyahSheetForStep(CanonicalAyahMask ayah) async {
     if (_mushaf == null) return;
     final concealedKeys = _concealedAyahKeys();
-    // Prevent opening panel on still-concealed card ayah
     if (concealedKeys.contains(ayah.ayahKey)) return;
 
     setState(() => _selectedAyahKey = ayah.ayahKey);
@@ -551,7 +550,7 @@ class _ExamPlayerScreenState extends State<ExamPlayerScreen> {
       context: context,
       isScrollControlled: true,
       showDragHandle: true,
-      backgroundColor: ShatibiColors.surface,
+      backgroundColor: context.shatibiColors.surface,
       builder: (_) => AyahInfoSheet(
         container: widget.container,
         mushaf: _mushaf!,
@@ -612,271 +611,52 @@ class _ExamPlayerScreenState extends State<ExamPlayerScreen> {
     widget.container.updateSettings(next);
   }
 
-  Future<void> _showPlayerSettingsSheet() async {
-    final reciters = widget.container.recitationProvider.getReciters();
-    final reciterGroups = buildReciterPickerGroups(reciters);
-
-    await showModalBottomSheet<void>(
+  void _openSettingsSheet() {
+    showExamPlayerSettingsSheet(
       context: context,
-      isScrollControlled: true,
-      showDragHandle: true,
-      backgroundColor: ShatibiColors.surface,
-      builder: (ctx) {
-        return StatefulBuilder(
-          builder: (ctx, setSheetState) {
-            final activeRec = resolveReciterById(reciters, _reciterId);
-
-            return Padding(
-              padding: const EdgeInsets.fromLTRB(18, 4, 18, 28),
-              child: ListView(
-                shrinkWrap: true,
-                children: [
-                  Text(
-                    'إعدادات جلسة التسميع',
-                    style: Theme.of(ctx).textTheme.titleMedium?.copyWith(
-                          fontWeight: FontWeight.w800,
-                          color: ShatibiColors.primary,
-                        ),
-                  ),
-                  const SizedBox(height: 14),
-
-                  // 1. Per-Mushaf Fit Mode picker
-                  GroupedPickerButton<String>(
-                    label: 'حجم عرض الصفحة (${_mushaf?.title ?? ""})',
-                    currentText: mushafFitModeLabel(_fitMode),
-                    selectedValue:
-                        _fitMode == 'floating' ? 'floating' : 'fill_screen',
-                    groups: buildMushafFitModeGroups(),
-                    onSelected: (v) {
-                      setState(() => _fitMode = v);
-                      setSheetState(() {});
-                      _persistSettingsPatch(fitMode: v);
-                    },
-                  ),
-                  const Divider(height: 24, color: ShatibiColors.border),
-
-                  // 2. Auto-reveal speed
-                  Text(
-                    'سرعة الكشف التلقائي (${_revealSpeed.toStringAsFixed(2)}x)',
-                    style: const TextStyle(fontWeight: FontWeight.w700),
-                  ),
-                  const SizedBox(height: 6),
-                  Wrap(
-                    spacing: 6,
-                    children: [
-                      for (final sp in const [0.5, 0.75, 1.0, 1.25, 1.5, 2.0])
-                        ChoiceChip(
-                          showCheckmark: false,
-                          selectedColor: ShatibiColors.primary,
-                          backgroundColor: ShatibiColors.surface,
-                          labelStyle: TextStyle(
-                            fontSize: 12,
-                            fontWeight: FontWeight.w700,
-                            color: (_revealSpeed - sp).abs() < 0.04
-                                ? Colors.white
-                                : ShatibiColors.text,
-                          ),
-                          label: Text('${sp}x'),
-                          selected: (_revealSpeed - sp).abs() < 0.04,
-                          onSelected: (_) {
-                            setState(() => _revealSpeed = sp);
-                            setSheetState(() {});
-                            _persistSettingsPatch(revealSpeed: sp);
-                          },
-                        ),
-                    ],
-                  ),
-                  const Divider(height: 24, color: ShatibiColors.border),
-
-                  // 3. Auto-recitation settings
-                  SwitchListTile(
-                    contentPadding: EdgeInsets.zero,
-                    title: const Text('تشغيل التلاوة تلقائياً بعد كشف كل آية'),
-                    value: _autoPlayRecitation,
-                    onChanged: (v) {
-                      setState(() => _autoPlayRecitation = v);
-                      setSheetState(() {});
-                      _persistSettingsPatch(autoRecite: v);
-                    },
-                  ),
-                  const SizedBox(height: 8),
-                  GroupedPickerButton<String>(
-                    label: 'قارئ التلاوة التلقائية',
-                    currentText:
-                        '${activeRec.nameAr} • ${activeRec.riwayah.labelAr}',
-                    selectedValue: _reciterId,
-                    groups: reciterGroups,
-                    onSelected: (v) {
-                      setState(() => _reciterId = v);
-                      setSheetState(() {});
-                      _persistSettingsPatch(reciterId: v);
-                    },
-                  ),
-                  const SizedBox(height: 12),
-                  Row(
-                    children: [
-                      Expanded(
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            const Text('سرعة التلاوة',
-                                style: TextStyle(fontSize: 12.5)),
-                            const SizedBox(height: 4),
-                            Wrap(
-                              spacing: 6,
-                              children: [
-                                for (final sp in const [0.75, 1.0, 1.25])
-                                  ChoiceChip(
-                                    showCheckmark: false,
-                                    selectedColor: ShatibiColors.primary,
-                                    backgroundColor: ShatibiColors.surface,
-                                    labelStyle: TextStyle(
-                                      fontSize: 12,
-                                      fontWeight: FontWeight.w700,
-                                      color: (_reciteSpeed - sp).abs() < 0.04
-                                          ? Colors.white
-                                          : ShatibiColors.text,
-                                    ),
-                                    label: Text('${sp}x'),
-                                    selected: (_reciteSpeed - sp).abs() < 0.04,
-                                    onSelected: (_) {
-                                      setState(() => _reciteSpeed = sp);
-                                      setSheetState(() {});
-                                      _persistSettingsPatch(reciteSpeed: sp);
-                                    },
-                                  ),
-                              ],
-                            ),
-                          ],
-                        ),
-                      ),
-                      Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          const Text('التكرار',
-                              style: TextStyle(fontSize: 12.5)),
-                          const SizedBox(height: 4),
-                          Wrap(
-                            spacing: 6,
-                            children: [
-                              for (final rep in const [1, 2, 3])
-                                ChoiceChip(
-                                  showCheckmark: false,
-                                  selectedColor: ShatibiColors.primary,
-                                  backgroundColor: ShatibiColors.surface,
-                                  labelStyle: TextStyle(
-                                    fontSize: 12,
-                                    fontWeight: FontWeight.w700,
-                                    color: _reciteRepeat == rep
-                                        ? Colors.white
-                                        : ShatibiColors.text,
-                                  ),
-                                  label: Text('${rep}x'),
-                                  selected: _reciteRepeat == rep,
-                                  onSelected: (_) {
-                                    setState(() => _reciteRepeat = rep);
-                                    setSheetState(() {});
-                                    _persistSettingsPatch(reciteRepeat: rep);
-                                  },
-                                ),
-                            ],
-                          ),
-                        ],
-                      ),
-                    ],
-                  ),
-                ],
-              ),
-            );
-          },
-        );
+      mushafTitle: _mushaf?.title ?? '',
+      reciters: widget.container.recitationProvider.getReciters(),
+      initialFitMode: _fitMode,
+      initialRevealSpeed: _revealSpeed,
+      initialAutoPlayRecitation: _autoPlayRecitation,
+      initialReciterId: _reciterId,
+      initialReciteSpeed: _reciteSpeed,
+      initialReciteRepeat: _reciteRepeat,
+      onFitModeChanged: (v) {
+        setState(() => _fitMode = v);
+        _persistSettingsPatch(fitMode: v);
       },
-    );
-  }
-
-  Widget _buildVoiceStatusStrip() {
-    final st = _voiceController.modelState;
-    String statusMsg = '';
-    if (st == VoiceModelState.downloading) {
-      statusMsg =
-          'جارٍ تنزيل نموذج التجويد (${_voiceController.downloadPercent}%)...';
-    } else if (st == VoiceModelState.initializing ||
-        st == VoiceModelState.checking) {
-      statusMsg = 'جارٍ تهيئة الذكاء الاصطناعي المحلي...';
-    } else if (_voiceController.listeningState ==
-        VoiceListeningState.pausedSpeaker) {
-      statusMsg = 'مُتوقف مؤقتاً أثناء سماع القارئ...';
-    } else if (_voiceController.listeningState ==
-        VoiceListeningState.analyzing) {
-      statusMsg = 'جارٍ مطابقة التلاوة مع الآية...';
-    } else if (_voiceController.listeningState ==
-        VoiceListeningState.mismatch) {
-      statusMsg = 'أعد تلاوة الآية بوضوح للمطابقة التلقائية';
-    } else {
-      statusMsg = 'اقرأ الآية المظلّلة بصوت واضح...';
-    }
-
-    return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 6),
-      color: ShatibiColors.elevated,
-      child: Row(
-        children: [
-          Icon(
-            LucideIcons.mic,
-            size: 16,
-            color: _voiceController.listeningState == VoiceListeningState.speech
-                ? ShatibiColors.accent
-                : ShatibiColors.primary,
-          ),
-          const SizedBox(width: 8),
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  statusMsg,
-                  style: const TextStyle(
-                    fontSize: 12,
-                    fontWeight: FontWeight.w700,
-                    color: ShatibiColors.text,
-                  ),
-                ),
-                if (st == VoiceModelState.ready)
-                  LinearProgressIndicator(
-                    value: (_voiceController.ayahProgressPct / 100.0)
-                        .clamp(0.0, 1.0),
-                    minHeight: 3,
-                    color: ShatibiColors.primary,
-                    backgroundColor: ShatibiColors.borderSubtle,
-                  ),
-              ],
-            ),
-          ),
-          if (_voiceController.ayahProgressPct > 0 &&
-              st == VoiceModelState.ready)
-            Padding(
-              padding: const EdgeInsets.only(right: 8),
-              child: Text(
-                '${_voiceController.ayahProgressPct}%',
-                style: const TextStyle(
-                  fontSize: 11.5,
-                  fontWeight: FontWeight.w800,
-                  color: ShatibiColors.primary,
-                ),
-              ),
-            ),
-        ],
-      ),
+      onRevealSpeedChanged: (sp) {
+        setState(() => _revealSpeed = sp);
+        _persistSettingsPatch(revealSpeed: sp);
+      },
+      onAutoPlayChanged: (v) {
+        setState(() => _autoPlayRecitation = v);
+        _persistSettingsPatch(autoRecite: v);
+      },
+      onReciterChanged: (v) {
+        setState(() => _reciterId = v);
+        _persistSettingsPatch(reciterId: v);
+      },
+      onReciteSpeedChanged: (sp) {
+        setState(() => _reciteSpeed = sp);
+        _persistSettingsPatch(reciteSpeed: sp);
+      },
+      onReciteRepeatChanged: (rep) {
+        setState(() => _reciteRepeat = rep);
+        _persistSettingsPatch(reciteRepeat: rep);
+      },
     );
   }
 
   @override
   Widget build(BuildContext context) {
+    final colors = context.shatibiColors;
     if (_loading) {
       return Scaffold(
         appBar: AppBar(title: const Text('التسميع')),
-        body: const Center(
-          child: CircularProgressIndicator(color: ShatibiColors.primary),
+        body: Center(
+          child: CircularProgressIndicator(color: colors.primary),
         ),
       );
     }
@@ -912,10 +692,10 @@ class _ExamPlayerScreenState extends State<ExamPlayerScreen> {
             child: Column(
               mainAxisSize: MainAxisSize.min,
               children: [
-                const Icon(
+                Icon(
                   LucideIcons.check,
                   size: 56,
-                  color: ShatibiColors.primary,
+                  color: colors.primary,
                 ),
                 const SizedBox(height: 16),
                 Text(
@@ -926,10 +706,10 @@ class _ExamPlayerScreenState extends State<ExamPlayerScreen> {
                       ),
                 ),
                 const SizedBox(height: 8),
-                const Text(
+                Text(
                   'يمكنك العودة غداً أو بدء دراسة مخصّصة من صفحة تفاصيل الورد.',
                   textAlign: TextAlign.center,
-                  style: TextStyle(color: ShatibiColors.muted),
+                  style: TextStyle(color: colors.muted),
                 ),
                 const SizedBox(height: 20),
                 FilledButton(
@@ -966,7 +746,7 @@ class _ExamPlayerScreenState extends State<ExamPlayerScreen> {
           IconButton(
             icon: const Icon(LucideIcons.sliders, size: 19),
             tooltip: 'إعدادات التسميع والكشف والتلاوة',
-            onPressed: _showPlayerSettingsSheet,
+            onPressed: _openSettingsSheet,
           ),
           if (currentAyah != null)
             IconButton(
@@ -1009,97 +789,25 @@ class _ExamPlayerScreenState extends State<ExamPlayerScreen> {
       ),
       body: Column(
         children: [
-          // Control strip
-          Container(
-            padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
-            decoration: const BoxDecoration(
-              color: ShatibiColors.surface,
-              border: Border(bottom: BorderSide(color: ShatibiColors.border)),
-            ),
-            child: SingleChildScrollView(
-              scrollDirection: Axis.horizontal,
-              child: Row(
-                children: [
-                  Text(
-                    '$_revealedCount / ${_steps.length}',
-                    style: const TextStyle(
-                      fontWeight: FontWeight.w800,
-                      color: ShatibiColors.primary,
-                    ),
-                  ),
-                  const SizedBox(width: 8),
-                  ActionChip(
-                    avatar: Icon(
-                      _autoRunning ? LucideIcons.pause : LucideIcons.play,
-                      size: 15,
-                      color:
-                          _autoRunning ? Colors.white : ShatibiColors.primary,
-                    ),
-                    backgroundColor: _autoRunning
-                        ? ShatibiColors.primary
-                        : ShatibiColors.elevated,
-                    labelStyle: TextStyle(
-                      fontSize: 12,
-                      color: _autoRunning ? Colors.white : ShatibiColors.text,
-                    ),
-                    label: Text(
-                      _autoRunning
-                          ? 'تلقائي (${_revealSpeed}x)'
-                          : 'كشف تلقائي (${_revealSpeed}x)',
-                    ),
-                    onPressed: _toggleAutoReveal,
-                  ),
-                  const SizedBox(width: 6),
-                  ActionChip(
-                    avatar: Icon(
-                      _voiceModeActive ? LucideIcons.mic : LucideIcons.micOff,
-                      size: 15,
-                      color: _voiceModeActive
-                          ? Colors.white
-                          : ShatibiColors.primary,
-                    ),
-                    backgroundColor: _voiceModeActive
-                        ? ShatibiColors.primary
-                        : ShatibiColors.elevated,
-                    labelStyle: TextStyle(
-                      fontSize: 12,
-                      color:
-                          _voiceModeActive ? Colors.white : ShatibiColors.text,
-                    ),
-                    label: const Text('تسميع ذكي (تجريبي)'),
-                    onPressed: _toggleVoiceMode,
-                  ),
-                  const SizedBox(width: 6),
-                  ActionChip(
-                    avatar: Icon(
-                      _autoPlayRecitation
-                          ? LucideIcons.volume2
-                          : LucideIcons.volumeX,
-                      size: 15,
-                    ),
-                    label: const Text('تلاوة تلقائية'),
-                    labelStyle: const TextStyle(fontSize: 12),
-                    onPressed: () {
-                      final next = !_autoPlayRecitation;
-                      setState(() => _autoPlayRecitation = next);
-                      _persistSettingsPatch(autoRecite: next);
-                    },
-                  ),
-                  if (!isAllRevealed) ...[
-                    const SizedBox(width: 4),
-                    TextButton(
-                      onPressed: _revealAll,
-                      child: const Text('كشف الكل'),
-                    ),
-                  ],
-                ],
-              ),
-            ),
+          ExamControlStrip(
+            revealedCount: _revealedCount,
+            totalSteps: _steps.length,
+            autoRunning: _autoRunning,
+            revealSpeed: _revealSpeed,
+            voiceModeActive: _voiceModeActive,
+            autoPlayRecitation: _autoPlayRecitation,
+            isAllRevealed: isAllRevealed,
+            onToggleAutoReveal: _toggleAutoReveal,
+            onToggleVoiceMode: _toggleVoiceMode,
+            onToggleAutoPlayRecitation: () {
+              final next = !_autoPlayRecitation;
+              setState(() => _autoPlayRecitation = next);
+              _persistSettingsPatch(autoRecite: next);
+            },
+            onRevealAll: _revealAll,
           ),
-
-          if (_voiceModeActive) _buildVoiceStatusStrip(),
-
-          // Full Mushaf PageView (allows scrolling outside card scope!)
+          if (_voiceModeActive)
+            ExamVoiceStatusStrip(controller: _voiceController),
           Expanded(
             child: PageView.builder(
               controller: _pageController,
@@ -1138,98 +846,13 @@ class _ExamPlayerScreenState extends State<ExamPlayerScreen> {
               },
             ),
           ),
-
-          SafeArea(
-            top: false,
-            child: Container(
-              width: double.infinity,
-              padding: const EdgeInsets.fromLTRB(12, 10, 12, 12),
-              decoration: const BoxDecoration(
-                color: ShatibiColors.surface,
-                border: Border(top: BorderSide(color: ShatibiColors.border)),
-              ),
-              child: !isAllRevealed
-                  ? SizedBox(
-                      height: 48,
-                      child: FilledButton.icon(
-                        onPressed: () => _revealNext(),
-                        icon: const Icon(LucideIcons.eye, size: 18),
-                        label: const Text('كشف الآية التالية'),
-                      ),
-                    )
-                  : Row(
-                      children: [
-                        for (final r in ReviewRating.values)
-                          Expanded(
-                            child: Padding(
-                              padding:
-                                  const EdgeInsets.symmetric(horizontal: 3),
-                              child: _RatingButton(
-                                rating: r,
-                                intervalLabel:
-                                    _ratingPreviews?[r]?.humanIntervalAr ?? '',
-                                onTap: _submitting ? null : () => _grade(r),
-                              ),
-                            ),
-                          ),
-                      ],
-                    ),
-            ),
+          ExamBottomActionBar(
+            isAllRevealed: isAllRevealed,
+            submitting: _submitting,
+            ratingPreviews: _ratingPreviews,
+            onRevealNext: () => _revealNext(),
+            onGrade: _grade,
           ),
-        ],
-      ),
-    );
-  }
-}
-
-class _RatingButton extends StatelessWidget {
-  final ReviewRating rating;
-  final String intervalLabel;
-  final VoidCallback? onTap;
-
-  const _RatingButton({
-    required this.rating,
-    required this.intervalLabel,
-    required this.onTap,
-  });
-
-  Color get _color {
-    switch (rating) {
-      case ReviewRating.again:
-        return ShatibiColors.danger;
-      case ReviewRating.hard:
-        return ShatibiColors.warning;
-      case ReviewRating.good:
-        return ShatibiColors.primary;
-      case ReviewRating.easy:
-        return ShatibiColors.info;
-    }
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    return OutlinedButton(
-      style: OutlinedButton.styleFrom(
-        foregroundColor: _color,
-        side: BorderSide(color: _color.withOpacity(0.55)),
-        padding: const EdgeInsets.symmetric(vertical: 8, horizontal: 4),
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
-      ),
-      onPressed: onTap,
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          Text(
-            rating.labelAr,
-            style: const TextStyle(fontWeight: FontWeight.w800, fontSize: 13),
-          ),
-          if (intervalLabel.isNotEmpty)
-            Text(
-              intervalLabel,
-              maxLines: 1,
-              overflow: TextOverflow.ellipsis,
-              style: const TextStyle(fontSize: 10.5),
-            ),
         ],
       ),
     );
