@@ -745,5 +745,7 @@ class _DonutPainter extends CustomPainter {
 
   @override
   bool shouldRepaint(covariant _DonutPainter old) =>
-      old.total != total || old.slices != slices || old.trackColor != trackColor;
+      old.total != total ||
+      old.slices != slices ||
+      old.trackColor != trackColor;
 }

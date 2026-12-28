@@ -732,7 +732,8 @@ class _MushafReaderScreenState extends State<MushafReaderScreen> {
                                     12,
                                     12,
                                     12,
-                                    12 + MediaQuery.viewInsetsOf(context).bottom,
+                                    12 +
+                                        MediaQuery.viewInsetsOf(context).bottom,
                                   ),
                                   itemCount: _searchResults.length,
                                   separatorBuilder: (_, __) =>
@@ -793,12 +794,11 @@ class _MushafReaderScreenState extends State<MushafReaderScreen> {
                                           ),
                                         ),
                                         onTap: () {
-                                          final highlight =
-                                              (res.matchType == 'ayah' ||
-                                                      res.matchType ==
-                                                          'reference')
-                                                  ? '${res.surah}:${res.ayah}'
-                                                  : null;
+                                          final highlight = (res.matchType ==
+                                                      'ayah' ||
+                                                  res.matchType == 'reference')
+                                              ? '${res.surah}:${res.ayah}'
+                                              : null;
                                           _closeSearch();
                                           _goToPage(
                                             res.canonicalPage,

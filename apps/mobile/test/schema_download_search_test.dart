@@ -38,7 +38,9 @@ void main() {
       }
     });
 
-    test('schema pipeline migrates legacy releaseZipUrl and guards major version', () {
+    test(
+        'schema pipeline migrates legacy releaseZipUrl and guards major version',
+        () {
       final legacy = migrateMushafManifestMap({
         'schemaVersion': '1.0',
         'slug': 'legacy-mushaf',
@@ -49,7 +51,8 @@ void main() {
         'releaseZipUrl': 'https://example.com/legacy.zip',
         'releaseZipSize': 999,
       });
-      expect((legacy['release'] as Map)['url'], 'https://example.com/legacy.zip');
+      expect(
+          (legacy['release'] as Map)['url'], 'https://example.com/legacy.zip');
       expect((legacy['release'] as Map)['size'], 999);
 
       final minor = migrateMushafManifestMap({
@@ -72,7 +75,8 @@ void main() {
       );
     });
 
-    test('SQLite migrates v1 schema to v2 cleanly and persists themeMode', () async {
+    test('SQLite migrates v1 schema to v2 cleanly and persists themeMode',
+        () async {
       final dbDir = Directory(p.join(tempDir.path, 'db'));
       await dbDir.create(recursive: true);
       final dbPath = p.join(dbDir.path, 'shatibi.sqlite');
@@ -189,7 +193,9 @@ void main() {
       await provider.close();
     });
 
-    test('release downloader extracts pages, enables local-first fetch, and supports deletion', () async {
+    test(
+        'release downloader extracts pages, enables local-first fetch, and supports deletion',
+        () async {
       final storage = SqliteStorageProvider(
         location: tempDir.path,
         databaseFactoryInstance: databaseFactoryFfi,
@@ -319,7 +325,9 @@ void main() {
       await storage.close();
     });
 
-    test('Arabic normalization, searchInMushaf, and dark theme palette work cleanly', () async {
+    test(
+        'Arabic normalization, searchInMushaf, and dark theme palette work cleanly',
+        () async {
       expect(
         normalizeArabicForSearch('بِسۡمِ ٱللَّهِ ٱلرَّحۡمَٰنِ ٱلرَّحِيمِ'),
         'بسم الله الرحمن الرحيم',
@@ -375,7 +383,8 @@ void main() {
         pageSummaries: const [],
       );
 
-      final mushaf = await storage.repositories.mushafs.create(const MushafRecord(
+      final mushaf =
+          await storage.repositories.mushafs.create(const MushafRecord(
         id: 'm-search',
         slug: 'search-mob',
         title: 'مصحف البحث',
@@ -397,7 +406,8 @@ void main() {
         'الله لا اله الا هو الحي القيوم',
       );
       expect(
-        res.results.any((r) => r.surah == 2 && r.ayah == 255 && r.canonicalPage == 42),
+        res.results
+            .any((r) => r.surah == 2 && r.ayah == 255 && r.canonicalPage == 42),
         isTrue,
       );
       await storage.close();

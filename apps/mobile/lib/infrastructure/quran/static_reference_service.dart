@@ -416,8 +416,9 @@ class StaticQuranReferenceService {
         final sNorm = normalizeArabicForSearch(sName);
         if (sNorm.contains(cleanSurahQuery)) {
           final verses = s['verses'] as List;
-          final firstText =
-              verses.isNotEmpty ? (verses.first as Map)['text'] as String? ?? '' : '';
+          final firstText = verses.isNotEmpty
+              ? (verses.first as Map)['text'] as String? ?? ''
+              : '';
           await pushResolved(
             'surah',
             (s['id'] as num).toInt(),
@@ -461,10 +462,16 @@ class StaticQuranReferenceService {
           item.entry.textAr,
         );
       }
-      return (results: results.take(maxResults).toList(), totalMatches: totalMatches);
+      return (
+        results: results.take(maxResults).toList(),
+        totalMatches: totalMatches
+      );
     }
 
-    return (results: results.take(maxResults).toList(), totalMatches: results.length);
+    return (
+      results: results.take(maxResults).toList(),
+      totalMatches: results.length
+    );
   }
 }
 

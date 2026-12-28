@@ -163,8 +163,7 @@ Future<void> showExamPlayerSettingsSheet({
                     Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        const Text('التكرار',
-                            style: TextStyle(fontSize: 12.5)),
+                        const Text('التكرار', style: TextStyle(fontSize: 12.5)),
                         const SizedBox(height: 4),
                         Wrap(
                           spacing: 6,

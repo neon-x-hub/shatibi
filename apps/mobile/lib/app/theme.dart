@@ -268,7 +268,8 @@ class ShatibiThemePalette extends ThemeExtension<ShatibiThemePalette> {
   }
 
   @override
-  ShatibiThemePalette lerp(ThemeExtension<ShatibiThemePalette>? other, double t) {
+  ShatibiThemePalette lerp(
+      ThemeExtension<ShatibiThemePalette>? other, double t) {
     if (other is! ShatibiThemePalette) return this;
     return ShatibiThemePalette(
       bg: Color.lerp(bg, other.bg, t)!,

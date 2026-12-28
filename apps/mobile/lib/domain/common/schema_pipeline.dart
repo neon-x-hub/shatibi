@@ -26,9 +26,9 @@ ParsedSchemaVersion parseSchemaVersion(
       ? raw.trim()
       : (raw is num ? raw.toString() : defaultVersion);
 
-  final match =
-      RegExp(r'^v?(\d+)(?:\.(\d+))?(?:\.\d+)?(?:[-+].*)?$', caseSensitive: false)
-          .firstMatch(str);
+  final match = RegExp(r'^v?(\d+)(?:\.(\d+))?(?:\.\d+)?(?:[-+].*)?$',
+          caseSensitive: false)
+      .firstMatch(str);
   if (match == null) {
     throw ValidationError(
       'INVALID_SCHEMA_VERSION',
@@ -76,10 +76,9 @@ Map<String, dynamic> migrateMushafManifestMap(Map<String, dynamic> raw) {
     final legacyUrl = (out['releaseZipUrl'] as String?)?.trim() ?? '';
     if (legacyUrl.isNotEmpty &&
         RegExp(r'^https?://', caseSensitive: false).hasMatch(legacyUrl)) {
-      final legacySize =
-          (out['releaseZipSize'] as num?)?.toInt() ??
-              (out['releaseSize'] as num?)?.toInt() ??
-              0;
+      final legacySize = (out['releaseZipSize'] as num?)?.toInt() ??
+          (out['releaseSize'] as num?)?.toInt() ??
+          0;
       out['release'] = <String, dynamic>{
         'url': legacyUrl,
         'size': legacySize < 0 ? 0 : legacySize,
@@ -91,13 +90,11 @@ Map<String, dynamic> migrateMushafManifestMap(Map<String, dynamic> raw) {
       ((out['standardLinesPerPage'] as num?)?.toInt() ?? 15) > 0
           ? (out['standardLinesPerPage'] as num?)?.toInt() ?? 15
           : 15;
-  out['spreadParity'] =
-      out['spreadParity'] == 'page1_solo_left_then_even_right'
-          ? 'page1_solo_left_then_even_right'
-          : 'odd_right_even_left';
+  out['spreadParity'] = out['spreadParity'] == 'page1_solo_left_then_even_right'
+      ? 'page1_solo_left_then_even_right'
+      : 'odd_right_even_left';
   out['isPageAyahAligned'] = out['isPageAyahAligned'] != false;
-  out['pagesDelivery'] =
-      (out['pagesDelivery'] as String?) ?? 'remote';
+  out['pagesDelivery'] = (out['pagesDelivery'] as String?) ?? 'remote';
 
   return out;
 }
@@ -150,7 +147,8 @@ Map<String, dynamic> migrateRawPageMaskMap(
   final headers = (out['headers'] as List?) ?? const [];
   final ayahs = (out['ayahs'] as List?) ?? const [];
   out['headers'] = headers;
-  out['headers_count'] = (out['headers_count'] as num?)?.toInt() ?? headers.length;
+  out['headers_count'] =
+      (out['headers_count'] as num?)?.toInt() ?? headers.length;
   out['ayahs'] = ayahs;
   out['ayahs_count'] = (out['ayahs_count'] as num?)?.toInt() ?? ayahs.length;
   return out;

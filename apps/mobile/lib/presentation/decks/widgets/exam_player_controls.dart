@@ -94,9 +94,7 @@ class ExamControlStrip extends StatelessWidget {
             const SizedBox(width: 6),
             ActionChip(
               avatar: Icon(
-                autoPlayRecitation
-                    ? LucideIcons.volume2
-                    : LucideIcons.volumeX,
+                autoPlayRecitation ? LucideIcons.volume2 : LucideIcons.volumeX,
                 size: 15,
                 color: autoPlayRecitation ? colors.onPrimary : colors.primary,
               ),
@@ -136,7 +134,8 @@ class ExamVoiceStatusStrip extends StatelessWidget {
     final st = controller.modelState;
     String statusMsg = '';
     if (st == VoiceModelState.downloading) {
-      statusMsg = 'جارٍ تنزيل نموذج التجويد (${controller.downloadPercent}%)...';
+      statusMsg =
+          'جارٍ تنزيل نموذج التجويد (${controller.downloadPercent}%)...';
     } else if (st == VoiceModelState.initializing ||
         st == VoiceModelState.checking) {
       statusMsg = 'جارٍ تهيئة الذكاء الاصطناعي المحلي...';
@@ -249,7 +248,8 @@ class ExamBottomActionBar extends StatelessWidget {
                         padding: const EdgeInsets.symmetric(horizontal: 3),
                         child: _ExamRatingButton(
                           rating: r,
-                          intervalLabel: ratingPreviews?[r]?.humanIntervalAr ?? '',
+                          intervalLabel:
+                              ratingPreviews?[r]?.humanIntervalAr ?? '',
                           onTap: submitting ? null : () => onGrade(r),
                         ),
                       ),
