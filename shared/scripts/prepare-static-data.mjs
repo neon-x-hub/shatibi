@@ -75,6 +75,10 @@ async function main() {
     standardLinesPerPage: 15,
     defaultDimensions: { width: 1488, height: 2207 },
     pagesDelivery: 'remote',
+    release: {
+      url: 'https://github.com/neon-x-hub/mushaf-shathili/releases/download/v1.0.0/Mushaf-Ashathili-pngs.zip',
+      size: 51667272,
+    },
     spreadParity: 'odd_right_even_left',
     isPageAyahAligned: true,
   };
