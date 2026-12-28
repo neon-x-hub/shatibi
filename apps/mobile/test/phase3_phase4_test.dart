@@ -74,6 +74,37 @@ void main() {
           );
         }),
       );
+      final sources = tafseer.getSources();
+      expect(
+        sources
+            .map((s) => '${s.id}:${s.slug}:${s.languageCode}:${s.isRtl}')
+            .toList(),
+        [
+          '38:ar-tafsir-muyassar:ar:true',
+          '22:ar-tafsir-ibn-kathir:ar:true',
+          '37:ar-tafsir-al-tabari:ar:true',
+          '27:ar-tafsir-al-baghawi:ar:true',
+          '308:ar-tafsir-as-saadi:ar:true',
+          '24:ar-tafseer-al-saddi:ar:true',
+          '251:ar-tafsir-al-mukhtasar:ar:true',
+          '486:tafsir-ibn-uthaymeen:ar:true',
+          '525:adwa-al-bayan:ar:true',
+          '507:abu-bakr-jabir-al-jazairi:ar:true',
+          '500:tafsir-ibn-al-qayyim:ar:true',
+          '502:tafsir-ibn-abi-hatim:ar:true',
+          '494:fath-al-qadir-al-shawkani:ar:true',
+          '495:fath-al-bayan-li-al-qanuji:ar:true',
+          '9006:ar-tafsir-abd-al-razzaq:ar:true',
+          '9026:ar-tafsir-mujahid:ar:true',
+          '9027:ar-tafsir-sufyan-al-thawri:ar:true',
+          '35:en-tafisr-ibn-kathir:en:false',
+          '266:en-tafsir-al-mukhtasar:en:false',
+        ],
+      );
+      expect(
+        sources.any((s) => s.id == '160' || s.languageCode == 'ur'),
+        isFalse,
+      );
       final entry1 = await tafseer.getTafseer(
         '38',
         const QualifiedAyahRef(

@@ -19,6 +19,36 @@ const builtInTafseerSources = <TafseerSource>[
     nativeScheme: AyahNumberingScheme.kufi,
   ),
   TafseerSource(
+    id: '22',
+    slug: 'ar-tafsir-ibn-kathir',
+    title: 'تفسير ابن كثير',
+    author: 'الحافظ عماد الدين إسماعيل بن كثير',
+    languageCode: 'ar',
+    languageName: 'العربية',
+    isRtl: true,
+    nativeScheme: AyahNumberingScheme.kufi,
+  ),
+  TafseerSource(
+    id: '37',
+    slug: 'ar-tafsir-al-tabari',
+    title: 'جامع البيان (تفسير الطبري)',
+    author: 'الإمام محمد بن جرير الطبري',
+    languageCode: 'ar',
+    languageName: 'العربية',
+    isRtl: true,
+    nativeScheme: AyahNumberingScheme.kufi,
+  ),
+  TafseerSource(
+    id: '27',
+    slug: 'ar-tafsir-al-baghawi',
+    title: 'معالم التنزيل (تفسير البغوي)',
+    author: 'الإمام الحسين بن مسعود البغوي',
+    languageCode: 'ar',
+    languageName: 'العربية',
+    isRtl: true,
+    nativeScheme: AyahNumberingScheme.kufi,
+  ),
+  TafseerSource(
     id: '308',
     slug: 'ar-tafsir-as-saadi',
     title: 'تيسير الكريم الرحمن (تفسير السعدي)',
@@ -29,13 +59,143 @@ const builtInTafseerSources = <TafseerSource>[
     nativeScheme: AyahNumberingScheme.kufi,
   ),
   TafseerSource(
-    id: '160',
-    slug: 'ur-tafseer-ibn-e-kaseer',
-    title: 'تفسیر ابن کثیر',
-    author: 'حافظ عماد الدین ابن کثیر',
-    languageCode: 'ur',
-    languageName: 'اردو',
+    id: '24',
+    slug: 'ar-tafseer-al-saddi',
+    title: 'تفسير السعدي (نسخة بديلة)',
+    author: 'الشيخ عبد الرحمن بن ناصر السعدي',
+    languageCode: 'ar',
+    languageName: 'العربية',
     isRtl: true,
+    nativeScheme: AyahNumberingScheme.kufi,
+  ),
+  TafseerSource(
+    id: '251',
+    slug: 'ar-tafsir-al-mukhtasar',
+    title: 'المختصر في تفسير القرآن الكريم',
+    author: 'مركز تفسير للدراسات القرآنية',
+    languageCode: 'ar',
+    languageName: 'العربية',
+    isRtl: true,
+    nativeScheme: AyahNumberingScheme.kufi,
+  ),
+  TafseerSource(
+    id: '486',
+    slug: 'tafsir-ibn-uthaymeen',
+    title: 'تفسير القرآن الكريم (ابن عثيمين)',
+    author: 'الشيخ محمد بن صالح العثيمين',
+    languageCode: 'ar',
+    languageName: 'العربية',
+    isRtl: true,
+    nativeScheme: AyahNumberingScheme.kufi,
+  ),
+  TafseerSource(
+    id: '525',
+    slug: 'adwa-al-bayan',
+    title: 'أضواء البيان في إيضاح القرآن بالقرآن',
+    author: 'الشيخ محمد الأمين الشنقيطي',
+    languageCode: 'ar',
+    languageName: 'العربية',
+    isRtl: true,
+    nativeScheme: AyahNumberingScheme.kufi,
+  ),
+  TafseerSource(
+    id: '507',
+    slug: 'abu-bakr-jabir-al-jazairi',
+    title: 'أيسر التفاسير لكلام العلي الكبير',
+    author: 'الشيخ أبو بكر جابر الجزائري',
+    languageCode: 'ar',
+    languageName: 'العربية',
+    isRtl: true,
+    nativeScheme: AyahNumberingScheme.kufi,
+  ),
+  TafseerSource(
+    id: '500',
+    slug: 'tafsir-ibn-al-qayyim',
+    title: 'التفسير القيم (ابن القيم)',
+    author: 'الإمام شمس الدين ابن قيم الجوزية',
+    languageCode: 'ar',
+    languageName: 'العربية',
+    isRtl: true,
+    nativeScheme: AyahNumberingScheme.kufi,
+  ),
+  TafseerSource(
+    id: '502',
+    slug: 'tafsir-ibn-abi-hatim',
+    title: 'تفسير القرآن العظيم (ابن أبي حاتم)',
+    author: 'الإمام عبد الرحمن بن أبي حاتم الرازي',
+    languageCode: 'ar',
+    languageName: 'العربية',
+    isRtl: true,
+    nativeScheme: AyahNumberingScheme.kufi,
+  ),
+  TafseerSource(
+    id: '494',
+    slug: 'fath-al-qadir-al-shawkani',
+    title: 'فتح القدير',
+    author: 'الإمام محمد بن علي الشوكاني',
+    languageCode: 'ar',
+    languageName: 'العربية',
+    isRtl: true,
+    nativeScheme: AyahNumberingScheme.kufi,
+  ),
+  TafseerSource(
+    id: '495',
+    slug: 'fath-al-bayan-li-al-qanuji',
+    title: 'فتح البيان في مقاصد القرآن',
+    author: 'العلامة صديق حسن خان القنوجي',
+    languageCode: 'ar',
+    languageName: 'العربية',
+    isRtl: true,
+    nativeScheme: AyahNumberingScheme.kufi,
+  ),
+  TafseerSource(
+    id: '9006',
+    slug: 'ar-tafsir-abd-al-razzaq',
+    title: 'تفسير عبد الرزاق الصنعاني',
+    author: 'الإمام عبد الرزاق بن همام الصنعاني',
+    languageCode: 'ar',
+    languageName: 'العربية',
+    isRtl: true,
+    nativeScheme: AyahNumberingScheme.kufi,
+  ),
+  TafseerSource(
+    id: '9026',
+    slug: 'ar-tafsir-mujahid',
+    title: 'تفسير مجاهد',
+    author: 'الإمام مجاهد بن جبر المكي',
+    languageCode: 'ar',
+    languageName: 'العربية',
+    isRtl: true,
+    nativeScheme: AyahNumberingScheme.kufi,
+  ),
+  TafseerSource(
+    id: '9027',
+    slug: 'ar-tafsir-sufyan-al-thawri',
+    title: 'تفسير سفيان الثوري',
+    author: 'الإمام سفيان بن سعيد الثوري',
+    languageCode: 'ar',
+    languageName: 'العربية',
+    isRtl: true,
+    nativeScheme: AyahNumberingScheme.kufi,
+  ),
+  TafseerSource(
+    id: '35',
+    slug: 'en-tafisr-ibn-kathir',
+    title: 'Tafsir Ibn Kathir',
+    author: 'Hafiz Imaduddin Ibn Kathir',
+    languageCode: 'en',
+    languageName: 'English',
+    isRtl: false,
+    nativeScheme: AyahNumberingScheme.kufi,
+  ),
+  TafseerSource(
+    id: '266',
+    slug: 'en-tafsir-al-mukhtasar',
+    title: 'Al-Mukhtasar in Interpreting the Noble Quran',
+    author: 'Tafsir Center for Quranic Studies',
+    languageCode: 'en',
+    languageName: 'English',
+    isRtl: false,
     nativeScheme: AyahNumberingScheme.kufi,
   ),
 ];
@@ -151,16 +311,34 @@ class TafsirApiCdnProvider implements TafseerProvider {
           if (res.statusCode == 200) {
             final decoded = jsonDecode(utf8.decode(res.bodyBytes)) as Map;
             text = (decoded['text'] as String?)?.trim() ?? '';
-            if (text.isNotEmpty) {
-              _memoryCache[cacheKey] = text;
-              final diskFile = File(p.join(
-                _cacheRoot,
-                source.slug,
-                '${kRef.surah}_${kRef.ayah}.json',
-              ));
-              await diskFile.parent.create(recursive: true);
-              await diskFile.writeAsString(jsonEncode({'text': text}));
+          } else {
+            final surahUrl =
+                'https://cdn.jsdelivr.net/gh/spa5k/tafsir_api@main/tafsir/${source.slug}/${kRef.surah}.json';
+            final sRes = await _httpClient
+                .get(Uri.parse(surahUrl))
+                .timeout(const Duration(seconds: 12));
+            if (sRes.statusCode == 200) {
+              final decoded = jsonDecode(utf8.decode(sRes.bodyBytes)) as Map;
+              final ayahs = decoded['ayahs'];
+              if (ayahs is List) {
+                for (final item in ayahs) {
+                  if (item is Map && item['ayah'] == kRef.ayah) {
+                    text = (item['text'] as String?)?.trim() ?? '';
+                    break;
+                  }
+                }
+              }
             }
+          }
+          if (text != null && text.isNotEmpty) {
+            _memoryCache[cacheKey] = text;
+            final diskFile = File(p.join(
+              _cacheRoot,
+              source.slug,
+              '${kRef.surah}_${kRef.ayah}.json',
+            ));
+            await diskFile.parent.create(recursive: true);
+            await diskFile.writeAsString(jsonEncode({'text': text}));
           }
         } catch (_) {
           // Offline / CDN unreachable

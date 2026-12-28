@@ -22,7 +22,7 @@ describe('Tafseer, Tilawah & ConfScore Mutashabihat Providers', () => {
     await fs.rm(tmpDir, { recursive: true, force: true });
   });
 
-  it('resolves Tafseer QUL editions (38, 308, 160), EveryAyah Warsh URLs, and ConfScore Mutashabihat profiles', async () => {
+  it('resolves Arabic & English Tafseer QUL editions (without Urdu 160), EveryAyah Warsh URLs, and ConfScore Mutashabihat profiles', async () => {
     const db = createSegmonInstance(path.join(tmpDir, 'db'));
     const mushafRepo = new SegmonMushafRepository(db);
     const dataRoot = path.join(process.cwd(), 'data');
@@ -31,11 +31,38 @@ describe('Tafseer, Tilawah & ConfScore Mutashabihat Providers', () => {
 
     const tafseer = new TafsirApiCdnProvider(refService);
     const sources = await tafseer.listSources();
-    expect(sources.map((s) => `${s.id}:${s.slug}:${s.languageCode}`)).toEqual([
-      '38:ar-tafsir-muyassar:ar',
-      '308:ar-tafsir-as-saadi:ar',
-      '160:ur-tafseer-ibn-e-kaseer:ur',
+    expect(sources.map((s) => `${s.id}:${s.slug}:${s.languageCode}:${s.direction}`)).toEqual([
+      '38:ar-tafsir-muyassar:ar:rtl',
+      '22:ar-tafsir-ibn-kathir:ar:rtl',
+      '37:ar-tafsir-al-tabari:ar:rtl',
+      '27:ar-tafsir-al-baghawi:ar:rtl',
+      '308:ar-tafsir-as-saadi:ar:rtl',
+      '24:ar-tafseer-al-saddi:ar:rtl',
+      '251:ar-tafsir-al-mukhtasar:ar:rtl',
+      '486:tafsir-ibn-uthaymeen:ar:rtl',
+      '525:adwa-al-bayan:ar:rtl',
+      '507:abu-bakr-jabir-al-jazairi:ar:rtl',
+      '500:tafsir-ibn-al-qayyim:ar:rtl',
+      '502:tafsir-ibn-abi-hatim:ar:rtl',
+      '494:fath-al-qadir-al-shawkani:ar:rtl',
+      '495:fath-al-bayan-li-al-qanuji:ar:rtl',
+      '9006:ar-tafsir-abd-al-razzaq:ar:rtl',
+      '9026:ar-tafsir-mujahid:ar:rtl',
+      '9027:ar-tafsir-sufyan-al-thawri:ar:rtl',
+      '35:en-tafisr-ibn-kathir:en:ltr',
+      '266:en-tafsir-al-mukhtasar:en:ltr',
     ]);
+    expect(sources.some((s) => s.id === '160' || s.languageCode === 'ur')).toBe(false);
+
+    // English Tafseer edition resolves with ltr direction and Kufi mapping
+    const enRes = tafseer.resolveSourceAndKufiRefs('35', {
+      scheme: 'madani_akhir',
+      surah: 1,
+      ayah: 1,
+    });
+    expect(enRes?.source.slug).toBe('en-tafisr-ibn-kathir');
+    expect(enRes?.source.direction).toBe('ltr');
+    expect(enRes?.kufiRefs.map((r) => r.ayah)).toEqual([1, 2]);
 
     // Madani Al-Akhir 1:1 resolves to Kufi [1:1, 1:2] for Tafseer lookup
     const resTafseer = tafseer.resolveSourceAndKufiRefs('38', {
