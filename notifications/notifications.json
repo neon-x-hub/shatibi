@@ -1,7 +1,68 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-25T20:44:27.540Z",
+  "generatedAt": "2026-12-28T16:25:56.181Z",
   "notifications": [
+    {
+      "id": "web-0.2.0",
+      "kind": "release",
+      "severity": "update",
+      "targets": [
+        "web",
+        "desktop"
+      ],
+      "app": "web",
+      "version": "0.2.0",
+      "versionRange": {
+        "lt": "0.2.0"
+      },
+      "title": {
+        "ar": "تحديث منصة الشاطبي للويب v0.2.0",
+        "en": "Shatibi Web v0.2.0 Release"
+      },
+      "body": {
+        "ar": "إضافة التحميل الكامل للمصاحف للعمل دون إنترنت، والوضع الداكن الكامل، والبحث القرآني داخل المصحف، ومواءمة المخططات بين الإصدارات، وتوسيع قائمة التفاسير.",
+        "en": "Added full offline Mushaf ZIP downloads and storage management, a full dark theme with deep surfaces, Arabic-normalized Quran search in the reader, backward-compatible schema pipelines, and 19 built-in Tafseer editions."
+      },
+      "action": {
+        "label": {
+          "ar": "عرض سجل التحديث",
+          "en": "View release notes"
+        },
+        "url": "https://github.com/neon-x-hub/shatibi/releases/tag/web-v0.2.0"
+      },
+      "publishedAt": "2026-12-28T16:25:56.181Z",
+      "expiresAt": "2027-02-26T16:25:56.181Z"
+    },
+    {
+      "id": "mobile-0.2.0",
+      "kind": "release",
+      "severity": "update",
+      "targets": [
+        "mobile"
+      ],
+      "app": "mobile",
+      "version": "0.2.0",
+      "versionRange": {
+        "lt": "0.2.0"
+      },
+      "title": {
+        "ar": "تحديث تطبيق الشاطبي للجوال v0.2.0",
+        "en": "Shatibi Mobile v0.2.0 Release"
+      },
+      "body": {
+        "ar": "دعم التحميل الكامل للمصاحف دون إنترنت، والوضع الداكن المتكامل، والبحث القرآني داخل القارئ، وترقية قاعدة البيانات، وتوسيع قائمة التفاسير.",
+        "en": "Added full offline Mushaf ZIP downloads and page management, consistent light/dark/system theming across all screens, Arabic-normalized Quran search in the reader, SQLite v2 migration, and 19 built-in Tafseer editions."
+      },
+      "action": {
+        "label": {
+          "ar": "عرض سجل التحديث",
+          "en": "View release notes"
+        },
+        "url": "https://github.com/neon-x-hub/shatibi/releases/tag/mobile-v0.2.0"
+      },
+      "publishedAt": "2026-12-28T16:25:56.181Z",
+      "expiresAt": "2027-02-26T16:25:56.181Z"
+    },
     {
       "id": "web-0.1.1",
       "kind": "release",
