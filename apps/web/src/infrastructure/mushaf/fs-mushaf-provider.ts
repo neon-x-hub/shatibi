@@ -1,3 +1,4 @@
+import crypto from 'crypto';
 import path from 'path';
 import { NotFoundError } from '@/domain/common/errors';
 import { MushafAssetProvider, MushafPageRenderPayload } from '@/domain/content/providers';
@@ -104,9 +105,17 @@ export class FileSystemMushafAssetProvider implements MushafAssetProvider {
             continue;
           }
           const arr = await res.arrayBuffer();
+          const bytes = new Uint8Array(arr);
+          if (ptr.sha256) {
+            const actual = crypto.createHash('sha256').update(bytes).digest('hex').toLowerCase();
+            if (actual !== ptr.sha256.toLowerCase()) {
+              lastErr = new Error(`SHA-256 mismatch for ${candidateUrl}`);
+              continue;
+            }
+          }
           const { contentType, ext } = inferImageMeta(candidateUrl, res.headers.get('content-type'));
           return {
-            bytes: new Uint8Array(arr),
+            bytes,
             contentType,
             ext,
           };
@@ -136,12 +145,20 @@ export class FileSystemMushafAssetProvider implements MushafAssetProvider {
     const mask = await this.packageStore.getMask(mushaf.slug, clampedPage);
 
     let imageUrl: string;
-    if (mushaf.pagesDelivery === 'remote') {
+    let assetKind: 'svg' | 'raster' = 'raster';
+    const localFile = await this.packageStore.resolveLocalPageFile(mushaf.slug, clampedPage);
+    if (localFile) {
+      imageUrl = `/api/mushafs/${mushaf.id}/pages/${clampedPage}/image`;
+      assetKind = localFile.contentType === 'image/svg+xml' ? 'svg' : 'raster';
+    } else if (mushaf.pagesDelivery === 'remote') {
+      const ptr = await this.getRemotePointer(mushaf.slug, clampedPage);
+      if (ptr?.url) {
+        assetKind = inferImageMeta(ptr.url, null).contentType === 'image/svg+xml' ? 'svg' : 'raster';
+      }
       const cacheState = await this.isDiskCacheEnabled();
       if (cacheState.enabled) {
         imageUrl = `/api/mushafs/${mushaf.id}/pages/${clampedPage}/image`;
       } else {
-        const ptr = await this.getRemotePointer(mushaf.slug, clampedPage);
         imageUrl = ptr?.url ?? '';
       }
     } else {
@@ -152,6 +169,7 @@ export class FileSystemMushafAssetProvider implements MushafAssetProvider {
       mushafId: mushaf.id,
       canonicalPage: clampedPage,
       imageUrl,
+      assetKind,
       mask,
     };
   }
@@ -190,6 +208,11 @@ export class FileSystemMushafAssetProvider implements MushafAssetProvider {
 
     const clampedPage = Math.max(1, Math.min(mushaf.pageCount, Math.round(canonicalPage)));
     const padded = String(clampedPage).padStart(4, '0');
+
+    const localFile = await this.packageStore.resolveLocalPageFile(mushaf.slug, clampedPage);
+    if (localFile) {
+      return { kind: 'file', filePath: localFile.filePath, contentType: localFile.contentType };
+    }
 
     if (mushaf.pagesDelivery === 'remote') {
       const ptr = await this.getRemotePointer(mushaf.slug, clampedPage);
@@ -231,10 +254,6 @@ export class FileSystemMushafAssetProvider implements MushafAssetProvider {
       };
     }
 
-    const localFile = await this.packageStore.resolveLocalPageFile(mushaf.slug, clampedPage);
-    if (localFile) {
-      return { kind: 'file', filePath: localFile.filePath, contentType: localFile.contentType };
-    }
     throw new NotFoundError('MushafPageImage', `${mushaf.slug}:${clampedPage}`);
   }
 

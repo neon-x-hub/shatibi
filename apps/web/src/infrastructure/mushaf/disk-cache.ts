@@ -304,6 +304,30 @@ export class MushafPageDiskCache {
     });
   }
 
+  async deleteByPrefix(slugPrefix: string): Promise<number> {
+    const prefix = `${slugPrefix}:`;
+    return this.withLock(async () => {
+      await this.ensureLoaded();
+      const matchingKeys: string[] = [];
+      for (const key of this.entries.keys()) {
+        if (key.startsWith(prefix)) {
+          matchingKeys.push(key);
+        }
+      }
+      if (matchingKeys.length === 0) return 0;
+      for (const key of matchingKeys) {
+        const entry = this.entries.get(key);
+        if (!entry) continue;
+        this.entries.delete(key);
+        this.totalSizeBytes = Math.max(0, this.totalSizeBytes - entry.sizeBytes);
+        await fs.unlink(path.join(this.cacheDir, entry.relativePath)).catch(() => undefined);
+      }
+      await fs.rm(path.join(this.cacheDir, slugPrefix), { recursive: true, force: true }).catch(() => undefined);
+      await this.persistIndex();
+      return matchingKeys.length;
+    });
+  }
+
   async clear(): Promise<MushafDiskCacheStats> {
     return this.withLock(async () => {
       this.entries.clear();

@@ -360,6 +360,31 @@ class MushafPageDiskCache {
     });
   }
 
+  Future<int> deleteByPrefix(String slugPrefix) {
+    final prefix = '$slugPrefix:';
+    return _withLock(() async {
+      await _ensureLoaded();
+      final matching =
+          _entries.keys.where((k) => k.startsWith(prefix)).toList();
+      if (matching.isEmpty) return 0;
+      for (final key in matching) {
+        final entry = _entries.remove(key);
+        if (entry == null) continue;
+        _totalSizeBytes = math.max(0, _totalSizeBytes - entry.sizeBytes);
+        final target = File(p.join(cacheDir, entry.relativePath));
+        if (await target.exists()) {
+          await target.delete().catchError((_) => target);
+        }
+      }
+      final slugDir = Directory(p.join(cacheDir, slugPrefix));
+      if (await slugDir.exists()) {
+        await slugDir.delete(recursive: true).catchError((_) => slugDir);
+      }
+      await _persistIndex();
+      return matching.length;
+    });
+  }
+
   Future<MushafDiskCacheStats> clear() {
     return _withLock(() async {
       _entries.clear();

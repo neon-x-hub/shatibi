@@ -128,6 +128,19 @@ class FileSystemMushafAssetProvider implements MushafAssetProvider {
     final mask = await _packageStore.getMask(mushaf.slug, clampedPage);
     final padded = clampedPage.toString().padLeft(4, '0');
 
+    // Local-first: serve bundled or downloaded offline page files before disk cache / network
+    final localFile =
+        await _packageStore.resolveLocalPageFile(mushaf.slug, clampedPage);
+    if (localFile != null) {
+      return ResolvedPageVisual(
+        mushafId: mushaf.id,
+        canonicalPage: clampedPage,
+        mask: mask,
+        localFilePath: localFile.filePath,
+        contentType: localFile.contentType,
+      );
+    }
+
     if (mushaf.pagesDelivery == 'remote') {
       final ptrMap = await _packageStore.getRemoteUrls(mushaf.slug);
       final ptr = ptrMap['$clampedPage'];
@@ -180,18 +193,6 @@ class FileSystemMushafAssetProvider implements MushafAssetProvider {
       );
     }
 
-    final localFile =
-        await _packageStore.resolveLocalPageFile(mushaf.slug, clampedPage);
-    if (localFile == null) {
-      throw NotFoundError('MushafPageImage', '${mushaf.slug}:$clampedPage');
-    }
-
-    return ResolvedPageVisual(
-      mushafId: mushaf.id,
-      canonicalPage: clampedPage,
-      mask: mask,
-      localFilePath: localFile.filePath,
-      contentType: localFile.contentType,
-    );
+    throw NotFoundError('MushafPageImage', '${mushaf.slug}:$clampedPage');
   }
 }

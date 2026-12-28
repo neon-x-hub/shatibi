@@ -2,6 +2,7 @@ import 'dart:convert';
 import 'dart:io';
 import 'dart:typed_data';
 import 'package:path/path.dart' as p;
+import '../../domain/common/schema_pipeline.dart';
 import '../../domain/quran/mask_schema.dart';
 import '../../domain/quran/types.dart';
 import '../../domain/storage/provider.dart';
@@ -9,6 +10,7 @@ import '../../domain/storage/provider.dart';
 class FileSystemMushafPackageStore implements MushafPackageStore {
   final String dataRoot;
 
+  final Map<String, MushafZipManifest> _manifestCache = {};
   final Map<String, Map<String, RemotePagePointer>> _remoteUrlsCache = {};
   final Map<String, Map<String, List<MushafAyahSlice>>> _surahAyahMapCache = {};
   final Map<String, List<MushafPageSummaryEntry>> _pageSummaryCache = {};
@@ -16,6 +18,24 @@ class FileSystemMushafPackageStore implements MushafPackageStore {
   FileSystemMushafPackageStore(this.dataRoot);
 
   String _padded(int canonicalPage) => canonicalPage.toString().padLeft(4, '0');
+
+  @override
+  Future<MushafZipManifest?> getManifest(String slug) async {
+    final cached = _manifestCache[slug];
+    if (cached != null) return cached;
+
+    final file = File(p.join(dataRoot, 'mushafs', slug, 'manifest.json'));
+    if (!await file.exists()) return null;
+    try {
+      final raw = jsonDecode(await file.readAsString()) as Map;
+      final migrated = migrateMushafManifestMap(Map<String, dynamic>.from(raw));
+      final manifest = MushafZipManifest.fromJson(migrated);
+      _manifestCache[slug] = manifest;
+      return manifest;
+    } catch (_) {
+      return null;
+    }
+  }
 
   @override
   Future<CanonicalMushafPageMask> getMask(
@@ -28,8 +48,9 @@ class FileSystemMushafPackageStore implements MushafPackageStore {
       '${_padded(canonicalPage)}.json',
     ));
     final raw = await file.readAsString();
-    return CanonicalMushafPageMask.fromJson(
+    final migrated = migrateCanonicalPageMaskMap(
         Map<String, dynamic>.from(jsonDecode(raw) as Map));
+    return CanonicalMushafPageMask.fromJson(migrated);
   }
 
   @override
@@ -81,7 +102,11 @@ class FileSystemMushafPackageStore implements MushafPackageStore {
     final parsed = <String, RemotePagePointer>{};
     for (final entry in decoded.entries) {
       parsed[entry.key] = RemotePagePointer.fromJson(
-          Map<String, dynamic>.from(entry.value as Map));
+        migrateRemotePagePointerMap(
+          Map<String, dynamic>.from(entry.value as Map),
+          key: entry.key,
+        ),
+      );
     }
     _remoteUrlsCache[slug] = parsed;
     return parsed;
@@ -130,7 +155,77 @@ class FileSystemMushafPackageStore implements MushafPackageStore {
     return null;
   }
 
+  @override
+  Future<List<({int canonicalPage, String filePath, int sizeBytes})>>
+      listLocalPageFiles(String slug) async {
+    final dir = Directory(p.join(dataRoot, 'mushafs', slug, 'pages'));
+    if (!await dir.exists()) return const [];
+    final results = <({int canonicalPage, String filePath, int sizeBytes})>[];
+    final pattern =
+        RegExp(r'^(\d{4})\.(png|webp|jpg|jpeg|svg)$', caseSensitive: false);
+    await for (final entity in dir.list()) {
+      if (entity is! File) continue;
+      final name = p.basename(entity.path);
+      final match = pattern.firstMatch(name);
+      if (match == null) continue;
+      final len = await entity.length();
+      results.add((
+        canonicalPage: int.parse(match.group(1)!),
+        filePath: entity.path,
+        sizeBytes: len,
+      ));
+    }
+    results.sort((a, b) => a.canonicalPage.compareTo(b.canonicalPage));
+    return results;
+  }
+
+  @override
+  Future<int> deleteLocalPageFiles(String slug) async {
+    final files = await listLocalPageFiles(slug);
+    int removed = 0;
+    for (final f in files) {
+      final file = File(f.filePath);
+      if (await file.exists()) {
+        await file.delete().catchError((_) => file);
+        removed++;
+      }
+    }
+    return removed;
+  }
+
+  @override
+  Future<void> updateManifestAndPointers({
+    required String slug,
+    required MushafZipManifest manifest,
+    Map<String, RemotePagePointer>? remotePointers,
+    Uint8List? coverBytes,
+  }) async {
+    final targetDir = p.join(dataRoot, 'mushafs', slug);
+    final pagesOutDir = p.join(targetDir, 'pages');
+    await Directory(pagesOutDir).create(recursive: true);
+
+    await File(p.join(targetDir, 'manifest.json')).writeAsString(
+      const JsonEncoder.withIndent('  ').convert(manifest.toJson()),
+    );
+    _manifestCache[slug] = manifest;
+
+    if (remotePointers != null) {
+      await File(p.join(pagesOutDir, 'remote-urls.json')).writeAsString(
+        const JsonEncoder.withIndent('  ').convert(
+          remotePointers.map((k, v) => MapEntry(k, v.toJson())),
+        ),
+      );
+      _remoteUrlsCache[slug] = remotePointers;
+    }
+
+    if (coverBytes != null) {
+      await File(p.join(targetDir, 'cover.png')).writeAsBytes(coverBytes);
+    }
+  }
+
+  @override
   Future<void> deletePackage(String slug) async {
+    _manifestCache.remove(slug);
     _remoteUrlsCache.remove(slug);
     _surahAyahMapCache.remove(slug);
     _pageSummaryCache.remove(slug);
@@ -199,6 +294,7 @@ class FileSystemMushafPackageStore implements MushafPackageStore {
       jsonEncode(pageSummaries.map((e) => e.toJson()).toList()),
     );
 
+    _manifestCache[slug] = manifest;
     _surahAyahMapCache[slug] = surahAyahMap;
     _pageSummaryCache[slug] = pageSummaries;
   }

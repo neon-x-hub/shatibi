@@ -28,6 +28,7 @@ dependencies:
   record: ^6.1.2
   lucide_icons_flutter: 4.0.5
   video_player: 2.9.5
+  crypto: ^3.0.8
 
 dev_dependencies:
   flutter_test:

@@ -12,9 +12,19 @@ export async function GET(
 ) {
   try {
     const { id } = await context.params;
-    const { mushafRepo, refService, mushafPackageStore, dataRoot } = await getAppContainer();
+    const {
+      mushafRepo,
+      deckRepo,
+      refService,
+      mushafPackageStore,
+      mushafDownloader,
+      dataRoot,
+    } = await getAppContainer();
     const mushaf = await mushafRepo.findById(id);
     if (!mushaf) throw new NotFoundError('Mushaf', id);
+
+    const dependentDecks = await deckRepo.findAll({ mushafId: id });
+    const downloadProgress = mushafDownloader.getProgress(id);
 
     const surahs = refService.getSurahCatalog(mushaf.numberingScheme);
 
@@ -82,12 +92,29 @@ export async function GET(
 
     return NextResponse.json({
       mushaf,
+      dependentDecksCount: dependentDecks.length,
+      downloadProgress,
       surahs: surahs.map((s) => ({
         ...s,
         startPage: surahStartPages[s.number] ?? 1,
       })),
       hizbs: hizbStartPages,
     });
+  } catch (err) {
+    return handleApiError(err);
+  }
+}
+
+export async function DELETE(
+  req: NextRequest,
+  context: { params: Promise<{ id: string }> }
+) {
+  try {
+    const { id } = await context.params;
+    const forceCascade = req.nextUrl.searchParams.get('cascade') === 'true';
+    const { mushafDownloader } = await getAppContainer();
+    const result = await mushafDownloader.deleteMushaf(id, { forceCascade });
+    return NextResponse.json(result);
   } catch (err) {
     return handleApiError(err);
   }
