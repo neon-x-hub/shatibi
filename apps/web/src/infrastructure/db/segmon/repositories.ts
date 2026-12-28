@@ -237,20 +237,55 @@ export class SegmonReviewRepository implements ReviewRepository {
 export class SegmonMushafRepository implements MushafRepository {
   constructor(private readonly db: Segmon) {}
 
+  private normalizeMushaf(record: MushafRecord): MushafRecord {
+    const isLocal = record.pagesDelivery === 'local';
+    const localPagesStatus =
+      record.localPagesStatus === 'complete' ||
+      record.localPagesStatus === 'downloading' ||
+      record.localPagesStatus === 'none'
+        ? record.localPagesStatus
+        : isLocal
+        ? 'complete'
+        : 'none';
+    return {
+      ...record,
+      schemaVersion: record.schemaVersion ?? '1.0',
+      localPagesStatus,
+      localPagesCount:
+        typeof record.localPagesCount === 'number'
+          ? record.localPagesCount
+          : isLocal
+          ? record.pageCount
+          : 0,
+      localPagesSizeBytes:
+        typeof record.localPagesSizeBytes === 'number' ? record.localPagesSizeBytes : 0,
+      downloadedAt: record.downloadedAt ?? null,
+    };
+  }
+
   async create(
     record: Omit<MushafRecord, 'id' | 'createdAt' | 'updatedAt'>
   ): Promise<MushafRecord> {
     const now = Date.now();
-    return this.db.create<Omit<MushafRecord, 'id'>>(COLLECTIONS.MUSHAFS, {
+    const created = await this.db.create<Omit<MushafRecord, 'id'>>(COLLECTIONS.MUSHAFS, {
       ...record,
+      schemaVersion: record.schemaVersion ?? '1.0',
+      localPagesStatus:
+        record.localPagesStatus ?? (record.pagesDelivery === 'local' ? 'complete' : 'none'),
+      localPagesCount:
+        record.localPagesCount ?? (record.pagesDelivery === 'local' ? record.pageCount : 0),
+      localPagesSizeBytes: record.localPagesSizeBytes ?? 0,
+      downloadedAt: record.downloadedAt ?? null,
       createdAt: now,
       updatedAt: now,
     });
+    return this.normalizeMushaf(created);
   }
 
   async findById(id: string): Promise<MushafRecord | null> {
     if (!id.includes('_')) return null;
-    return this.db.findById<MushafRecord>(COLLECTIONS.MUSHAFS, id);
+    const found = await this.db.findById<MushafRecord>(COLLECTIONS.MUSHAFS, id);
+    return found ? this.normalizeMushaf(found) : null;
   }
 
   async findBySlug(slug: string): Promise<MushafRecord | null> {
@@ -259,12 +294,24 @@ export class SegmonMushafRepository implements MushafRepository {
       { slug: eq(slug) },
       { limit: 1 }
     );
-    return matches[0] ?? null;
+    return matches[0] ? this.normalizeMushaf(matches[0]) : null;
   }
 
   async findAll(): Promise<MushafRecord[]> {
     const list = await this.db.find<MushafRecord>(COLLECTIONS.MUSHAFS);
-    return list.sort((a, b) => a.createdAt - b.createdAt);
+    return list.map((m) => this.normalizeMushaf(m)).sort((a, b) => a.createdAt - b.createdAt);
+  }
+
+  async update(
+    id: string,
+    patch: Partial<Omit<MushafRecord, 'id' | 'createdAt'>>
+  ): Promise<MushafRecord | null> {
+    if (!id.includes('_')) return null;
+    const updated = await this.db.update<MushafRecord>(COLLECTIONS.MUSHAFS, id, {
+      ...patch,
+      updatedAt: Date.now(),
+    });
+    return updated ? this.normalizeMushaf(updated) : null;
   }
 
   async delete(id: string): Promise<boolean> {
@@ -318,9 +365,16 @@ export class SegmonSettingsRepository implements UserSettingsRepository {
         ? Math.round(rawMaxMb)
         : 250;
 
+    const themeMode =
+      s.themeMode === 'dark' || s.themeMode === 'system' || s.themeMode === 'light'
+        ? s.themeMode
+        : 'light';
+
     return {
       ...s,
       language: s.language === 'ar' ? 'ar' : 'ar',
+      themeMode,
+      hasSeededBuiltInMushafs: Boolean(s.hasSeededBuiltInMushafs),
       mushafCache: {
         mode,
         maxSizeMb,
@@ -340,6 +394,8 @@ export class SegmonSettingsRepository implements UserSettingsRepository {
 
     const created = await this.db.create<Omit<UserSettings, 'id'>>(COLLECTIONS.SETTINGS, {
       language: 'ar',
+      themeMode: 'light',
+      hasSeededBuiltInMushafs: false,
       mushafCache: {
         mode: 'disabled',
         maxSizeMb: 250,
@@ -441,5 +497,14 @@ export class SegmonMushafBookmarkRepository implements MushafBookmarkRepository 
   async delete(id: string): Promise<boolean> {
     if (!id.includes('_')) return false;
     return this.db.delete(COLLECTIONS.MUSHAF_BOOKMARKS, id);
+  }
+
+  async deleteByMushafId(mushafId: string): Promise<number> {
+    const existing = await this.findByMushafId(mushafId);
+    if (existing.length === 0) return 0;
+    return this.db.bulkDelete(
+      COLLECTIONS.MUSHAF_BOOKMARKS,
+      existing.map((b) => b.id)
+    );
   }
 }

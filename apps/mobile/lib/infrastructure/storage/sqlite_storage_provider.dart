@@ -47,7 +47,7 @@ class SqliteStorageProvider implements StorageProvider {
     _db = await _databaseFactory.openDatabase(
       dbPath,
       options: OpenDatabaseOptions(
-        version: 1,
+        version: 2,
         onConfigure: (db) async {
           await db.execute('PRAGMA foreign_keys = ON');
         },
@@ -56,6 +56,7 @@ class SqliteStorageProvider implements StorageProvider {
             CREATE TABLE mushafs (
               id TEXT PRIMARY KEY,
               slug TEXT NOT NULL UNIQUE,
+              schema_version TEXT NOT NULL DEFAULT '1.0',
               title TEXT NOT NULL,
               title_en TEXT,
               description TEXT,
@@ -67,6 +68,12 @@ class SqliteStorageProvider implements StorageProvider {
               default_width REAL NOT NULL,
               default_height REAL NOT NULL,
               pages_delivery TEXT NOT NULL,
+              release_url TEXT,
+              release_size_bytes INTEGER,
+              local_pages_status TEXT NOT NULL DEFAULT 'none',
+              local_pages_count INTEGER NOT NULL DEFAULT 0,
+              local_pages_size_bytes INTEGER NOT NULL DEFAULT 0,
+              downloaded_at INTEGER,
               spread_parity TEXT NOT NULL,
               is_page_ayah_aligned INTEGER NOT NULL,
               has_cover_image INTEGER NOT NULL,
@@ -172,6 +179,35 @@ class SqliteStorageProvider implements StorageProvider {
               updated_at INTEGER NOT NULL
             )
           ''');
+        },
+        onUpgrade: (db, oldVersion, newVersion) async {
+          if (oldVersion < 2) {
+            final cols = await db.rawQuery('PRAGMA table_info(mushafs)');
+            final existingCols =
+                cols.map((c) => c['name']?.toString() ?? '').toSet();
+            Future<void> addColIfMissing(String name, String ddl) async {
+              if (!existingCols.contains(name)) {
+                await db.execute('ALTER TABLE mushafs ADD COLUMN $ddl');
+              }
+            }
+
+            await addColIfMissing(
+                'schema_version', "schema_version TEXT NOT NULL DEFAULT '1.0'");
+            await addColIfMissing('release_url', 'release_url TEXT');
+            await addColIfMissing(
+                'release_size_bytes', 'release_size_bytes INTEGER');
+            await addColIfMissing('local_pages_status',
+                "local_pages_status TEXT NOT NULL DEFAULT 'none'");
+            await addColIfMissing('local_pages_count',
+                'local_pages_count INTEGER NOT NULL DEFAULT 0');
+            await addColIfMissing('local_pages_size_bytes',
+                'local_pages_size_bytes INTEGER NOT NULL DEFAULT 0');
+            await addColIfMissing('downloaded_at', 'downloaded_at INTEGER');
+
+            await db.execute(
+              "UPDATE mushafs SET local_pages_status = 'complete', local_pages_count = page_count WHERE pages_delivery = 'local'",
+            );
+          }
         },
       ),
     );
@@ -604,32 +640,53 @@ class _SqliteMushafRepository implements MushafRepository {
   final Database _db;
   _SqliteMushafRepository(this._db);
 
-  MushafRecord _fromRow(Map<String, Object?> row) => MushafRecord(
-        id: row['id'] as String,
-        slug: row['slug'] as String,
-        title: row['title'] as String,
-        titleEn: row['title_en'] as String?,
-        description: row['description'] as String?,
-        attribution: row['attribution_json'] != null
-            ? jsonDecode(row['attribution_json'] as String)
-                as Map<String, dynamic>
-            : null,
-        riwayah: QiraahRiwayah.fromWire(row['riwayah'] as String?),
-        numberingScheme:
-            AyahNumberingScheme.fromWire(row['numbering_scheme'] as String?),
-        pageCount: (row['page_count'] as num).toInt(),
-        standardLinesPerPage: (row['standard_lines_per_page'] as num).toInt(),
-        defaultDimensions: PageDimensions(
-          width: (row['default_width'] as num).toDouble(),
-          height: (row['default_height'] as num).toDouble(),
-        ),
-        pagesDelivery: row['pages_delivery'] as String,
-        spreadParity: row['spread_parity'] as String,
-        isPageAyahAligned: (row['is_page_ayah_aligned'] as num) == 1,
-        hasCoverImage: (row['has_cover_image'] as num) == 1,
-        createdAt: (row['created_at'] as num).toInt(),
-        updatedAt: (row['updated_at'] as num).toInt(),
-      );
+  MushafRecord _fromRow(Map<String, Object?> row) {
+    final releaseUrl = row['release_url'] as String?;
+    final releaseSize = (row['release_size_bytes'] as num?)?.toInt() ?? 0;
+    final pagesDelivery = row['pages_delivery'] as String;
+    final rawStatus = row['local_pages_status'] as String?;
+    final status = (rawStatus == 'complete' ||
+            rawStatus == 'downloading' ||
+            rawStatus == 'none')
+        ? rawStatus!
+        : (pagesDelivery == 'local' ? 'complete' : 'none');
+
+    return MushafRecord(
+      id: row['id'] as String,
+      slug: row['slug'] as String,
+      schemaVersion: (row['schema_version'] as String?) ?? '1.0',
+      title: row['title'] as String,
+      titleEn: row['title_en'] as String?,
+      description: row['description'] as String?,
+      attribution: row['attribution_json'] != null
+          ? jsonDecode(row['attribution_json'] as String)
+              as Map<String, dynamic>
+          : null,
+      riwayah: QiraahRiwayah.fromWire(row['riwayah'] as String?),
+      numberingScheme:
+          AyahNumberingScheme.fromWire(row['numbering_scheme'] as String?),
+      pageCount: (row['page_count'] as num).toInt(),
+      standardLinesPerPage: (row['standard_lines_per_page'] as num).toInt(),
+      defaultDimensions: PageDimensions(
+        width: (row['default_width'] as num).toDouble(),
+        height: (row['default_height'] as num).toDouble(),
+      ),
+      pagesDelivery: pagesDelivery,
+      release: (releaseUrl != null && releaseUrl.isNotEmpty)
+          ? MushafReleaseInfo(url: releaseUrl, size: releaseSize)
+          : null,
+      localPagesStatus: status,
+      localPagesCount: (row['local_pages_count'] as num?)?.toInt() ?? 0,
+      localPagesSizeBytes:
+          (row['local_pages_size_bytes'] as num?)?.toInt() ?? 0,
+      downloadedAt: (row['downloaded_at'] as num?)?.toInt(),
+      spreadParity: row['spread_parity'] as String,
+      isPageAyahAligned: (row['is_page_ayah_aligned'] as num) == 1,
+      hasCoverImage: (row['has_cover_image'] as num) == 1,
+      createdAt: (row['created_at'] as num).toInt(),
+      updatedAt: (row['updated_at'] as num).toInt(),
+    );
+  }
 
   @override
   Future<MushafRecord> create(MushafRecord record) async {
@@ -637,6 +694,7 @@ class _SqliteMushafRepository implements MushafRepository {
     final created = MushafRecord(
       id: record.id.isNotEmpty ? record.id : _uuid.v4(),
       slug: record.slug,
+      schemaVersion: record.schemaVersion,
       title: record.title,
       titleEn: record.titleEn,
       description: record.description,
@@ -647,6 +705,11 @@ class _SqliteMushafRepository implements MushafRepository {
       standardLinesPerPage: record.standardLinesPerPage,
       defaultDimensions: record.defaultDimensions,
       pagesDelivery: record.pagesDelivery,
+      release: record.release,
+      localPagesStatus: record.localPagesStatus,
+      localPagesCount: record.localPagesCount,
+      localPagesSizeBytes: record.localPagesSizeBytes,
+      downloadedAt: record.downloadedAt,
       spreadParity: record.spreadParity,
       isPageAyahAligned: record.isPageAyahAligned,
       hasCoverImage: record.hasCoverImage,
@@ -656,6 +719,7 @@ class _SqliteMushafRepository implements MushafRepository {
     await _db.insert('mushafs', {
       'id': created.id,
       'slug': created.slug,
+      'schema_version': created.schemaVersion,
       'title': created.title,
       'title_en': created.titleEn,
       'description': created.description,
@@ -668,6 +732,12 @@ class _SqliteMushafRepository implements MushafRepository {
       'default_width': created.defaultDimensions.width,
       'default_height': created.defaultDimensions.height,
       'pages_delivery': created.pagesDelivery,
+      'release_url': created.release?.url,
+      'release_size_bytes': created.release?.size,
+      'local_pages_status': created.localPagesStatus,
+      'local_pages_count': created.localPagesCount,
+      'local_pages_size_bytes': created.localPagesSizeBytes,
+      'downloaded_at': created.downloadedAt,
       'spread_parity': created.spreadParity,
       'is_page_ayah_aligned': created.isPageAyahAligned ? 1 : 0,
       'has_cover_image': created.hasCoverImage ? 1 : 0,
@@ -695,6 +765,34 @@ class _SqliteMushafRepository implements MushafRepository {
   Future<List<MushafRecord>> findAll() async {
     final rows = await _db.query('mushafs', orderBy: 'created_at ASC');
     return rows.map(_fromRow).toList();
+  }
+
+  @override
+  Future<MushafRecord?> update(MushafRecord record) async {
+    final now = DateTime.now().millisecondsSinceEpoch;
+    final updated = record.copyWith(updatedAt: now);
+    final count = await _db.update(
+      'mushafs',
+      {
+        'schema_version': updated.schemaVersion,
+        'title': updated.title,
+        'title_en': updated.titleEn,
+        'description': updated.description,
+        'attribution_json':
+            updated.attribution != null ? jsonEncode(updated.attribution) : null,
+        'release_url': updated.release?.url,
+        'release_size_bytes': updated.release?.size,
+        'local_pages_status': updated.localPagesStatus,
+        'local_pages_count': updated.localPagesCount,
+        'local_pages_size_bytes': updated.localPagesSizeBytes,
+        'downloaded_at': updated.downloadedAt,
+        'has_cover_image': updated.hasCoverImage ? 1 : 0,
+        'updated_at': updated.updatedAt,
+      },
+      where: 'id = ?',
+      whereArgs: [updated.id],
+    );
+    return count > 0 ? updated : null;
   }
 
   @override
@@ -862,6 +960,12 @@ class _SqliteBookmarkRepository implements MushafBookmarkRepository {
         await _db.delete('mushaf_bookmarks', where: 'id = ?', whereArgs: [id]);
     return count > 0;
   }
+
+  @override
+  Future<int> deleteByMushafId(String mushafId) async {
+    return _db.delete('mushaf_bookmarks',
+        where: 'mushaf_id = ?', whereArgs: [mushafId]);
+  }
 }
 
 class _SqliteSettingsRepository implements UserSettingsRepository {
@@ -872,6 +976,8 @@ class _SqliteSettingsRepository implements UserSettingsRepository {
 
   Map<String, dynamic> _toPayload(UserSettings s) => {
         'language': s.language,
+        'themeMode': s.themeMode,
+        'hasSeededBuiltInMushafs': s.hasSeededBuiltInMushafs,
         'mushafCache': s.mushafCache.toJson(),
         'timezone': s.timezone,
         'dayRolloverHour': s.dayRolloverHour,
@@ -914,9 +1020,16 @@ class _SqliteSettingsRepository implements UserSettingsRepository {
         }
       }
     }
+    final rawTheme = json['themeMode'] as String?;
+    final themeMode = (rawTheme == 'dark' || rawTheme == 'system' || rawTheme == 'light')
+        ? rawTheme!
+        : 'light';
+
     return UserSettings(
       id: id,
       language: (json['language'] as String?) ?? 'ar',
+      themeMode: themeMode,
+      hasSeededBuiltInMushafs: json['hasSeededBuiltInMushafs'] == true,
       mushafCache: json['mushafCache'] is Map
           ? MushafDiskCacheSettings.fromJson(
               Map<String, dynamic>.from(json['mushafCache'] as Map))

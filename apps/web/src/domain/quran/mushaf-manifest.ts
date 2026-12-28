@@ -2,8 +2,13 @@ import { AyahNumberingScheme, QiraahRiwayah } from './types';
 
 export type PagesDeliveryMode = 'local' | 'remote';
 
+export interface MushafReleaseInfo {
+  url: string;
+  size: number; // size in bytes
+}
+
 export interface MushafZipManifest {
-  schemaVersion: '1.0';
+  schemaVersion: string;
   slug: string;
   title: string;
   titleEn?: string;
@@ -23,6 +28,7 @@ export interface MushafZipManifest {
     height: number;
   };
   pagesDelivery: PagesDeliveryMode;
+  release?: MushafReleaseInfo;
   spreadParity?: 'odd_right_even_left' | 'page1_solo_left_then_even_right';
   isPageAyahAligned?: boolean;
 }

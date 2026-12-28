@@ -62,6 +62,7 @@ export interface MushafRepository {
   findById(id: string): Promise<MushafRecord | null>;
   findBySlug(slug: string): Promise<MushafRecord | null>;
   findAll(): Promise<MushafRecord[]>;
+  update(id: string, patch: Partial<Omit<MushafRecord, 'id' | 'createdAt'>>): Promise<MushafRecord | null>;
   delete(id: string): Promise<boolean>;
 }
 
@@ -82,4 +83,5 @@ export interface MushafBookmarkRepository {
   findById(id: string): Promise<MushafBookmark | null>;
   findByMushafId(mushafId: string): Promise<MushafBookmark[]>;
   delete(id: string): Promise<boolean>;
+  deleteByMushafId(mushafId: string): Promise<number>;
 }

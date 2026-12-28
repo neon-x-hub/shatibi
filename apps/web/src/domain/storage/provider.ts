@@ -60,6 +60,7 @@ export interface MushafPageSummaryEntry {
  * Allows decoupling from local `fs` if assets are later stored in SQLite blobs or remote object storage.
  */
 export interface MushafPackageStore {
+  getManifest(slug: string): Promise<MushafZipManifest | null>;
   getMask(slug: string, canonicalPage: number): Promise<CanonicalMushafPageMask>;
   getPageSummary(slug: string): Promise<MushafPageSummaryEntry[]>;
   getSurahAyahMap(slug: string): Promise<Record<string, MushafAyahLocation['slices']>>;
@@ -69,6 +70,17 @@ export interface MushafPackageStore {
     slug: string,
     canonicalPage: number
   ): Promise<{ filePath: string; contentType: string } | null>;
+  listLocalPageFiles(
+    slug: string
+  ): Promise<Array<{ canonicalPage: number; filePath: string; sizeBytes: number }>>;
+  deleteLocalPageFiles(slug: string): Promise<number>;
+  deletePackage(slug: string): Promise<void>;
+  updateManifestAndPointers(params: {
+    slug: string;
+    manifest: MushafZipManifest;
+    remotePointers?: Record<string, RemotePagePointer>;
+    coverBytes?: Uint8Array;
+  }): Promise<void>;
   writePackage(params: {
     slug: string;
     manifest: MushafZipManifest;

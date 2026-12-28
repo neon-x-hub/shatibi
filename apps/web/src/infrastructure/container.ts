@@ -23,6 +23,8 @@ import { ZipMushafPackageImporter } from './mushaf/zip-importer';
 import { MushafPageDiskCache } from './mushaf/disk-cache';
 import { FileSystemMushafPackageStore } from './mushaf/fs-package-store';
 import { FileSystemMushafAssetProvider } from './mushaf/fs-mushaf-provider';
+import { MushafReleaseDownloader } from './mushaf/release-downloader';
+import { reconcileBuiltInSeedMetadata } from './mushaf/seed-reconciler';
 import {
   ConfScoreMutashabihatProvider,
   EveryAyahRecitationProvider,
@@ -58,6 +60,7 @@ export interface AppContainer {
   mushafImporter: ZipMushafPackageImporter;
   mushafDiskCache: MushafPageDiskCache;
   mushafProvider: FileSystemMushafAssetProvider;
+  mushafDownloader: MushafReleaseDownloader;
   tafseerProvider: TafsirApiCdnProvider;
   recitationProvider: EveryAyahRecitationProvider;
   mutashabihatProvider: ConfScoreMutashabihatProvider;
@@ -65,7 +68,7 @@ export interface AppContainer {
   deckService: DeckApplicationService;
 }
 
-const CONTAINER_VERSION = 8;
+const CONTAINER_VERSION = 9;
 
 const globalForContainer = globalThis as unknown as {
   __shatibiContainerPromise?: Promise<AppContainer>;
@@ -110,6 +113,16 @@ async function buildContainer(explicitDataRoot?: string): Promise<AppContainer> 
     diskCache: mushafDiskCache,
     packageStore: mushafPackageStore,
   });
+  const mushafDownloader = new MushafReleaseDownloader(
+    mushafRepo,
+    mushafPackageStore,
+    mushafDiskCache,
+    deckRepo,
+    cardRepo,
+    reviewRepo,
+    bookmarkRepo,
+    dataRoot
+  );
   const partitioner = new UnifiedQuranPartitioner(refService, dataRoot, mushafPackageStore);
   const tafseerProvider = new TafsirApiCdnProvider(refService);
   const recitationProvider = new EveryAyahRecitationProvider(refService, mushafRepo);
@@ -127,15 +140,19 @@ async function buildContainer(explicitDataRoot?: string): Promise<AppContainer> 
     schedulingEngine
   );
 
-  // Auto-seed built-in Mushafs on first launch if no Mushafs exist yet
-  const existingMushafs = await mushafRepo.findAll();
-  if (existingMushafs.length === 0) {
-    const ashathiliSeedPath = await resolveStaticAssetPath(
-      dataRoot,
-      'seeds',
-      'mushaf-ashathili-warsh.zip'
-    );
-    const seedsDir = path.dirname(ashathiliSeedPath);
+  // Auto-seed built-in Mushafs on first launch, or reconcile updated seed metadata non-destructively
+  const [existingMushafs, initialSettings] = await Promise.all([
+    mushafRepo.findAll(),
+    settingsRepo.get(),
+  ]);
+  const ashathiliSeedPath = await resolveStaticAssetPath(
+    dataRoot,
+    'seeds',
+    'mushaf-ashathili-warsh.zip'
+  );
+  const seedsDir = path.dirname(ashathiliSeedPath);
+
+  if (existingMushafs.length === 0 && !initialSettings.hasSeededBuiltInMushafs) {
     try {
       const seedFiles = (await fs.readdir(seedsDir))
         .filter((f) => f.toLowerCase().endsWith('.zip'))
@@ -152,9 +169,19 @@ async function buildContainer(explicitDataRoot?: string): Promise<AppContainer> 
           console.warn(`[shatibi] Seed Mushaf "${file}" import skipped or failed:`, err);
         }
       }
+      await settingsRepo.save({ hasSeededBuiltInMushafs: true });
     } catch (err) {
       console.warn('[shatibi] Seed Mushafs directory scan failed:', err);
     }
+  } else if (existingMushafs.length > 0) {
+    if (!initialSettings.hasSeededBuiltInMushafs) {
+      await settingsRepo.save({ hasSeededBuiltInMushafs: true });
+    }
+    await reconcileBuiltInSeedMetadata({
+      seedsDir,
+      mushafRepo,
+      packageStore: mushafPackageStore,
+    });
   }
 
   return {
@@ -174,6 +201,7 @@ async function buildContainer(explicitDataRoot?: string): Promise<AppContainer> 
     mushafImporter,
     mushafDiskCache,
     mushafProvider,
+    mushafDownloader,
     tafseerProvider,
     recitationProvider,
     mutashabihatProvider,
@@ -205,6 +233,7 @@ export async function getAppContainer(): Promise<AppContainer> {
     !container.mushafDiskCache ||
     !container.storageProvider ||
     !container.mushafPackageStore ||
+    !container.mushafDownloader ||
     !container.dataRoot ||
     typeof container.deckService?.previewPartitions !== 'function' ||
     typeof container.deckService?.getGlobalDailyStreak !== 'function' ||

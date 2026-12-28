@@ -272,6 +272,27 @@ class CanonicalMushafPageMask {
       };
 }
 
+class MushafReleaseInfo {
+  final String url;
+  final int size; // size in bytes
+
+  const MushafReleaseInfo({
+    required this.url,
+    required this.size,
+  });
+
+  Map<String, dynamic> toJson() => {
+        'url': url,
+        'size': size,
+      };
+
+  factory MushafReleaseInfo.fromJson(Map<String, dynamic> json) =>
+      MushafReleaseInfo(
+        url: (json['url'] as String?) ?? '',
+        size: (json['size'] as num?)?.toInt() ?? 0,
+      );
+}
+
 class MushafZipManifest {
   final String schemaVersion;
   final String slug;
@@ -285,6 +306,7 @@ class MushafZipManifest {
   final int standardLinesPerPage;
   final PageDimensions defaultDimensions;
   final String pagesDelivery; // 'local' | 'remote'
+  final MushafReleaseInfo? release;
   final String spreadParity;
   final bool isPageAyahAligned;
 
@@ -301,6 +323,7 @@ class MushafZipManifest {
     required this.standardLinesPerPage,
     required this.defaultDimensions,
     required this.pagesDelivery,
+    this.release,
     this.spreadParity = 'odd_right_even_left',
     this.isPageAyahAligned = true,
   });
@@ -318,6 +341,7 @@ class MushafZipManifest {
         'standardLinesPerPage': standardLinesPerPage,
         'defaultDimensions': defaultDimensions.toJson(),
         'pagesDelivery': pagesDelivery,
+        if (release != null) 'release': release!.toJson(),
         'spreadParity': spreadParity,
         'isPageAyahAligned': isPageAyahAligned,
       };
@@ -343,6 +367,10 @@ class MushafZipManifest {
                 Map<String, dynamic>.from(json['defaultDimensions'] as Map))
             : const PageDimensions(width: 1380, height: 2200),
         pagesDelivery: (json['pagesDelivery'] as String?) ?? 'remote',
+        release: json['release'] is Map
+            ? MushafReleaseInfo.fromJson(
+                Map<String, dynamic>.from(json['release'] as Map))
+            : null,
         spreadParity:
             (json['spreadParity'] as String?) ?? 'odd_right_even_left',
         isPageAyahAligned: json['isPageAyahAligned'] != false,
@@ -354,12 +382,14 @@ class RemotePagePointer {
   final String? fallbackUrl;
   final int? width;
   final int? height;
+  final String? sha256;
 
   const RemotePagePointer({
     required this.url,
     this.fallbackUrl,
     this.width,
     this.height,
+    this.sha256,
   });
 
   Map<String, dynamic> toJson() => {
@@ -367,6 +397,7 @@ class RemotePagePointer {
         if (fallbackUrl != null) 'fallbackUrl': fallbackUrl,
         if (width != null) 'width': width,
         if (height != null) 'height': height,
+        if (sha256 != null) 'sha256': sha256,
       };
 
   factory RemotePagePointer.fromJson(Map<String, dynamic> json) =>
@@ -375,5 +406,6 @@ class RemotePagePointer {
         fallbackUrl: json['fallbackUrl'] as String?,
         width: (json['width'] as num?)?.toInt(),
         height: (json['height'] as num?)?.toInt(),
+        sha256: (json['sha256'] as String?)?.trim().toLowerCase(),
       );
 }

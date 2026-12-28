@@ -14,6 +14,7 @@ import '../infrastructure/mushaf/built_in_seeder.dart';
 import '../infrastructure/mushaf/disk_cache.dart';
 import '../infrastructure/mushaf/fs_package_store.dart';
 import '../infrastructure/mushaf/mushaf_asset_provider.dart';
+import '../infrastructure/mushaf/release_downloader.dart';
 import '../infrastructure/mushaf/zip_importer.dart';
 import '../infrastructure/quran/static_reference_service.dart';
 import '../infrastructure/quran/unified_partitioner.dart';
@@ -33,6 +34,7 @@ class AppContainer extends ChangeNotifier {
   final FileSystemMushafPackageStore packageStore;
   final MushafPageDiskCache diskCache;
   final FileSystemMushafAssetProvider assetProvider;
+  late final MushafReleaseDownloader releaseDownloader;
   final StaticQuranReferenceService refService;
   final CanonicalMushafMaskValidator maskValidator;
   final ZipMushafPackageImporter zipImporter;
@@ -117,8 +119,12 @@ class AppContainer extends ChangeNotifier {
       packageStore: packageStore,
     );
 
+    final initialSettings = await repos.settings.get();
     final existingMushafs = await repos.mushafs.findAll();
-    if (seedBuiltInMushafs && existingMushafs.isEmpty) {
+    var resolvedSettings = initialSettings;
+    if (seedBuiltInMushafs &&
+        existingMushafs.isEmpty &&
+        !initialSettings.hasSeededBuiltInMushafs) {
       await ensureBuiltInMushafsSeeded(
         mushafRepo: repos.mushafs,
         importer: zipImporter,
@@ -130,8 +136,16 @@ class AppContainer extends ChangeNotifier {
           );
         },
       );
+      resolvedSettings = await repos.settings.save(
+        initialSettings.copyWith(hasSeededBuiltInMushafs: true),
+      );
     } else if (seedBuiltInMushafs && existingMushafs.isNotEmpty) {
-      await backfillMissingSeedCovers(
+      if (!initialSettings.hasSeededBuiltInMushafs) {
+        resolvedSettings = await repos.settings.save(
+          initialSettings.copyWith(hasSeededBuiltInMushafs: true),
+        );
+      }
+      await reconcileBuiltInSeedMetadata(
         mushafRepo: repos.mushafs,
         packageStore: packageStore,
         bundle: bundle,
@@ -164,10 +178,10 @@ class AppContainer extends ChangeNotifier {
       bundle: bundle,
     );
 
-    final settings = await repos.settings.get();
+    final settings = resolvedSettings;
     onProgress?.call('تمت التهيئة', 1.0);
 
-    return AppContainer._(
+    final container = AppContainer._(
       dataRoot: rootDir.path,
       storageProvider: storageProvider,
       packageStore: packageStore,
@@ -184,6 +198,18 @@ class AppContainer extends ChangeNotifier {
       mutashabihatProvider: mutashabihatProvider,
       settings: settings,
     );
+    container.releaseDownloader = MushafReleaseDownloader(
+      dataRoot: rootDir.path,
+      mushafRepo: repos.mushafs,
+      packageStore: packageStore,
+      diskCache: diskCache,
+      deckRepo: repos.decks,
+      cardRepo: repos.cards,
+      reviewRepo: repos.reviews,
+      bookmarkRepo: repos.bookmarks,
+      onLibraryChanged: container.notifyDataChanged,
+    );
+    return container;
   }
 
   Future<void> updateSettings(UserSettings next, {bool notify = true}) async {

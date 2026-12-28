@@ -1,6 +1,11 @@
 import path from 'path';
 import { unzipSync, strFromU8 } from 'fflate';
 import { ValidationError } from '@/domain/common/errors';
+import {
+  migrateMushafManifest,
+  migrateRawPageMask,
+  migrateRemotePagePointer,
+} from '@/domain/common/schema-pipeline';
 import { MushafRecord } from '@/domain/deck/entities';
 import { RawMushafPageMask } from '@/domain/quran/mask-schema';
 import { MushafZipManifest, RemotePagePointer } from '@/domain/quran/mushaf-manifest';
@@ -96,12 +101,13 @@ export class ZipMushafPackageImporter {
       );
     }
 
-    let manifest: MushafZipManifest;
+    let rawManifest: unknown;
     try {
-      manifest = JSON.parse(strFromU8(metaBytes)) as MushafZipManifest;
+      rawManifest = JSON.parse(strFromU8(metaBytes));
     } catch {
       throw new ValidationError('INVALID_MANIFEST_JSON', 'ملف metadata.json لا يحتوي على JSON صالح.');
     }
+    const manifest: MushafZipManifest = migrateMushafManifest(rawManifest);
 
     if (
       !manifest.slug ||
@@ -164,8 +170,9 @@ export class ZipMushafPackageImporter {
         }
         let ptr: RemotePagePointer;
         try {
-          ptr = JSON.parse(strFromU8(entries[key])) as RemotePagePointer;
-        } catch {
+          ptr = migrateRemotePagePointer(JSON.parse(strFromU8(entries[key])), key);
+        } catch (err) {
+          if (err instanceof ValidationError) throw err;
           throw new ValidationError('INVALID_REMOTE_PAGE_POINTER', `ملف JSON غير صالح: ${key}`);
         }
         if (!ptr.url || !/^https?:\/\//i.test(ptr.url)) {
@@ -193,13 +200,14 @@ export class ZipMushafPackageImporter {
       );
     }
 
-    // Parse raw SVG masks
+    // Parse raw SVG masks through backward-compatible schema normalizer
     const rawPages: RawMushafPageMask[] = [];
     for (let i = 0; i < maskKeys.length; i++) {
       const key = maskKeys[i];
       try {
-        rawPages.push(JSON.parse(strFromU8(entries[key])) as RawMushafPageMask);
-      } catch {
+        rawPages.push(migrateRawPageMask(JSON.parse(strFromU8(entries[key])), key));
+      } catch (err) {
+        if (err instanceof ValidationError) throw err;
         throw new ValidationError('INVALID_MASK_JSON', `ملف القناع غير صالح: ${key}`);
       }
     }
@@ -288,8 +296,12 @@ export class ZipMushafPackageImporter {
       coverBytes,
     });
 
+    const localPagesSizeBytes =
+      localPageFiles?.reduce((sum, f) => sum + f.bytes.byteLength, 0) ?? 0;
+
     const record = await this.mushafRepo.create({
       slug: finalManifest.slug,
+      schemaVersion: finalManifest.schemaVersion,
       title: finalManifest.title,
       titleEn: finalManifest.titleEn,
       description: finalManifest.description,
@@ -300,6 +312,11 @@ export class ZipMushafPackageImporter {
       standardLinesPerPage: finalManifest.standardLinesPerPage,
       defaultDimensions: finalManifest.defaultDimensions,
       pagesDelivery: finalManifest.pagesDelivery,
+      release: finalManifest.release,
+      localPagesStatus: finalManifest.pagesDelivery === 'local' ? 'complete' : 'none',
+      localPagesCount: finalManifest.pagesDelivery === 'local' ? finalManifest.pageCount : 0,
+      localPagesSizeBytes,
+      downloadedAt: finalManifest.pagesDelivery === 'local' ? Date.now() : null,
       spreadParity: finalManifest.spreadParity ?? 'odd_right_even_left',
       isPageAyahAligned: finalManifest.isPageAyahAligned ?? true,
       hasCoverImage,

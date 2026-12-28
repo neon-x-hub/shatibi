@@ -1,4 +1,4 @@
-import { MushafZipManifest, PagesDeliveryMode } from '../quran/mushaf-manifest';
+import { MushafReleaseInfo, MushafZipManifest, PagesDeliveryMode } from '../quran/mushaf-manifest';
 import { AyahNumberingScheme, QiraahRiwayah, QuranRangeRef } from '../quran/types';
 import { CardSchedulingState, SchedulingAlgorithmState } from '../scheduling/types';
 import { PartitionConfig, PartitionStrategyId } from './partitioning';
@@ -7,9 +7,12 @@ export type ContentCategory = 'quran' | 'hadith' | 'mutoun' | 'other';
 
 export type CardContentRef = QuranRangeRef;
 
+export type MushafLocalPagesStatus = 'none' | 'downloading' | 'complete';
+
 export interface MushafRecord {
   id: string;
   slug: string;
+  schemaVersion?: string;
   title: string;
   titleEn?: string;
   description?: string;
@@ -20,6 +23,11 @@ export interface MushafRecord {
   standardLinesPerPage: number;
   defaultDimensions: { width: number; height: number };
   pagesDelivery: PagesDeliveryMode;
+  release?: MushafReleaseInfo;
+  localPagesStatus?: MushafLocalPagesStatus;
+  localPagesCount?: number;
+  localPagesSizeBytes?: number;
+  downloadedAt?: number | null;
   spreadParity: 'odd_right_even_left' | 'page1_solo_left_then_even_right';
   isPageAyahAligned: boolean;
   hasCoverImage: boolean;
@@ -88,6 +96,8 @@ export interface MushafBookmark {
 
 export type AppLanguage = 'ar';
 
+export type ThemeMode = 'light' | 'dark' | 'system';
+
 export type MushafDiskCacheMode = 'disabled' | 'capped';
 
 export interface MushafDiskCacheSettings {
@@ -99,7 +109,9 @@ export interface MushafDiskCacheSettings {
 export interface UserSettings {
   id: string;
   language?: AppLanguage;
+  themeMode?: ThemeMode;
   mushafCache?: MushafDiskCacheSettings;
+  hasSeededBuiltInMushafs?: boolean;
   timezone: string;
   dayRolloverHour: number;
   revealDefaults: {

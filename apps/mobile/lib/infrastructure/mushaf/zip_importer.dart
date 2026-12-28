@@ -5,6 +5,7 @@ import 'package:archive/archive.dart';
 import 'package:path/path.dart' as p;
 import 'package:uuid/uuid.dart';
 import '../../domain/common/errors.dart';
+import '../../domain/common/schema_pipeline.dart';
 import '../../domain/deck/entities.dart';
 import '../../domain/quran/mask_schema.dart';
 import '../../domain/quran/types.dart';
@@ -567,7 +568,11 @@ class ZipMushafPackageImporter {
     MushafZipManifest manifest;
     try {
       final decoded = jsonDecode(utf8.decode(metaBytes)) as Map;
-      manifest = MushafZipManifest.fromJson(Map<String, dynamic>.from(decoded));
+      final migrated =
+          migrateMushafManifestMap(Map<String, dynamic>.from(decoded));
+      manifest = MushafZipManifest.fromJson(migrated);
+    } on ValidationError {
+      rethrow;
     } catch (_) {
       throw const ValidationError(
         'INVALID_MANIFEST_JSON',
@@ -633,7 +638,13 @@ class ZipMushafPackageImporter {
         RemotePagePointer ptr;
         try {
           final decoded = jsonDecode(utf8.decode(entries[key]!)) as Map;
-          ptr = RemotePagePointer.fromJson(Map<String, dynamic>.from(decoded));
+          final migrated = migrateRemotePagePointerMap(
+            Map<String, dynamic>.from(decoded),
+            key: key,
+          );
+          ptr = RemotePagePointer.fromJson(migrated);
+        } on ValidationError {
+          rethrow;
         } catch (_) {
           throw ValidationError(
               'INVALID_REMOTE_PAGE_POINTER', 'ملف JSON غير صالح: $key');
@@ -671,7 +682,12 @@ class ZipMushafPackageImporter {
     for (final key in maskKeys) {
       try {
         final decoded = jsonDecode(utf8.decode(entries[key]!)) as Map;
-        rawPages.add(Map<String, dynamic>.from(decoded));
+        rawPages.add(migrateRawPageMaskMap(
+          Map<String, dynamic>.from(decoded),
+          key: key,
+        ));
+      } on ValidationError {
+        rethrow;
       } catch (_) {
         throw ValidationError('INVALID_MASK_JSON', 'ملف القناع غير صالح: $key');
       }
@@ -758,6 +774,7 @@ class ZipMushafPackageImporter {
       standardLinesPerPage: manifest.standardLinesPerPage,
       defaultDimensions: manifest.defaultDimensions,
       pagesDelivery: manifest.pagesDelivery,
+      release: manifest.release,
       spreadParity: manifest.spreadParity,
       isPageAyahAligned: manifest.isPageAyahAligned,
     );
@@ -774,10 +791,17 @@ class ZipMushafPackageImporter {
       coverBytes: coverBytes,
     );
 
+    final localPagesSizeBytes = localPageFiles?.fold<int>(
+          0,
+          (sum, f) => sum + f.bytes.length,
+        ) ??
+        0;
+
     final now = DateTime.now().millisecondsSinceEpoch;
     final record = await _mushafRepo.create(MushafRecord(
       id: _uuid.v4(),
       slug: finalManifest.slug,
+      schemaVersion: finalManifest.schemaVersion,
       title: finalManifest.title,
       titleEn: finalManifest.titleEn,
       description: finalManifest.description,
@@ -788,6 +812,13 @@ class ZipMushafPackageImporter {
       standardLinesPerPage: finalManifest.standardLinesPerPage,
       defaultDimensions: finalManifest.defaultDimensions,
       pagesDelivery: finalManifest.pagesDelivery,
+      release: finalManifest.release,
+      localPagesStatus:
+          finalManifest.pagesDelivery == 'local' ? 'complete' : 'none',
+      localPagesCount:
+          finalManifest.pagesDelivery == 'local' ? finalManifest.pageCount : 0,
+      localPagesSizeBytes: localPagesSizeBytes,
+      downloadedAt: finalManifest.pagesDelivery == 'local' ? now : null,
       spreadParity: finalManifest.spreadParity,
       isPageAyahAligned: finalManifest.isPageAyahAligned,
       hasCoverImage: hasCoverImage,

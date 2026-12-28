@@ -166,6 +166,7 @@ DeckUnitLabels getDeckUnitLabels(PartitionConfig? config) {
 class MushafRecord {
   final String id;
   final String slug;
+  final String schemaVersion;
   final String title;
   final String? titleEn;
   final String? description;
@@ -176,6 +177,11 @@ class MushafRecord {
   final int standardLinesPerPage;
   final PageDimensions defaultDimensions;
   final String pagesDelivery;
+  final MushafReleaseInfo? release;
+  final String localPagesStatus; // 'none' | 'downloading' | 'complete'
+  final int localPagesCount;
+  final int localPagesSizeBytes;
+  final int? downloadedAt;
   final String spreadParity;
   final bool isPageAyahAligned;
   final bool hasCoverImage;
@@ -185,6 +191,7 @@ class MushafRecord {
   const MushafRecord({
     required this.id,
     required this.slug,
+    this.schemaVersion = '1.0',
     required this.title,
     this.titleEn,
     this.description,
@@ -195,12 +202,60 @@ class MushafRecord {
     required this.standardLinesPerPage,
     required this.defaultDimensions,
     required this.pagesDelivery,
+    this.release,
+    this.localPagesStatus = 'none',
+    this.localPagesCount = 0,
+    this.localPagesSizeBytes = 0,
+    this.downloadedAt,
     required this.spreadParity,
     required this.isPageAyahAligned,
     required this.hasCoverImage,
     required this.createdAt,
     required this.updatedAt,
   });
+
+  MushafRecord copyWith({
+    String? schemaVersion,
+    String? title,
+    String? titleEn,
+    String? description,
+    Map<String, dynamic>? attribution,
+    MushafReleaseInfo? release,
+    bool clearRelease = false,
+    String? localPagesStatus,
+    int? localPagesCount,
+    int? localPagesSizeBytes,
+    int? downloadedAt,
+    bool clearDownloadedAt = false,
+    bool? hasCoverImage,
+    int? updatedAt,
+  }) {
+    return MushafRecord(
+      id: id,
+      slug: slug,
+      schemaVersion: schemaVersion ?? this.schemaVersion,
+      title: title ?? this.title,
+      titleEn: titleEn ?? this.titleEn,
+      description: description ?? this.description,
+      attribution: attribution ?? this.attribution,
+      riwayah: riwayah,
+      numberingScheme: numberingScheme,
+      pageCount: pageCount,
+      standardLinesPerPage: standardLinesPerPage,
+      defaultDimensions: defaultDimensions,
+      pagesDelivery: pagesDelivery,
+      release: clearRelease ? null : (release ?? this.release),
+      localPagesStatus: localPagesStatus ?? this.localPagesStatus,
+      localPagesCount: localPagesCount ?? this.localPagesCount,
+      localPagesSizeBytes: localPagesSizeBytes ?? this.localPagesSizeBytes,
+      downloadedAt: clearDownloadedAt ? null : (downloadedAt ?? this.downloadedAt),
+      spreadParity: spreadParity,
+      isPageAyahAligned: isPageAyahAligned,
+      hasCoverImage: hasCoverImage ?? this.hasCoverImage,
+      createdAt: createdAt,
+      updatedAt: updatedAt ?? this.updatedAt,
+    );
+  }
 }
 
 class Deck {
@@ -402,6 +457,8 @@ class RevealDefaults {
 class UserSettings {
   final String id;
   final String language;
+  final String themeMode; // 'light' | 'dark' | 'system'
+  final bool hasSeededBuiltInMushafs;
   final MushafDiskCacheSettings mushafCache;
   final String timezone;
   final int dayRolloverHour;
@@ -422,6 +479,8 @@ class UserSettings {
   const UserSettings({
     required this.id,
     this.language = 'ar',
+    this.themeMode = 'light',
+    this.hasSeededBuiltInMushafs = false,
     this.mushafCache = const MushafDiskCacheSettings(),
     this.timezone = 'Africa/Algiers',
     this.dayRolloverHour = 4,
@@ -463,6 +522,8 @@ class UserSettings {
   UserSettings copyWith({
     String? id,
     String? language,
+    String? themeMode,
+    bool? hasSeededBuiltInMushafs,
     MushafDiskCacheSettings? mushafCache,
     String? timezone,
     int? dayRolloverHour,
@@ -483,6 +544,9 @@ class UserSettings {
     return UserSettings(
       id: id ?? this.id,
       language: language ?? this.language,
+      themeMode: themeMode ?? this.themeMode,
+      hasSeededBuiltInMushafs:
+          hasSeededBuiltInMushafs ?? this.hasSeededBuiltInMushafs,
       mushafCache: mushafCache ?? this.mushafCache,
       timezone: timezone ?? this.timezone,
       dayRolloverHour: dayRolloverHour ?? this.dayRolloverHour,

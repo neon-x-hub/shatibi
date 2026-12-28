@@ -99,6 +99,7 @@ abstract class MushafRepository {
   Future<MushafRecord?> findById(String id);
   Future<MushafRecord?> findBySlug(String slug);
   Future<List<MushafRecord>> findAll();
+  Future<MushafRecord?> update(MushafRecord record);
   Future<bool> delete(String id);
 }
 
@@ -119,6 +120,7 @@ abstract class MushafBookmarkRepository {
   Future<MushafBookmark?> findById(String id);
   Future<List<MushafBookmark>> findByMushafId(String mushafId);
   Future<bool> delete(String id);
+  Future<int> deleteByMushafId(String mushafId);
 }
 
 class RepositoryBundle {
@@ -142,6 +144,7 @@ class RepositoryBundle {
 }
 
 abstract class MushafPackageStore {
+  Future<MushafZipManifest?> getManifest(String slug);
   Future<CanonicalMushafPageMask> getMask(String slug, int canonicalPage);
   Future<List<MushafPageSummaryEntry>> getPageSummary(String slug);
   Future<Map<String, List<MushafAyahSlice>>> getSurahAyahMap(String slug);
@@ -149,6 +152,16 @@ abstract class MushafPackageStore {
   Future<Uint8List?> readCoverImage(String slug);
   Future<({String filePath, String contentType})?> resolveLocalPageFile(
       String slug, int canonicalPage);
+  Future<List<({int canonicalPage, String filePath, int sizeBytes})>>
+      listLocalPageFiles(String slug);
+  Future<int> deleteLocalPageFiles(String slug);
+  Future<void> deletePackage(String slug);
+  Future<void> updateManifestAndPointers({
+    required String slug,
+    required MushafZipManifest manifest,
+    Map<String, RemotePagePointer>? remotePointers,
+    Uint8List? coverBytes,
+  });
   Future<void> writePackage({
     required String slug,
     required MushafZipManifest manifest,

@@ -12,6 +12,44 @@ export type { ShatibiDataHeader, StorageMedium, StorageVerificationResult };
 
 export const DATA_HEADER_FILENAME = 'shatibi.data.json';
 export const BOOTSTRAP_PATHS_FILENAME = '.shatibi-paths.json';
+export const CURRENT_DATA_SCHEMA_VERSION = 1;
+export const SUPPORTED_DATA_SCHEMA_MIN = 1;
+export const SUPPORTED_DATA_SCHEMA_MAX = 1;
+
+export function parseAndMigrateDataHeader(
+  raw: unknown,
+  expectedMedium: StorageMedium
+): { header: ShatibiDataHeader | null; error?: string; warning?: string } {
+  if (!raw || typeof raw !== 'object' || Array.isArray(raw)) {
+    return { header: null, error: `ملف التعريف ${DATA_HEADER_FILENAME} غير صالح.` };
+  }
+  const parsed = raw as Partial<ShatibiDataHeader>;
+  if (parsed.app !== 'shatibi') {
+    return { header: null, error: `ملف التعريف ${DATA_HEADER_FILENAME} لا يخص تطبيق الشاطبي.` };
+  }
+  const version = typeof parsed.schemaVersion === 'number' ? parsed.schemaVersion : 1;
+  if (version < SUPPORTED_DATA_SCHEMA_MIN || version > SUPPORTED_DATA_SCHEMA_MAX) {
+    return {
+      header: null,
+      error: `إصدار مخطط البيانات غير مدعوم: ${String(parsed.schemaVersion)} (المدعوم: v${SUPPORTED_DATA_SCHEMA_MIN}–v${SUPPORTED_DATA_SCHEMA_MAX}).`,
+    };
+  }
+  if (parsed.storageMedium && parsed.storageMedium !== expectedMedium) {
+    return {
+      header: null,
+      error: `وسيط التخزين في المجلد (${parsed.storageMedium}) لا يطابق المزوّد الحالي (${expectedMedium}).`,
+    };
+  }
+  return {
+    header: {
+      app: 'shatibi',
+      schemaVersion: CURRENT_DATA_SCHEMA_VERSION,
+      storageMedium: parsed.storageMedium ?? expectedMedium,
+      createdAt: typeof parsed.createdAt === 'number' ? parsed.createdAt : Date.now(),
+      updatedAt: typeof parsed.updatedAt === 'number' ? parsed.updatedAt : Date.now(),
+    },
+  };
+}
 
 export const SEGMON_COLLECTION_NAMES = [
   'decks',
@@ -213,23 +251,12 @@ export class SegmonStorageVerifier implements StorageMediumVerifier {
       const headerPath = path.join(targetPath, DATA_HEADER_FILENAME);
       try {
         const rawHeader = await fs.readFile(headerPath, 'utf8');
-        const parsed = JSON.parse(rawHeader) as Partial<ShatibiDataHeader>;
-        if (parsed.app !== 'shatibi') {
-          errors.push(`ملف التعريف ${DATA_HEADER_FILENAME} لا يخص تطبيق الشاطبي.`);
-        } else if (parsed.schemaVersion !== 1) {
-          errors.push(`إصدار مخطط البيانات غير مدعوم: ${String(parsed.schemaVersion)}`);
-        } else if (parsed.storageMedium && parsed.storageMedium !== this.medium) {
-          errors.push(
-            `وسيط التخزين في المجلد (${parsed.storageMedium}) لا يطابق المزوّد الحالي (${this.medium}).`
-          );
-        } else {
-          header = {
-            app: 'shatibi',
-            schemaVersion: 1,
-            storageMedium: parsed.storageMedium ?? this.medium,
-            createdAt: typeof parsed.createdAt === 'number' ? parsed.createdAt : Date.now(),
-            updatedAt: typeof parsed.updatedAt === 'number' ? parsed.updatedAt : Date.now(),
-          };
+        const migrated = parseAndMigrateDataHeader(JSON.parse(rawHeader), this.medium);
+        if (migrated.error) {
+          errors.push(migrated.error);
+        } else if (migrated.header) {
+          header = migrated.header;
+          if (migrated.warning) warnings.push(migrated.warning);
         }
       } catch (err) {
         const code = (err as NodeJS.ErrnoException)?.code;
