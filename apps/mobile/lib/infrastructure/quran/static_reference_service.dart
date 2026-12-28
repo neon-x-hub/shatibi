@@ -3,6 +3,58 @@ import 'package:flutter/services.dart';
 import '../../domain/quran/types.dart';
 import '../../domain/storage/provider.dart';
 
+class MushafSearchResult {
+  final String matchType; // 'page' | 'reference' | 'surah' | 'ayah'
+  final int surah;
+  final int ayah;
+  final String surahNameAr;
+  final int canonicalPage;
+  final String textAr;
+
+  const MushafSearchResult({
+    required this.matchType,
+    required this.surah,
+    required this.ayah,
+    required this.surahNameAr,
+    required this.canonicalPage,
+    required this.textAr,
+  });
+}
+
+final _arabicDiacriticsRe =
+    RegExp(r'[\u0610-\u061A\u064B-\u065F\u0670\u06D6-\u06ED\u0640]');
+
+String normalizeArabicForSearch(String input) {
+  return input
+      .replaceAll(_arabicDiacriticsRe, '')
+      .replaceAll(RegExp(r'[أإآٱ]'), 'ا')
+      .replaceAll('ى', 'ي')
+      .replaceAll('ة', 'ه')
+      .replaceAll('ؤ', 'و')
+      .replaceAll('ئ', 'ي')
+      .replaceAll(RegExp(r'[^\u0621-\u064A0-9\s:]'), ' ')
+      .replaceAll(RegExp(r'\s+'), ' ')
+      .trim();
+}
+
+class _SearchIndexEntry {
+  final int kufiSurah;
+  final int kufiAyah;
+  final String surahNameAr;
+  final String surahNameNorm;
+  final String textAr;
+  final String textNorm;
+
+  const _SearchIndexEntry({
+    required this.kufiSurah,
+    required this.kufiAyah,
+    required this.surahNameAr,
+    required this.surahNameNorm,
+    required this.textAr,
+    required this.textNorm,
+  });
+}
+
 class StaticQuranReferenceService {
   final MushafRepository _mushafRepo;
   final MushafPackageStore _packageStore;
@@ -12,6 +64,7 @@ class StaticQuranReferenceService {
   final Map<AyahNumberingScheme, Map<String, dynamic>> _toKufi = {};
   final Map<AyahNumberingScheme, Map<String, dynamic>> _fromKufi = {};
   List<Map<String, dynamic>>? _kufiSurahs;
+  List<_SearchIndexEntry>? _searchIndex;
   final Map<String, Map<String, List<MushafAyahSlice>>> _mushafMapCache = {};
   bool _initialized = false;
 
@@ -204,4 +257,217 @@ class StaticQuranReferenceService {
       slices: slices,
     );
   }
+
+  Future<List<_SearchIndexEntry>> _ensureSearchIndex() async {
+    await ensureInitialized();
+    final existing = _searchIndex;
+    if (existing != null) return existing;
+
+    final entries = <_SearchIndexEntry>[];
+    for (final surah in _kufiSurahs ?? const <Map<String, dynamic>>[]) {
+      final sId = (surah['id'] as num).toInt();
+      final sName = (surah['name'] as String?) ?? '';
+      final sNameNorm = normalizeArabicForSearch(sName);
+      final verses = (surah['verses'] as List?) ?? const [];
+      for (final v in verses) {
+        final vm = v as Map;
+        final aId = (vm['id'] as num).toInt();
+        final text = (vm['text'] as String?) ?? '';
+        entries.add(_SearchIndexEntry(
+          kufiSurah: sId,
+          kufiAyah: aId,
+          surahNameAr: sName,
+          surahNameNorm: sNameNorm,
+          textAr: text,
+          textNorm: normalizeArabicForSearch(text),
+        ));
+      }
+    }
+    _searchIndex = entries;
+    return entries;
+  }
+
+  Future<({List<MushafSearchResult> results, int totalMatches})> searchInMushaf(
+    String mushafId,
+    String rawQuery, {
+    int limit = 30,
+  }) async {
+    final trimmed = rawQuery.trim();
+    if (trimmed.isEmpty) {
+      return (results: const <MushafSearchResult>[], totalMatches: 0);
+    }
+
+    final mushaf = await _mushafRepo.findById(mushafId);
+    if (mushaf == null) {
+      return (results: const <MushafSearchResult>[], totalMatches: 0);
+    }
+
+    final index = await _ensureSearchIndex();
+    final results = <MushafSearchResult>[];
+    final seen = <String>{};
+    final maxResults = limit.clamp(1, 50);
+
+    Future<void> pushResolved(
+      String matchType,
+      int kufiSurah,
+      int kufiAyah,
+      String surahNameAr,
+      String textAr,
+    ) async {
+      final loc = await resolveAyahInMushaf(
+        mushafId,
+        QualifiedAyahRef(
+          scheme: AyahNumberingScheme.kufi,
+          surah: kufiSurah,
+          ayah: kufiAyah,
+        ),
+      );
+      if (loc == null || loc.slices.isEmpty) return;
+      final page = loc.slices.first.canonicalPage;
+      final dedup = '$matchType:${loc.surah}:${loc.ayah}:$page';
+      if (!seen.add(dedup)) return;
+      results.add(MushafSearchResult(
+        matchType: matchType,
+        surah: loc.surah,
+        ayah: loc.ayah,
+        surahNameAr: surahNameAr,
+        canonicalPage: page,
+        textAr: textAr,
+      ));
+    }
+
+    // 1. Page number query
+    final pageMatch = RegExp(r'^(?:ص|صفحة)?\s*(\d{1,3})$').firstMatch(trimmed);
+    if (pageMatch != null) {
+      final pageNum = int.tryParse(pageMatch.group(1)!);
+      if (pageNum != null && pageNum >= 1 && pageNum <= mushaf.pageCount) {
+        results.add(MushafSearchResult(
+          matchType: 'page',
+          surah: 0,
+          ayah: 0,
+          surahNameAr: 'صفحة $pageNum',
+          canonicalPage: pageNum,
+          textAr: 'الانتقال مباشرةً إلى الصفحة $pageNum من ${mushaf.pageCount}',
+        ));
+      }
+    }
+
+    // 2. Direct reference "2:255"
+    final refMatch =
+        RegExp(r'^(\d{1,3})\s*[:：]\s*(\d{1,3})$').firstMatch(trimmed);
+    if (refMatch != null) {
+      final sNum = int.parse(refMatch.group(1)!);
+      final aNum = int.parse(refMatch.group(2)!);
+      if (sNum >= 1 && sNum <= (_kufiSurahs?.length ?? 0)) {
+        final sData = _kufiSurahs![sNum - 1];
+        final verses = sData['verses'] as List;
+        if (aNum >= 1 && aNum <= verses.length) {
+          final text = (verses[aNum - 1] as Map)['text'] as String? ?? '';
+          await pushResolved(
+            'reference',
+            sNum,
+            aNum,
+            sData['name'] as String? ?? '',
+            text,
+          );
+        }
+      }
+    }
+
+    final normQuery = normalizeArabicForSearch(trimmed);
+    if (normQuery.isEmpty) {
+      final capped = results.take(maxResults).toList();
+      return (results: capped, totalMatches: results.length);
+    }
+
+    // 3. "<SurahName> <AyahNum>"
+    final surahAyahMatch = RegExp(r'^(.+?)\s+(\d{1,3})$').firstMatch(normQuery);
+    if (surahAyahMatch != null) {
+      final sQuery =
+          surahAyahMatch.group(1)!.replaceFirst(RegExp(r'^سوره\s+'), '').trim();
+      final aNum = int.parse(surahAyahMatch.group(2)!);
+      if (sQuery.length >= 2) {
+        for (final s in _kufiSurahs ?? const <Map<String, dynamic>>[]) {
+          final sName = s['name'] as String? ?? '';
+          final sNorm = normalizeArabicForSearch(sName);
+          if (sNorm == sQuery || sNorm.contains(sQuery)) {
+            final verses = s['verses'] as List;
+            if (aNum >= 1 && aNum <= verses.length) {
+              final text = (verses[aNum - 1] as Map)['text'] as String? ?? '';
+              await pushResolved(
+                'reference',
+                (s['id'] as num).toInt(),
+                aNum,
+                sName,
+                text,
+              );
+            }
+          }
+        }
+      }
+    }
+
+    // 4. Surah name jump
+    final cleanSurahQuery =
+        normQuery.replaceFirst(RegExp(r'^سوره\s+'), '').trim();
+    if (cleanSurahQuery.length >= 2) {
+      for (final s in _kufiSurahs ?? const <Map<String, dynamic>>[]) {
+        final sName = s['name'] as String? ?? '';
+        final sNorm = normalizeArabicForSearch(sName);
+        if (sNorm.contains(cleanSurahQuery)) {
+          final verses = s['verses'] as List;
+          final firstText =
+              verses.isNotEmpty ? (verses.first as Map)['text'] as String? ?? '' : '';
+          await pushResolved(
+            'surah',
+            (s['id'] as num).toInt(),
+            1,
+            sName,
+            firstText,
+          );
+          if (results.length >= maxResults) break;
+        }
+      }
+    }
+
+    // 5. Ayah text search
+    final tokens = normQuery.split(' ').where((t) => t.isNotEmpty).toList();
+    if (tokens.isNotEmpty && normQuery.length >= 2) {
+      final scored = <({int score, _SearchIndexEntry entry})>[];
+      for (final entry in index) {
+        if (entry.textNorm.contains(normQuery)) {
+          scored.add((score: 2, entry: entry));
+        } else if (tokens.length > 1 &&
+            tokens.every((tok) => entry.textNorm.includesOrContains(tok))) {
+          scored.add((score: 1, entry: entry));
+        }
+      }
+      scored.sort((a, b) {
+        final cmpScore = b.score.compareTo(a.score);
+        if (cmpScore != 0) return cmpScore;
+        final cmpSurah = a.entry.kufiSurah.compareTo(b.entry.kufiSurah);
+        if (cmpSurah != 0) return cmpSurah;
+        return a.entry.kufiAyah.compareTo(b.entry.kufiAyah);
+      });
+
+      final totalMatches = results.length + scored.length;
+      for (final item in scored) {
+        if (results.length >= maxResults) break;
+        await pushResolved(
+          'ayah',
+          item.entry.kufiSurah,
+          item.entry.kufiAyah,
+          item.entry.surahNameAr,
+          item.entry.textAr,
+        );
+      }
+      return (results: results.take(maxResults).toList(), totalMatches: totalMatches);
+    }
+
+    return (results: results.take(maxResults).toList(), totalMatches: results.length);
+  }
+}
+
+extension _StringSearchExt on String {
+  bool includesOrContains(String token) => contains(token);
 }

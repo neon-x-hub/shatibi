@@ -5,6 +5,7 @@ export interface MushafPageRenderPayload {
   mushafId: string;
   canonicalPage: number;
   imageUrl: string;
+  assetKind?: 'svg' | 'raster';
   mask: CanonicalMushafPageMask;
 }
 

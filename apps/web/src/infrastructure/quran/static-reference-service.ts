@@ -60,9 +60,43 @@ interface ReverseMapFile {
   >;
 }
 
+export interface MushafSearchResult {
+  matchType: 'page' | 'reference' | 'surah' | 'ayah';
+  surah: number;
+  ayah: number;
+  surahNameAr: string;
+  canonicalPage: number;
+  textAr: string;
+}
+
+const ARABIC_DIACRITICS_RE = /[\u0610-\u061A\u064B-\u065F\u0670\u06D6-\u06ED\u0640]/g;
+
+export function normalizeArabicForSearch(input: string): string {
+  return input
+    .replace(ARABIC_DIACRITICS_RE, '')
+    .replace(/[أإآٱ]/g, 'ا')
+    .replace(/ى/g, 'ي')
+    .replace(/ة/g, 'ه')
+    .replace(/ؤ/g, 'و')
+    .replace(/ئ/g, 'ي')
+    .replace(/[^\u0621-\u064A0-9\s:]/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
+interface SearchIndexEntry {
+  kufiSurah: number;
+  kufiAyah: number;
+  surahNameAr: string;
+  surahNameNorm: string;
+  textAr: string;
+  textNorm: string;
+}
+
 export class StaticQuranReferenceService implements QuranReferenceService {
   private surahCountsCache = new Map<AyahNumberingScheme, Record<string, number>>();
   private kufiTextCache: RawQuranJsonSurah[] | null = null;
+  private searchIndexCache: SearchIndexEntry[] | null = null;
   private toKufiCache = new Map<AyahNumberingScheme, ReverseMapFile>();
   private fromKufiCache = new Map<AyahNumberingScheme, ForwardMapFile>();
   private mushafMapCache = new Map<string, Record<string, MushafAyahLocation['slices']>>();
@@ -307,5 +341,162 @@ export class StaticQuranReferenceService implements QuranReferenceService {
       endPage: maxPage,
       ayahLocations,
     };
+  }
+
+  private async ensureSearchIndex(): Promise<SearchIndexEntry[]> {
+    await this.ensureInitialized();
+    if (this.searchIndexCache) return this.searchIndexCache;
+
+    const entries: SearchIndexEntry[] = [];
+    for (const surah of this.kufiTextCache ?? []) {
+      const surahNameNorm = normalizeArabicForSearch(surah.name);
+      for (const verse of surah.verses) {
+        entries.push({
+          kufiSurah: surah.id,
+          kufiAyah: verse.id,
+          surahNameAr: surah.name,
+          surahNameNorm,
+          textAr: verse.text,
+          textNorm: normalizeArabicForSearch(verse.text),
+        });
+      }
+    }
+    this.searchIndexCache = entries;
+    return entries;
+  }
+
+  async searchInMushaf(
+    mushafId: string,
+    rawQuery: string,
+    limit = 30
+  ): Promise<{ results: MushafSearchResult[]; totalMatches: number }> {
+    const trimmed = rawQuery.trim();
+    if (!trimmed) return { results: [], totalMatches: 0 };
+
+    const mushaf = await this.mushafRepo.findById(mushafId);
+    if (!mushaf) return { results: [], totalMatches: 0 };
+
+    const index = await this.ensureSearchIndex();
+    const results: MushafSearchResult[] = [];
+    const seenKeys = new Set<string>();
+    const maxResults = Math.max(1, Math.min(50, limit));
+
+    const pushResolved = async (
+      matchType: MushafSearchResult['matchType'],
+      kufiSurah: number,
+      kufiAyah: number,
+      surahNameAr: string,
+      textAr: string
+    ) => {
+      const loc = await this.resolveAyahInMushaf(mushafId, {
+        scheme: 'kufi',
+        surah: kufiSurah,
+        ayah: kufiAyah,
+      });
+      if (!loc || loc.slices.length === 0) return;
+      const dedupKey = `${matchType}:${loc.surah}:${loc.ayah}:${loc.slices[0].canonicalPage}`;
+      if (seenKeys.has(dedupKey)) return;
+      seenKeys.add(dedupKey);
+      results.push({
+        matchType,
+        surah: loc.surah,
+        ayah: loc.ayah,
+        surahNameAr,
+        canonicalPage: loc.slices[0].canonicalPage,
+        textAr,
+      });
+    };
+
+    // 1. Page number query e.g. "250" or "ص 250"
+    const pageMatch = /^(?:ص|صفحة)?\s*(\d{1,3})$/.exec(trimmed);
+    if (pageMatch) {
+      const pageNum = Number(pageMatch[1]);
+      if (pageNum >= 1 && pageNum <= mushaf.pageCount) {
+        results.push({
+          matchType: 'page',
+          surah: 0,
+          ayah: 0,
+          surahNameAr: `صفحة ${pageNum}`,
+          canonicalPage: pageNum,
+          textAr: `الانتقال مباشرةً إلى الصفحة ${pageNum} من ${mushaf.pageCount}`,
+        });
+      }
+    }
+
+    // 2. Direct numeric reference "2:255"
+    const refMatch = /^(\d{1,3})\s*[:：]\s*(\d{1,3})$/.exec(trimmed);
+    if (refMatch) {
+      const sNum = Number(refMatch[1]);
+      const aNum = Number(refMatch[2]);
+      const surahData = this.kufiTextCache?.[sNum - 1];
+      const verseText = surahData?.verses[aNum - 1]?.text;
+      if (surahData && verseText) {
+        await pushResolved('reference', sNum, aNum, surahData.name, verseText);
+      }
+    }
+
+    const normQuery = normalizeArabicForSearch(trimmed);
+    if (!normQuery) {
+      return { results: results.slice(0, maxResults), totalMatches: results.length };
+    }
+
+    // 3. "<SurahName> <AyahNum>" e.g. "البقرة 255"
+    const surahAyahMatch = /^(.+?)\s+(\d{1,3})$/.exec(normQuery);
+    if (surahAyahMatch) {
+      const sQuery = surahAyahMatch[1].replace(/^سوره\s+/, '').trim();
+      const aNum = Number(surahAyahMatch[2]);
+      if (sQuery.length >= 2) {
+        for (const s of this.kufiTextCache ?? []) {
+          const sNorm = normalizeArabicForSearch(s.name);
+          if (sNorm === sQuery || sNorm.includes(sQuery)) {
+            const verseText = s.verses[aNum - 1]?.text;
+            if (verseText) {
+              await pushResolved('reference', s.id, aNum, s.name, verseText);
+            }
+          }
+        }
+      }
+    }
+
+    // 4. Surah name jump
+    const cleanSurahQuery = normQuery.replace(/^سوره\s+/, '').trim();
+    if (cleanSurahQuery.length >= 2) {
+      for (const s of this.kufiTextCache ?? []) {
+        const sNorm = normalizeArabicForSearch(s.name);
+        if (sNorm.includes(cleanSurahQuery)) {
+          await pushResolved('surah', s.id, 1, s.name, s.verses[0]?.text ?? '');
+          if (results.length >= maxResults) break;
+        }
+      }
+    }
+
+    // 5. Ayah text search (exact phrase ranked ahead of multi-token match)
+    const tokens = normQuery.split(' ').filter((t) => t.length > 0);
+    if (tokens.length > 0 && normQuery.length >= 2) {
+      const scored: Array<{ score: number; entry: SearchIndexEntry }> = [];
+      for (const entry of index) {
+        if (entry.textNorm.includes(normQuery)) {
+          scored.push({ score: 2, entry });
+        } else if (tokens.length > 1 && tokens.every((tok) => entry.textNorm.includes(tok))) {
+          scored.push({ score: 1, entry });
+        }
+      }
+      scored.sort((a, b) => b.score - a.score || a.entry.kufiSurah - b.entry.kufiSurah || a.entry.kufiAyah - b.entry.kufiAyah);
+
+      const totalMatches = results.length + scored.length;
+      for (const item of scored) {
+        if (results.length >= maxResults) break;
+        await pushResolved(
+          'ayah',
+          item.entry.kufiSurah,
+          item.entry.kufiAyah,
+          item.entry.surahNameAr,
+          item.entry.textAr
+        );
+      }
+      return { results: results.slice(0, maxResults), totalMatches };
+    }
+
+    return { results: results.slice(0, maxResults), totalMatches: results.length };
   }
 }

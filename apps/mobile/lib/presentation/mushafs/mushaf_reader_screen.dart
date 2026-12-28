@@ -7,6 +7,7 @@ import '../../app/theme.dart';
 import '../../domain/content/providers.dart';
 import '../../domain/deck/entities.dart';
 import '../../domain/quran/mask_schema.dart';
+import '../../infrastructure/quran/static_reference_service.dart';
 import '../shared/ayah_info_sheet.dart';
 import '../shared/grouped_picker_sheet.dart';
 import '../shared/mushaf_ui_pickers.dart';
@@ -45,6 +46,13 @@ class _MushafReaderScreenState extends State<MushafReaderScreen> {
   final Map<int, Future<ResolvedPageVisual>> _pageFutures = {};
   Timer? _savePageTimer;
 
+  bool _searchOpen = false;
+  final TextEditingController _searchController = TextEditingController();
+  Timer? _searchDebounce;
+  bool _searching = false;
+  List<MushafSearchResult> _searchResults = const [];
+  int _searchTotalMatches = 0;
+
   @override
   void initState() {
     super.initState();
@@ -79,11 +87,47 @@ class _MushafReaderScreenState extends State<MushafReaderScreen> {
   @override
   void dispose() {
     _savePageTimer?.cancel();
+    _searchDebounce?.cancel();
+    _searchController.dispose();
     _persistLastPageNow(_currentPage);
     _transformController.removeListener(_onTransformChanged);
     _transformController.dispose();
     _pageController.dispose();
     super.dispose();
+  }
+
+  void _onSearchQueryChanged(String value) {
+    _searchDebounce?.cancel();
+    final trimmed = value.trim();
+    if (trimmed.isEmpty) {
+      setState(() {
+        _searching = false;
+        _searchResults = const [];
+        _searchTotalMatches = 0;
+      });
+      return;
+    }
+    setState(() => _searching = true);
+    _searchDebounce = Timer(const Duration(milliseconds: 180), () async {
+      final res = await widget.container.refService
+          .searchInMushaf(widget.mushaf.id, trimmed, limit: 30);
+      if (!mounted || _searchController.text.trim() != trimmed) return;
+      setState(() {
+        _searching = false;
+        _searchResults = res.results;
+        _searchTotalMatches = res.totalMatches;
+      });
+    });
+  }
+
+  void _closeSearch() {
+    setState(() {
+      _searchOpen = false;
+      _searching = false;
+      _searchResults = const [];
+      _searchTotalMatches = 0;
+    });
+    _searchController.clear();
   }
 
   void _onTransformChanged() {
@@ -113,12 +157,12 @@ class _MushafReaderScreenState extends State<MushafReaderScreen> {
     );
   }
 
-  void _goToPage(int page) {
+  void _goToPage(int page, {String? highlightAyahKey}) {
     final clamped = page.clamp(1, widget.mushaf.pageCount);
     _transformController.value = Matrix4.identity();
     setState(() {
       _currentPage = clamped;
-      _selectedAyahKey = null;
+      _selectedAyahKey = highlightAyahKey;
     });
     _pageController.jumpToPage(clamped - 1);
     _scheduleSaveLastPage(clamped);
@@ -194,7 +238,7 @@ class _MushafReaderScreenState extends State<MushafReaderScreen> {
       context: context,
       isScrollControlled: true,
       showDragHandle: true,
-      backgroundColor: ShatibiColors.surface,
+      backgroundColor: context.shatibiColors.surface,
       builder: (_) => AyahInfoSheet(
         container: widget.container,
         mushaf: widget.mushaf,
@@ -239,8 +283,9 @@ class _MushafReaderScreenState extends State<MushafReaderScreen> {
       context: context,
       isScrollControlled: true,
       showDragHandle: true,
-      backgroundColor: ShatibiColors.surface,
+      backgroundColor: context.shatibiColors.surface,
       builder: (ctx) {
+        final colors = ctx.shatibiColors;
         return StatefulBuilder(builder: (ctx, setSheetState) {
           return DefaultTabController(
             length: 3,
@@ -276,10 +321,10 @@ class _MushafReaderScreenState extends State<MushafReaderScreen> {
                     ),
                   ),
                   const SizedBox(height: 8),
-                  const TabBar(
-                    labelColor: ShatibiColors.primary,
-                    indicatorColor: ShatibiColors.primary,
-                    tabs: [
+                  TabBar(
+                    labelColor: colors.primary,
+                    indicatorColor: colors.primary,
+                    tabs: const [
                       Tab(text: 'السور'),
                       Tab(text: 'الأحزاب'),
                       Tab(text: 'العلامات'),
@@ -296,12 +341,12 @@ class _MushafReaderScreenState extends State<MushafReaderScreen> {
                             return ListTile(
                               leading: CircleAvatar(
                                 radius: 15,
-                                backgroundColor: ShatibiColors.elevated,
+                                backgroundColor: colors.elevated,
                                 child: Text(
                                   '${s.number}',
-                                  style: const TextStyle(
+                                  style: TextStyle(
                                     fontSize: 12,
-                                    color: ShatibiColors.primary,
+                                    color: colors.primary,
                                     fontWeight: FontWeight.w700,
                                   ),
                                 ),
@@ -337,9 +382,9 @@ class _MushafReaderScreenState extends State<MushafReaderScreen> {
                             Container(
                               padding: const EdgeInsets.all(12),
                               decoration: BoxDecoration(
-                                color: ShatibiColors.elevated,
+                                color: colors.elevated,
                                 borderRadius: BorderRadius.circular(12),
-                                border: Border.all(color: ShatibiColors.border),
+                                border: Border.all(color: colors.border),
                               ),
                               child: Column(
                                 crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -370,12 +415,13 @@ class _MushafReaderScreenState extends State<MushafReaderScreen> {
                             ),
                             const SizedBox(height: 12),
                             if (_bookmarks.isEmpty)
-                              const Padding(
-                                padding: EdgeInsets.symmetric(vertical: 28),
+                              Padding(
+                                padding:
+                                    const EdgeInsets.symmetric(vertical: 28),
                                 child: Text(
                                   'لا توجد علامات مرجعية محفوظة لهذا المصحف.\nيمكنك الضغط مطوّلاً على أي آية لحفظها بوصف مخصّص.',
                                   textAlign: TextAlign.center,
-                                  style: TextStyle(color: ShatibiColors.muted),
+                                  style: TextStyle(color: colors.muted),
                                 ),
                               )
                             else
@@ -388,7 +434,7 @@ class _MushafReaderScreenState extends State<MushafReaderScreen> {
                                           ? LucideIcons.bookmarkCheck
                                           : LucideIcons.bookmark,
                                       size: 20,
-                                      color: ShatibiColors.accent,
+                                      color: colors.accent,
                                     ),
                                     title: Text(
                                       bm.label ?? 'صفحة ${bm.canonicalPage}',
@@ -433,6 +479,7 @@ class _MushafReaderScreenState extends State<MushafReaderScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final colors = context.shatibiColors;
     final isPageBookmarked = _bookmarks
         .any((b) => b.kind == 'page' && b.canonicalPage == _currentPage);
     final bookmarkedKeys = _bookmarks
@@ -445,156 +492,328 @@ class _MushafReaderScreenState extends State<MushafReaderScreen> {
         .toSet();
 
     return Scaffold(
+      resizeToAvoidBottomInset: false,
       appBar: AppBar(
-        title: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Text(
-              widget.mushaf.title,
-              maxLines: 1,
-              overflow: TextOverflow.ellipsis,
-            ),
-            Text(
-              'صفحة $_currentPage من ${widget.mushaf.pageCount} • اضغط مطوّلاً على الآية للتفسير',
-              style: Theme.of(context).textTheme.bodySmall,
-              maxLines: 1,
-              overflow: TextOverflow.ellipsis,
-            ),
-          ],
-        ),
-        actions: [
-          IconButton(
-            icon: Icon(
-              _fitMode == 'fill_screen'
-                  ? LucideIcons.maximize
-                  : LucideIcons.scan,
-              size: 20,
-            ),
-            tooltip: 'وضع عرض الصفحة',
-            onPressed: _selectFitMode,
-          ),
-          IconButton(
-            icon: Icon(
-              isPageBookmarked
-                  ? LucideIcons.bookmarkCheck
-                  : LucideIcons.bookmark,
-              size: 20,
-              color: isPageBookmarked ? ShatibiColors.accent : null,
-            ),
-            tooltip: 'علامة سريعة للصفحة',
-            onPressed: _togglePageBookmarkQuick,
-          ),
-          IconButton(
-            icon: const Icon(LucideIcons.bookOpen, size: 20),
-            tooltip: 'فهرس السور والأحزاب والعلامات',
-            onPressed: _showNavigationSheet,
-          ),
-        ],
-      ),
-      body: Column(
-        children: [
-          Expanded(
-            child: PageView.builder(
-              controller: _pageController,
-              physics: _isZoomed
-                  ? const NeverScrollableScrollPhysics()
-                  : const PageScrollPhysics(),
-              itemCount: widget.mushaf.pageCount,
-              onPageChanged: (index) {
-                final nextPage = index + 1;
-                _transformController.value = Matrix4.identity();
-                setState(() {
-                  _currentPage = nextPage;
-                  _selectedAyahKey = null;
-                });
-                _scheduleSaveLastPage(nextPage);
-              },
-              itemBuilder: (context, index) {
-                final pageNum = index + 1;
-                return FutureBuilder<ResolvedPageVisual>(
-                  future: _getPageVisual(pageNum),
-                  builder: (context, snapshot) {
-                    if (snapshot.connectionState != ConnectionState.done) {
-                      return const Padding(
-                        padding: EdgeInsets.all(10),
-                        child: MushafPageShimmer(),
-                      );
-                    }
-                    if (snapshot.hasError || !snapshot.hasData) {
-                      return Center(
-                        child: Padding(
-                          padding: const EdgeInsets.all(24),
-                          child: Text(
-                            'تعذّر عرض صفحة $pageNum.\n${snapshot.error ?? ""}',
-                            textAlign: TextAlign.center,
-                            style: const TextStyle(color: ShatibiColors.muted),
-                          ),
-                        ),
-                      );
-                    }
-                    return Padding(
-                      padding: _fitMode == 'fill_screen'
-                          ? EdgeInsets.zero
-                          : const EdgeInsets.all(8),
-                      child: InteractiveViewer(
-                        transformationController: _transformController,
-                        minScale: 1.0,
-                        maxScale: 3.5,
-                        panEnabled: _isZoomed,
-                        child: MushafPageCanvas(
-                          visual: snapshot.data!,
-                          fitMode: _fitMode,
-                          bookmarkedAyahKeys: bookmarkedKeys,
-                          selectedAyahKey: _selectedAyahKey,
-                          onAyahHold: (ayah, _) => _openAyahSheet(ayah),
-                        ),
-                      ),
-                    );
-                  },
-                );
-              },
-            ),
-          ),
-          SafeArea(
-            top: false,
-            child: Container(
-              padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 6),
-              decoration: const BoxDecoration(
-                color: ShatibiColors.surface,
-                border: Border(top: BorderSide(color: ShatibiColors.border)),
-              ),
-              child: Row(
+        title: _searchOpen
+            ? TextField(
+                controller: _searchController,
+                autofocus: true,
+                textInputAction: TextInputAction.search,
+                onChanged: _onSearchQueryChanged,
+                decoration: InputDecoration(
+                  hintText: 'ابحث في الآيات أو السور أو 2:255...',
+                  isDense: true,
+                  contentPadding:
+                      const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+                  suffixIcon: _searchController.text.isNotEmpty
+                      ? IconButton(
+                          icon: const Icon(LucideIcons.x, size: 16),
+                          onPressed: () {
+                            _searchController.clear();
+                            _onSearchQueryChanged('');
+                          },
+                        )
+                      : null,
+                ),
+              )
+            : Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  IconButton(
-                    icon: const Icon(LucideIcons.chevronRight, size: 20),
-                    tooltip: 'الصفحة السابقة',
-                    onPressed: _currentPage > 1
-                        ? () => _goToPage(_currentPage - 1)
-                        : null,
+                  Text(
+                    widget.mushaf.title,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
                   ),
-                  Expanded(
-                    child: Slider(
-                      value: _currentPage.toDouble(),
-                      min: 1,
-                      max: widget.mushaf.pageCount.toDouble(),
-                      divisions: widget.mushaf.pageCount > 1
-                          ? widget.mushaf.pageCount - 1
-                          : 1,
-                      activeColor: ShatibiColors.primary,
-                      onChanged: (v) => _goToPage(v.round()),
-                    ),
-                  ),
-                  IconButton(
-                    icon: const Icon(LucideIcons.chevronLeft, size: 20),
-                    tooltip: 'الصفحة التالية',
-                    onPressed: _currentPage < widget.mushaf.pageCount
-                        ? () => _goToPage(_currentPage + 1)
-                        : null,
+                  Text(
+                    'صفحة $_currentPage من ${widget.mushaf.pageCount} • اضغط مطوّلاً على الآية للتفسير',
+                    style: Theme.of(context).textTheme.bodySmall,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
                   ),
                 ],
               ),
-            ),
+        actions: _searchOpen
+            ? [
+                IconButton(
+                  icon: const Icon(LucideIcons.x, size: 20),
+                  tooltip: 'إغلاق البحث',
+                  onPressed: _closeSearch,
+                ),
+              ]
+            : [
+                IconButton(
+                  icon: const Icon(LucideIcons.search, size: 20),
+                  tooltip: 'البحث في المصحف',
+                  onPressed: () => setState(() => _searchOpen = true),
+                ),
+                IconButton(
+                  icon: Icon(
+                    _fitMode == 'fill_screen'
+                        ? LucideIcons.maximize
+                        : LucideIcons.scan,
+                    size: 20,
+                  ),
+                  tooltip: 'وضع عرض الصفحة',
+                  onPressed: _selectFitMode,
+                ),
+                IconButton(
+                  icon: Icon(
+                    isPageBookmarked
+                        ? LucideIcons.bookmarkCheck
+                        : LucideIcons.bookmark,
+                    size: 20,
+                    color: isPageBookmarked ? colors.accent : null,
+                  ),
+                  tooltip: 'علامة سريعة للصفحة',
+                  onPressed: _togglePageBookmarkQuick,
+                ),
+                IconButton(
+                  icon: const Icon(LucideIcons.bookOpen, size: 20),
+                  tooltip: 'فهرس السور والأحزاب والعلامات',
+                  onPressed: _showNavigationSheet,
+                ),
+              ],
+      ),
+      body: Stack(
+        children: [
+          Column(
+            children: [
+              Expanded(
+                child: PageView.builder(
+                  controller: _pageController,
+                  physics: _isZoomed
+                      ? const NeverScrollableScrollPhysics()
+                      : const PageScrollPhysics(),
+                  itemCount: widget.mushaf.pageCount,
+                  onPageChanged: (index) {
+                    final nextPage = index + 1;
+                    _transformController.value = Matrix4.identity();
+                    setState(() {
+                      _currentPage = nextPage;
+                      _selectedAyahKey = null;
+                    });
+                    _scheduleSaveLastPage(nextPage);
+                  },
+                  itemBuilder: (context, index) {
+                    final pageNum = index + 1;
+                    return FutureBuilder<ResolvedPageVisual>(
+                      future: _getPageVisual(pageNum),
+                      builder: (context, snapshot) {
+                        if (snapshot.connectionState != ConnectionState.done) {
+                          return const Padding(
+                            padding: EdgeInsets.all(10),
+                            child: MushafPageShimmer(),
+                          );
+                        }
+                        if (snapshot.hasError || !snapshot.hasData) {
+                          return Center(
+                            child: Padding(
+                              padding: const EdgeInsets.all(24),
+                              child: Text(
+                                'تعذّر عرض صفحة $pageNum.\n${snapshot.error ?? ""}',
+                                textAlign: TextAlign.center,
+                                style: TextStyle(color: colors.muted),
+                              ),
+                            ),
+                          );
+                        }
+                        return Padding(
+                          padding: _fitMode == 'fill_screen'
+                              ? EdgeInsets.zero
+                              : const EdgeInsets.all(8),
+                          child: InteractiveViewer(
+                            transformationController: _transformController,
+                            minScale: 1.0,
+                            maxScale: 3.5,
+                            panEnabled: _isZoomed,
+                            child: MushafPageCanvas(
+                              visual: snapshot.data!,
+                              fitMode: _fitMode,
+                              bookmarkedAyahKeys: bookmarkedKeys,
+                              selectedAyahKey: _selectedAyahKey,
+                              onAyahHold: (ayah, _) => _openAyahSheet(ayah),
+                            ),
+                          ),
+                        );
+                      },
+                    );
+                  },
+                ),
+              ),
+              SafeArea(
+                top: false,
+                child: Container(
+                  padding:
+                      const EdgeInsets.symmetric(horizontal: 14, vertical: 6),
+                  decoration: BoxDecoration(
+                    color: colors.surface,
+                    border: Border(top: BorderSide(color: colors.border)),
+                  ),
+                  child: Row(
+                    children: [
+                      IconButton(
+                        icon: const Icon(LucideIcons.chevronRight, size: 20),
+                        tooltip: 'الصفحة السابقة',
+                        onPressed: _currentPage > 1
+                            ? () => _goToPage(_currentPage - 1)
+                            : null,
+                      ),
+                      Expanded(
+                        child: Slider(
+                          value: _currentPage.toDouble(),
+                          min: 1,
+                          max: widget.mushaf.pageCount.toDouble(),
+                          divisions: widget.mushaf.pageCount > 1
+                              ? widget.mushaf.pageCount - 1
+                              : 1,
+                          activeColor: colors.primary,
+                          onChanged: (v) => _goToPage(v.round()),
+                        ),
+                      ),
+                      IconButton(
+                        icon: const Icon(LucideIcons.chevronLeft, size: 20),
+                        tooltip: 'الصفحة التالية',
+                        onPressed: _currentPage < widget.mushaf.pageCount
+                            ? () => _goToPage(_currentPage + 1)
+                            : null,
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+            ],
           ),
+          if (_searchOpen && _searchController.text.trim().isNotEmpty)
+            Positioned.fill(
+              child: Material(
+                color: colors.bg.withOpacity(0.96),
+                child: Column(
+                  children: [
+                    Container(
+                      padding: const EdgeInsets.symmetric(
+                          horizontal: 16, vertical: 8),
+                      decoration: BoxDecoration(
+                        color: colors.surface,
+                        border: Border(
+                            bottom: BorderSide(color: colors.borderSubtle)),
+                      ),
+                      child: Row(
+                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                        children: [
+                          Text(
+                            'نتائج البحث',
+                            style: TextStyle(
+                              fontWeight: FontWeight.w700,
+                              color: colors.primary,
+                            ),
+                          ),
+                          Text(
+                            '$_searchTotalMatches نتيجة',
+                            style: TextStyle(fontSize: 12, color: colors.muted),
+                          ),
+                        ],
+                      ),
+                    ),
+                    Expanded(
+                      child: _searching
+                          ? Center(
+                              child: CircularProgressIndicator(
+                                  color: colors.primary),
+                            )
+                          : _searchResults.isEmpty
+                              ? Center(
+                                  child: Text(
+                                    'لم يُعثر على نتائج مطابقة.',
+                                    style: TextStyle(color: colors.muted),
+                                  ),
+                                )
+                              : ListView.separated(
+                                  padding: EdgeInsets.fromLTRB(
+                                    12,
+                                    12,
+                                    12,
+                                    12 + MediaQuery.viewInsetsOf(context).bottom,
+                                  ),
+                                  itemCount: _searchResults.length,
+                                  separatorBuilder: (_, __) =>
+                                      const SizedBox(height: 6),
+                                  itemBuilder: (_, idx) {
+                                    final res = _searchResults[idx];
+                                    final title = res.matchType == 'page'
+                                        ? res.surahNameAr
+                                        : res.matchType == 'surah'
+                                            ? 'سورة ${res.surahNameAr}'
+                                            : 'سورة ${res.surahNameAr} • الآية ${res.ayah}';
+                                    return Card(
+                                      child: ListTile(
+                                        title: Row(
+                                          mainAxisAlignment:
+                                              MainAxisAlignment.spaceBetween,
+                                          children: [
+                                            Text(
+                                              title,
+                                              style: TextStyle(
+                                                fontWeight: FontWeight.w700,
+                                                fontSize: 14,
+                                                color: colors.primary,
+                                              ),
+                                            ),
+                                            Container(
+                                              padding:
+                                                  const EdgeInsets.symmetric(
+                                                      horizontal: 8,
+                                                      vertical: 2),
+                                              decoration: BoxDecoration(
+                                                color: colors.elevated,
+                                                borderRadius:
+                                                    BorderRadius.circular(12),
+                                              ),
+                                              child: Text(
+                                                'ص ${res.canonicalPage}',
+                                                style: TextStyle(
+                                                  fontSize: 11.5,
+                                                  fontWeight: FontWeight.w700,
+                                                  color: colors.text,
+                                                ),
+                                              ),
+                                            ),
+                                          ],
+                                        ),
+                                        subtitle: Padding(
+                                          padding:
+                                              const EdgeInsets.only(top: 4),
+                                          child: Text(
+                                            res.textAr,
+                                            maxLines: 2,
+                                            overflow: TextOverflow.ellipsis,
+                                            style: TextStyle(
+                                              fontSize: 13.5,
+                                              color: colors.text,
+                                            ),
+                                          ),
+                                        ),
+                                        onTap: () {
+                                          final highlight =
+                                              (res.matchType == 'ayah' ||
+                                                      res.matchType ==
+                                                          'reference')
+                                                  ? '${res.surah}:${res.ayah}'
+                                                  : null;
+                                          _closeSearch();
+                                          _goToPage(
+                                            res.canonicalPage,
+                                            highlightAyahKey: highlight,
+                                          );
+                                        },
+                                      ),
+                                    );
+                                  },
+                                ),
+                    ),
+                  ],
+                ),
+              ),
+            ),
         ],
       ),
     );
